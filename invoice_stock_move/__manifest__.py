@@ -31,7 +31,7 @@
     'maintainer ': 'Cyllo',
     'website': "https://www.cyllo.com",
     'depends': ['account', 'stock', 'payment'],
-    external_dependencies': {
+    'external_dependencies': {
     'python': ['pdf2image', 'pytesseract'],
     'bin': ['tesseract', 'pdftoppm'],
     },
