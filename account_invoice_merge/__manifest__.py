@@ -15,6 +15,9 @@
     "website": "https://github.com/OCA/account-invoicing",
     "license": "AGPL-3",
     "depends": ["account"],
+    'external_dependencies': {
+    'python': ['pyusb', 'pyserial', 'qrcode'],
+    },
     "data": [
         "security/ir.model.access.csv",
         "wizard/invoice_merge_view.xml",
