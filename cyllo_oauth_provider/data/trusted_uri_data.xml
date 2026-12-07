@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="trusted_uri_cyllo_hosted" model="cyllo.oauth.trusted.uri">
+        <field name="name">Hosted Cyllo databases</field>
+        <field name="pattern">https://*.cyllo.com/auth_oauth/signin</field>
+    </record>
+</odoo>
