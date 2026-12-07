@@ -4,6 +4,8 @@ import secrets
 from datetime import timedelta
 
 from odoo import api, fields, models
+import logging
+_logger = logging.getLogger(__name__)
 
 
 class CylloOauthToken(models.Model):
@@ -80,9 +82,12 @@ class CylloOauthToken(models.Model):
             (self._hash(raw), fields.Datetime.now()))
         row = self.env.cr.fetchone()
         if not row:
+            _logger.info("OAuth tokeninfo: token unknown, already used, or expired")
             return self.browse()
         self.invalidate_model(["state"])
         if self._require_binding() and (not redirect_uri or redirect_uri != row[1]):
+            _logger.info("OAuth tokeninfo: redirect_uri mismatch: got %r, expected %r",
+                         redirect_uri, row[1])
             return self.browse()
         token = self.browse(row[0])
         if not token.user_id.active:
