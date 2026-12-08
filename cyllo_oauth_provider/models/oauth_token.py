@@ -98,3 +98,4 @@ class CylloOauthToken(models.Model):
     def _cron_gc(self):
         cutoff = fields.Datetime.now() - timedelta(days=1)
         self.search([("create_date", "<", cutoff)]).unlink()
+        self.env["cyllo.oauth.download.token"]._cron_gc()

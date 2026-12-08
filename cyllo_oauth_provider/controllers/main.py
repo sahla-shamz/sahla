@@ -118,8 +118,17 @@ class CylloOAuthProvider(http.Controller):
                 headers=NO_STORE + [("WWW-Authenticate", 'Bearer error="invalid_token"')],
                 status=400)
         user = token.user_id
-        return request.make_json_response({
+        payload = {
             "user_id": user._get_cyllo_oauth_uuid(),
             "email": user.email or user.login,
             "name": user.name,
-        }, headers=NO_STORE)
+        }
+        # A second token for server-to-server app downloads. It travels in this
+        # validation response (never in the browser URL) and is a different,
+        # low-privilege value: the login token above is already burned.
+        downloads = request.env["cyllo.oauth.download.token"].sudo()
+        if downloads._enabled():
+            raw, ttl = downloads._issue(user, token.redirect_uri)
+            payload["download_token"] = raw
+            payload["download_expires_in"] = ttl
+        return request.make_json_response(payload, headers=NO_STORE)

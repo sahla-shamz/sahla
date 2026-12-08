@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_cyllo_oauth_trusted_uri_system,cyllo.oauth.trusted.uri.system,model_cyllo_oauth_trusted_uri,base.group_system,1,1,1,1
 access_cyllo_oauth_token_system,cyllo.oauth.token.system,model_cyllo_oauth_token,base.group_system,1,0,0,1
+access_cyllo_oauth_download_token_system,cyllo.oauth.download.token.system,model_cyllo_oauth_download_token,base.group_system,1,0,0,1

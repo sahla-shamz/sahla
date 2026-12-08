@@ -16,6 +16,7 @@ Provider side of the auth_oauth implicit flow (Odoo 17):
     "data": [
         "security/ir.model.access.csv",
         "views/oauth_views.xml",
+        "views/download_token_views.xml",
         "data/trusted_uri_data.xml",
         "data/ir_cron_data.xml",
     ],

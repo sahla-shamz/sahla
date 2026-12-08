@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cyllo_oauth_download_token_view_tree" model="ir.ui.view">
+        <field name="name">cyllo.oauth.download.token.tree</field>
+        <field name="model">cyllo.oauth.download.token</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0">
+                <header>
+                    <button name="action_revoke" type="object" string="Revoke"/>
+                </header>
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="redirect_uri"/>
+                <field name="scope"/>
+                <field name="state"/>
+                <field name="expires_at"/>
+                <field name="last_used"/>
+                <field name="use_count"/>
+            </tree>
+        </field>
+    </record>
+    <record id="cyllo_oauth_download_token_action" model="ir.actions.act_window">
+        <field name="name">Download Tokens</field>
+        <field name="res_model">cyllo.oauth.download.token</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <menuitem id="menu_cyllo_oauth_download_token" name="Download Tokens"
+              parent="menu_cyllo_oauth_root" action="cyllo_oauth_download_token_action"
+              sequence="3"/>
+</odoo>
