@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--   Featured App action-->
+    <record id="action_view_featured_app" model="ir.actions.act_window">
+        <field name="name">Featured App</field>
+        <field name="res_model">featured.app</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <!--Featured app tree view    -->
+    <record id="view_featured_app_tree" model="ir.ui.view">
+        <field name="name">view.featured.app.tree</field>
+        <field name="model">featured.app</field>
+        <field name="arch" type="xml">
+            <tree create="'True'" editable="bottom" string="Feature Apps Tree">
+                <field name="app_id" domain="[('is_published', '=', True),('category_id', '!=', [])]"/>
+                <field name="thumbnail_image"/>
+                <field name="sequence"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Featured App menu-->
+    <menuitem id="menu_featured_app" name="Featured App"
+              parent="website.menu_website_global_configuration"
+              action="action_view_featured_app"
+              sequence="18"/>
+</odoo>

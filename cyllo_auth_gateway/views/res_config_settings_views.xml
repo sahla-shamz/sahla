@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_cyllo_auth_gateway" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.cyllo.auth.gateway</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <div class="app_settings_block">
+                    <h2>Cyllo Auth Gateway</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Next.js Handoff</span>
+                                <div class="text-muted">
+                                    Configure the callback and token settings used when Odoo signs a browser into `cyllo.com`.
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_nextjs_callback_url" class="col-lg-4 o_light_label">
+                                            Callback URL
+                                        </label>
+                                        <field name="cyllo_auth_nextjs_callback_url" id="cyllo_auth_nextjs_callback_url" class="col-lg-8" placeholder="https://cyllo.com/auth/odoo/callback"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_handoff_issuer" class="col-lg-4 o_light_label">
+                                            Issuer
+                                        </label>
+                                        <field name="cyllo_auth_handoff_issuer" id="cyllo_auth_handoff_issuer" class="col-lg-8" placeholder="https://login.cyllo.com"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_token_secret" class="col-lg-4 o_light_label">
+                                            Token Secret
+                                        </label>
+                                        <field name="cyllo_auth_token_secret" id="cyllo_auth_token_secret" class="col-lg-8" password="True"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_token_lifetime_seconds" class="col-lg-4 o_light_label">
+                                            Token TTL
+                                        </label>
+                                        <field name="cyllo_auth_token_lifetime_seconds" id="cyllo_auth_token_lifetime_seconds" class="col-lg-8"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Redirect Guardrails</span>
+                                <div class="text-muted">
+                                    Keep redirects limited to Cyllo-controlled hosts and define the Odoo subdomains that can reuse the same identity.
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_allowed_redirect_hosts" class="col-lg-4 o_light_label">
+                                            Allowed Hosts
+                                        </label>
+                                        <field name="cyllo_auth_allowed_redirect_hosts" id="cyllo_auth_allowed_redirect_hosts" class="col-lg-8" placeholder="cyllo.com,login.cyllo.com,apps.cyllo.com,forum.cyllo.com"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_auth_odoo_hosts" class="col-lg-4 o_light_label">
+                                            Odoo Hosts
+                                        </label>
+                                        <field name="cyllo_auth_odoo_hosts" id="cyllo_auth_odoo_hosts" class="col-lg-8" placeholder="login.cyllo.com,apps.cyllo.com,forum.cyllo.com"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Signup Email Verification</span>
+                                <div class="text-muted">
+                                    A one-time code is emailed before the account is created, so an address that cannot receive mail never becomes a user.
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="cyllo_signup_otp_ttl_seconds" class="col-lg-6 o_light_label">Code TTL (seconds)</label>
+                                        <field name="cyllo_signup_otp_ttl_seconds" id="cyllo_signup_otp_ttl_seconds" class="col-lg-6"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_signup_otp_max_attempts" class="col-lg-6 o_light_label">Max attempts</label>
+                                        <field name="cyllo_signup_otp_max_attempts" id="cyllo_signup_otp_max_attempts" class="col-lg-6"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_signup_otp_resend_cooldown" class="col-lg-6 o_light_label">Resend cooldown (s)</label>
+                                        <field name="cyllo_signup_otp_resend_cooldown" id="cyllo_signup_otp_resend_cooldown" class="col-lg-6"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_signup_otp_max_per_email_hour" class="col-lg-6 o_light_label">Codes per email / hour</label>
+                                        <field name="cyllo_signup_otp_max_per_email_hour" id="cyllo_signup_otp_max_per_email_hour" class="col-lg-6"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="cyllo_signup_otp_max_per_ip_hour" class="col-lg-6 o_light_label">Codes per IP / hour</label>
+                                        <field name="cyllo_signup_otp_max_per_ip_hour" id="cyllo_signup_otp_max_per_ip_hour" class="col-lg-6"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

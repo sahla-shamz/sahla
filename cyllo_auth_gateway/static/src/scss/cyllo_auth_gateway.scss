@@ -1,0 +1,194 @@
+.cyllo-auth-shell {
+    --cy-auth-bg: linear-gradient(135deg, #f7f1e8 0%, #ffffff 45%, #edf4f8 100%);
+    --cy-auth-panel: #ffffff;
+    --cy-auth-text: #12212f;
+    --cy-auth-muted: #5b6977;
+    --cy-auth-primary: #0c7a5c;
+    --cy-auth-primary-dark: #085843;
+    --cy-auth-border: rgba(18, 33, 47, 0.08);
+    background: var(--cy-auth-bg);
+    min-height: calc(100vh - 80px);
+}
+
+.cyllo-auth-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.cyllo-auth-hero::before,
+.cyllo-auth-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(10px);
+    opacity: 0.8;
+}
+
+.cyllo-auth-hero::before {
+    width: 18rem;
+    height: 18rem;
+    top: -3rem;
+    right: -4rem;
+    background: rgba(12, 122, 92, 0.14);
+}
+
+.cyllo-auth-hero::after {
+    width: 16rem;
+    height: 16rem;
+    bottom: -5rem;
+    left: -3rem;
+    background: rgba(12, 77, 122, 0.12);
+}
+
+.cyllo-auth-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--cy-auth-border);
+    box-shadow: 0 30px 70px rgba(18, 33, 47, 0.12);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+}
+
+.cyllo-auth-brand {
+    padding: 3.5rem;
+    color: var(--cy-auth-text);
+    background:
+        radial-gradient(circle at top left, rgba(12, 122, 92, 0.18), transparent 32%),
+        linear-gradient(180deg, rgba(18, 33, 47, 0.05), rgba(18, 33, 47, 0));
+}
+
+.cyllo-auth-eyebrow {
+    display: inline-flex;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(12, 122, 92, 0.1);
+    color: var(--cy-auth-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cyllo-auth-title {
+    margin: 1.25rem 0 0.9rem;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1.02;
+    font-weight: 800;
+}
+
+.cyllo-auth-copy {
+    max-width: 32rem;
+    margin: 0;
+    color: var(--cy-auth-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.cyllo-auth-panel {
+    padding: 3rem;
+    background: var(--cy-auth-panel);
+}
+
+.cyllo-auth-form .form-label {
+    color: var(--cy-auth-text);
+    font-weight: 600;
+}
+
+.cyllo-auth-form .form-control {
+    border: 1px solid rgba(18, 33, 47, 0.14);
+    border-radius: 14px;
+    min-height: 3rem;
+    padding: 0.75rem 0.95rem;
+    box-shadow: none;
+}
+
+.cyllo-auth-form .form-control:focus {
+    border-color: rgba(12, 122, 92, 0.45);
+    box-shadow: 0 0 0 0.2rem rgba(12, 122, 92, 0.12);
+}
+
+.cyllo-auth-btn {
+    min-height: 3.1rem;
+    margin-top: 0.45rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--cy-auth-primary) 0%, #0e8f6d 100%);
+    box-shadow: 0 18px 30px rgba(12, 122, 92, 0.2);
+}
+
+.cyllo-auth-btn:hover,
+.cyllo-auth-btn:focus {
+    background: linear-gradient(135deg, #0a6d52 0%, var(--cy-auth-primary) 100%);
+}
+
+.cyllo-auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+.cyllo-auth-links a {
+    color: var(--cy-auth-primary-dark);
+    text-decoration: none;
+}
+
+.cyllo-auth-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+    .cyllo-auth-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cyllo-auth-brand,
+    .cyllo-auth-panel {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cyllo-auth-links {
+        flex-direction: column;
+    }
+}
+
+// --- Signup verification step -------------------------------------------
+// Borrows cyllo_web's login chrome; only the code field and the "send a new
+// one" control need anything of their own.
+.cy-instance-otp {
+
+    // A resend is a POST, so it has to be a <button>. Make it read as a link
+    // so it sits alongside the other links rather than competing with Verify.
+    .cy-link-button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+
+        &:hover { opacity: .8; }
+    }
+
+    // Six digits read far more easily spaced out and centred.
+    #otp_code {
+        text-align: center;
+        letter-spacing: .6em;
+        font-size: 1.25rem;
+        font-weight: 600;
+        padding-right: 0;          // keep the tracking visually centred
+    }
+
+    // The floating label would sit on top of centred text.
+    #otp_code:focus + label,
+    #otp_code:not(:placeholder-shown) + label {
+        letter-spacing: normal;
+    }
+}

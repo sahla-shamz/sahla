@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="auth_layout" name="Cyllo Auth Layout">
+        <t t-call="website.layout">
+            <div id="wrap" class="cyllo-auth-shell">
+                <section class="cyllo-auth-hero">
+                    <div class="container py-5">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-lg-10">
+                                <div class="cyllo-auth-card">
+                                    <div class="cyllo-auth-brand">
+                                        <span class="cyllo-auth-eyebrow">Cyllo Identity</span>
+                                        <h1 class="cyllo-auth-title">
+                                            <t t-out="page_title or 'Access Cyllo'"/>
+                                        </h1>
+                                        <p class="cyllo-auth-copy">
+                                            Sign in once and continue to the Cyllo website, appstore, and forum with the same Odoo identity.
+                                        </p>
+                                    </div>
+                                    <div class="cyllo-auth-panel">
+                                        <t t-if="message">
+                                            <div class="alert alert-success" role="alert">
+                                                <t t-esc="message"/>
+                                            </div>
+                                        </t>
+                                        <t t-if="error">
+                                            <div class="alert alert-danger" role="alert">
+                                                <t t-esc="error"/>
+                                            </div>
+                                        </t>
+                                        <t t-out="0"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="login_page" name="Cyllo Login Page">
+        <t t-call="cyllo_auth_gateway.auth_layout">
+            <t t-set="page_title">Login to Cyllo</t>
+            <form action="/login" method="post" class="cyllo-auth-form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="return_to" t-att-value="return_to"/>
+                <div class="mb-3">
+                    <label class="form-label" for="login">Email</label>
+                    <input type="email" id="login" name="login" t-att-value="login" class="form-control" required="required" autofocus="autofocus" autocapitalize="off"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required="required"/>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 cyllo-auth-btn">Login</button>
+                <div class="cyllo-auth-links">
+                    <a href="/reset-password" t-attf-href="/reset-password?return_to={{ return_to_query or '' }}">Forgot password?</a>
+                    <a href="/signup" t-if="signup_enabled" t-attf-href="/signup?return_to={{ return_to_query or '' }}">Create account</a>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="signup_page" name="Cyllo Signup Page">
+        <t t-call="cyllo_auth_gateway.auth_layout">
+            <t t-set="page_title">Create your Cyllo account</t>
+            <form action="/signup" method="post" class="cyllo-auth-form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="return_to" t-att-value="return_to"/>
+                <input type="hidden" name="token" t-if="token" t-att-value="token"/>
+                <div class="mb-3">
+                    <label class="form-label" for="name">Full name</label>
+                    <input type="text" id="name" name="name" t-att-value="name" class="form-control" required="required"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="login">Email</label>
+                    <input type="email" id="login" name="login" t-att-value="login" class="form-control" required="required"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required="required"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="confirm_password">Confirm password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control" required="required"/>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 cyllo-auth-btn">Create account</button>
+                <div class="cyllo-auth-links">
+                    <a href="/login" t-attf-href="/login?return_to={{ return_to_query or '' }}">Already have an account?</a>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="reset_password_page" name="Cyllo Reset Password Page">
+        <t t-call="cyllo_auth_gateway.auth_layout">
+            <t t-set="page_title">Reset your password</t>
+            <form action="/reset-password" method="post" class="cyllo-auth-form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="return_to" t-att-value="return_to"/>
+                <input type="hidden" name="token" t-if="token" t-att-value="token"/>
+                <t t-if="token">
+                    <div class="mb-3">
+                        <label class="form-label" for="password">New password</label>
+                        <input type="password" id="password" name="password" class="form-control" required="required"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="confirm_password">Confirm password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" required="required"/>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="mb-3">
+                        <label class="form-label" for="login">Email</label>
+                        <input type="email" id="login" name="login" t-att-value="login" class="form-control" required="required"/>
+                    </div>
+                </t>
+                <button type="submit" class="btn btn-primary w-100 cyllo-auth-btn">
+                    <t t-out="'Update password' if token else 'Send reset instructions'"/>
+                </button>
+                <div class="cyllo-auth-links">
+                    <a href="/login" t-attf-href="/login?return_to={{ return_to_query or '' }}">Back to login</a>
+                </div>
+            </form>
+        </t>
+    </template>
+</odoo>

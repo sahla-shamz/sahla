@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Administrator has all rights on repositories-->
+    <record id="rule_cyllo_repo_administrator_public" model="ir.rule">
+        <field name="name">Administrator has all rights on repositories</field>
+        <field  name="model_id" ref="model_cyllo_repo"/>
+        <field name="groups" eval="[(ref ('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <!-- Restricts users to access only their own documents based on the 'create_uid' field within the cyllo repo model -->
+    <record id="rule_cyllo_repo_user_public" model="ir.rule">
+        <field name="name">User has rights on their repositories only</field>
+        <field name="model_id" ref="model_cyllo_repo" />
+        <field name="groups" eval="[(ref ('base.group_user'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_cyllo_repo_user_repo_public" model="ir.rule">
+        <field name="name">User has rights on their repositories only</field>
+        <field name="model_id" ref="model_cyllo_repo"/>
+        <field name="groups" eval="[(ref ('base.group_portal'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <!--    Administrator has all rights on Apps-->
+    <record id="rule_cyllo_apps_administrator_public" model="ir.rule">
+        <field name="name">Administrator has all rights on apps</field>
+        <field name="model_id" ref="model_cyllo_apps"/>
+        <field name="groups" eval="[(ref ('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <!-- Restricts users to access only their own apps based on the 'create_uid' field within the cyllo repo model -->
+    <record id="rule_cyllo_apps_user_public" model="ir.rule">
+        <field name="name">User has rights on their apps only</field>
+        <field name="model_id" ref="model_cyllo_apps"/>
+        <field name="groups"
+               eval="[(ref ('base.group_user'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

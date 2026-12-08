@@ -1,0 +1,1066 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--Template is for adding favicon icon of Cyllo App Store-->
+    <template id="app_store_layout" inherit_id="web.layout"
+              name="Cyllo appstore layout" priority="17">
+        <xpath expr="//link[@rel='shortcut icon']" position="replace">
+            <link rel="favicon icon"
+                  href="/cyllo_apps_store/static/src/img/favicon.ico"
+                  type="image/x-icon"/>
+        </xpath>
+    </template>
+    <!-- My Repo   -->
+    <template id="my_repo_link" name="Link to frontend portal"
+              inherit_id="portal.user_dropdown">
+        <xpath expr="//*[@id='o_logout_divider']" position="before">
+            <a href="/my-repo" role="menuitem" class="dropdown-item ps-3">
+                <i class="fa fa-fw fa-folder me-1 small text-primary"/>
+                My Repo
+            </a>
+        </xpath>
+    </template>
+    <!--My Repo-->
+    <!--Featured Apps    -->
+    <template id="featured_app_template" name="Featured App">
+        <t t-set="featured_apps"
+           t-value="request.env['featured.app'].sudo().search([])"/>
+        <t t-if="featured_apps">
+            <div class="px-md-2 bs-hero-container" id="featured_section_carousal">
+                <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+                <div t-attf-id="myCarousel"
+                     class="s_carousel s_carousel_default carousel slide t-0"
+                     data-bs-interval="5000">
+                    <!-- Indicators -->
+                    <t t-set="index" t-value="0"/>
+                    <ol class="carousel-indicators d-none">
+                        <t t-foreach="featured_apps" t-as="featured_app">
+                            <span t-esc="index"/>
+                            <li t-attf-data-bs-target="#myCarousel{{uniq}}"
+                                t-attf-data-bs-slide-to="{{index}}"
+                                t-attf-class="{{index == 0 and 'active' or None}}"/>
+                            <t t-if="index == len(featured_apps) - 1">
+                                <t t-set="index" t-value="0"/>
+                            </t>
+                            <t t-else="">
+                                <t t-set="index" t-value="index + 1"/>
+                            </t>
+                        </t>
+                    </ol>
+                    <!-- Content -->
+                    <t t-set="count" t-value="0"/>
+                    <div class="carousel-inner">
+                        <t t-foreach="featured_apps" t-as="featured_app">
+                            <div t-attf-class="carousel-item oe_img_bg o_bg_img_center {{count == 0 and 'active' or None}}"
+                                 data-name="Slide">
+                                <div class="bs-hero-banner">
+                                    <img t-attf-src="data:image/png;base64,{{featured_app.app_id.thumbnail_image}}"
+                                         class="bs-image bs-hero-banner_img"
+                                         alt="hero-banner"/>
+                                    <div class="bs-hero-banner_content">
+                                        <div class="bs-apps-card__icon-container bs-hero-apps_icon--container">
+                                            <img t-attf-src="data:image/png;base64,{{featured_app.app_id.icon}}"
+                                                 alt="Feature App"
+                                                 class="bs-apps-card__icon"/>
+                                        </div>
+                                        <div class="bs-hero-banner_content--details">
+                                            <h3 class="bs-hero-banner__title"
+                                                t-esc="featured_app.app_id.name">
+                                            </h3>
+                                            <span class="bs-hero-banner_company-name "
+                                                  t-esc="featured_app.app_id.author">
+                                            </span>
+                                            <div class="bs-apps-card__meta-item">
+                                                <t t-call="cyllo_apps_store.cy_app_rating">
+                                                    <t t-set="app"
+                                                       t-value="featured_app.app_id"/>
+                                                </t>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="bs-her-banner_overlay"/>
+                                </div>
+                            </div>
+                            <t t-set="count" t-value="count + 1"/>
+                        </t>
+                    </div>
+                    <!-- Controls -->
+                    <a class="carousel-control-prev o_not_editable"
+                       contenteditable="false" t-attf-href="#myCarousel"
+                       data-bs-slide="prev" role="img" aria-label="Previous"
+                       title="Previous">
+                        <span class="carousel-control-prev-icon"/>
+                        <span class="visually-hidden">Previous</span>
+                    </a>
+                    <a class="carousel-control-next o_not_editable"
+                       contenteditable="false" t-attf-href="#myCarousel"
+                       data-bs-slide="next" role="img" aria-label="Next"
+                       title="Next">
+                        <span class="carousel-control-next-icon"/>
+                        <span class="visually-hidden">Next</span>
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="featured_template" name="Featured App">
+        <t t-set="featured_apps"
+           t-value="request.env['featured.app'].sudo().search([])"/>
+        <t t-set="uniq"
+           t-value="datetime.datetime.now().microsecond"/>
+        <div t-attf-id="myCarousel{{uniq}}"
+             class="s_carousel s_carousel_default carousel slide"
+             data-bs-interval="5000">
+            <!-- Indicators -->
+            <ol class="carousel-indicators">
+                <li t-attf-data-bs-target="#myCarousel{{uniq}}"
+                    data-bs-slide-to="0" class="active"/>
+                <li t-attf-data-bs-target="#myCarousel{{uniq}}"
+                    data-bs-slide-to="1"/>
+                <li t-attf-data-bs-target="#myCarousel{{uniq}}"
+                    data-bs-slide-to="2"/>
+            </ol>
+            <!-- Content -->
+            <!-- #01 -->
+            <div class="carousel-inner">
+                <t t-foreach="featured_apps" t-as="featured_app">
+                    <div class="carousel-item oe_img_bg o_bg_img_center pt152 pb152"
+                         data-name="Slide">
+                        <div class="container oe_unremovable">
+                            <div class="content">
+                                <div class="carousel-content">
+                                </div>
+                                <div class="client_slider">
+                                    <div class="slider">
+                                        <div class="bs-hero-banner">
+                                            <img t-attf-src="data:image/png;base64,{{featured_app.app_id.banner}}"
+                                                 class="bs-image bs-hero-banner_img"
+                                                 alt="hero-banner"/>
+                                            <div class="bs-hero-banner_content">
+                                                <div class="bs-apps-card__icon-container bs-hero-apps_icon--container">
+                                                    <img t-attf-src="data:image/png;base64,{{featured_app.app_id.icon}}"
+                                                         alt="MailChimper"
+                                                         class="bs-apps-card__icon"/>
+                                                </div>
+                                                <div class="bs-hero-banner_content--details">
+                                                    <h3 class="bs-hero-banner__title"
+                                                        t-esc="featured_app.app_id.name">
+                                                    </h3>
+                                                    <span class="bs-hero-banner_company-name "
+                                                          t-esc="featured_app.app_id.author">
+                                                    </span>
+                                                    <div class="bs-apps-card__meta-item">
+                                                        <t t-call="cyllo_apps_store.cy_app_rating">
+                                                            <t t-set="app"
+                                                               t-value="featured_app.app_id"/>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="bs-her-banner_overlay"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <!-- Controls -->
+            <a class="carousel-control-prev o_not_editable"
+               contenteditable="false"
+               t-attf-href="#myCarousel{{uniq}}"
+               data-bs-slide="prev"
+               role="img" aria-label="Previous"
+               title="Previous">
+                <span class="carousel-control-prev-icon"/>
+                <span class="visually-hidden">Previous</span>
+            </a>
+            <a class="carousel-control-next o_not_editable"
+               contenteditable="false"
+               t-attf-href="#myCarousel{{uniq}}"
+               data-bs-slide="next"
+               role="img" aria-label="Next" title="Next">
+                <span class="carousel-control-next-icon"/>
+                <span class="visually-hidden">Next</span>
+            </a>
+        </div>
+    </template>
+    <!--Featured Apps    -->
+    <!--App License    -->
+    <template id="app_license_template" name="App License">
+        <div class="col-lg-8 offset-lg-1 app-licence-details">
+            <t t-if="license == 'AGPL-3' ">
+                <p>
+                    GNU Affero General Public License v3.0
+                    This software and associated files (the "Software") may only
+                    be
+                    used (executed,
+                    modified, executed after modifications) if you comply with
+                    the
+                    terms of the GNU Affero
+                    General Public License, version 3.0, available at
+                    https://www.gnu.org/licenses/agpl-3.0.html.
+                    You may develop software that uses the Software as a library
+                    (typically
+                    by depending on it, importing it and using its resources),
+                    but
+                    without copying
+                    any source code or material from the Software. You may
+                    distribute those
+                    software under the terms of the GNU Affero General Public
+                    License, version 3.0.
+                    It is forbidden to publish, distribute, sublicense, or sell
+                    copies of the Software
+                    or modified copies of the Software without including the
+                    complete text of the GNU Affero
+                    General Public License, version 3.0, along with any
+                    applicable
+                    additional permissions.
+                    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+                    KIND,
+                    EXPRESS OR
+                    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+                    MERCHANTABILITY,
+                    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+                    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+                    FOR
+                    ANY CLAIM,
+                    DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+                    CONTRACT,
+                    TORT OR OTHERWISE,
+                    ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+                    THE
+                    USE OR OTHER
+                    DEALINGS IN THE SOFTWARE.
+                </p>
+            </t>
+            <t t-elif="license == 'LGPL-3'">
+                <p>GNU Lesser General Public License v3.0
+                    This software and associated files (the "Software") may only
+                    be
+                    used (executed,
+                    modified, executed after modifications) if you comply with
+                    the
+                    terms of the GNU Lesser
+                    General Public License, version 3.0, available at
+                    https://www.gnu.org/licenses/lgpl-3.0.html.
+                    You may develop software that uses the Software as a library
+                    (typically
+                    by depending on it, importing it and using its resources),
+                    but
+                    without copying
+                    any source code or material from the Software. You may
+                    distribute those
+                    software under the terms of the GNU Lesser General Public
+                    License, version 3.0.
+                    It is forbidden to publish, distribute, sublicense, or sell
+                    copies of the Software
+                    or modified copies of the Software without including the
+                    complete text of the GNU Lesser
+                    General Public License, version 3.0, along with any
+                    applicable
+                    additional permissions.
+                    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+                    KIND,
+                    EXPRESS OR
+                    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+                    MERCHANTABILITY,
+                    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+                    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+                    FOR
+                    ANY CLAIM,
+                    DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+                    CONTRACT,
+                    TORT OR OTHERWISE,
+                    ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+                    THE
+                    USE OR OTHER
+                    DEALINGS IN THE SOFTWARE.
+                </p>
+            </t>
+            <t t-elif="license == 'OPL-1'">
+                <p>Odoo Proprietary License v1.0
+                    This software and associated files (the "Software") may only
+                    be
+                    used (executed,
+                    modified, executed after modifications) if you have
+                    purchased a
+                    valid license
+                    from the authors, typically via Odoo Apps, or if you have
+                    received a written
+                    agreement from the authors of the Software (see the
+                    COPYRIGHT
+                    file).
+                    You may develop Odoo modules that use the Software as a
+                    library
+                    (typically
+                    by depending on it, importing it and using its resources),
+                    but
+                    without copying
+                    any source code or material from the Software. You may
+                    distribute those
+                    modules under the license of your choice, provided that this
+                    license is
+                    compatible with the terms of the Odoo Proprietary License
+                    (For
+                    example:
+                    LGPL, MIT, or proprietary licenses similar to this one).
+                    It is forbidden to publish, distribute, sublicense, or sell
+                    copies of the Software
+                    or modified copies of the Software.
+                    The above copyright notice and this permission notice must
+                    be
+                    included in all
+                    copies or substantial portions of the Software.
+                    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+                    KIND,
+                    EXPRESS OR
+                    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+                    MERCHANTABILITY,
+                    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+                    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+                    FOR
+                    ANY CLAIM,
+                    DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+                    CONTRACT,
+                    TORT OR OTHERWISE,
+                    ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+                    THE
+                    USE OR OTHER
+                    DEALINGS IN THE SOFTWARE
+                </p>
+            </t>
+        </div>
+    </template>
+    <!--App License    -->
+    <template id="cy_verified_badge" name="Verified Badge">
+        <span t-if="verified_app and verified_app.verified"
+              class="cy-verified-badge"
+              title="Reviewed and approved by the Cyllo team">
+            <i class="fa fa-check-circle"/> Verified
+        </span>
+    </template>
+
+    <template id="cy_app_rating" name="App Rating">
+    </template>
+
+    <!--CREATE REPO    -->
+    <template id="create_repo_modal" name="Repository Creation Form">
+        <div class="row">
+            <div class="col-lg-8 mt-4 mt-lg-0 create_user_repo">
+                <section class="s_website_form create_rep">
+                    <div class="container">
+                        <t t-set="landing_route" t-value="'/shop'"/>
+                        <form enctype="multipart/form-data"
+                              class="o_mark_required" data-mark="*">
+                            <input type="hidden" name="csrf_token"
+                                   id="repo_csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <div class="s_website_form_rows row s_col_no_bgcolor">
+                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                     data-type="char" data-name="Field">
+                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 200px"
+                                               for="name">
+                                            <span class="s_website_form_label_content">
+                                                Repo
+                                            </span>
+                                            <span class="s_website_form_mark">
+                                                *
+                                            </span>
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="name" type="text"
+                                                   class="form-control s_website_form_input"
+                                                   name="name"
+                                                   required=""
+                                                   placeholder="Repository Name"
+                                                   data-fill-with="repo"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                     data-type="char" data-name="Field">
+                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 200px"
+                                               for="owner">
+                                            <span class="s_website_form_label_content">
+                                                Owner
+                                            </span>
+                                            <span class="s_website_form_mark">
+                                                *
+                                            </span>
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="owner"
+                                                   type="text"
+                                                   class="form-control s_website_form_input"
+                                                   name="owner"
+                                                   required=""
+                                                   placeholder="Owner Name"
+                                                   data-fill-with="owner"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                     data-type="char" data-name="Field">
+                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 200px"
+                                               for="branch">
+                                            <span class="s_website_form_label_content">
+                                                Branch
+                                            </span>
+                                            <span class="s_website_form_mark">
+                                                *
+                                            </span>
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="branch"
+                                                   type="text"
+                                                   class="form-control s_website_form_input"
+                                                   name="branch"
+                                                   placeholder="Branch of the repository"
+                                                   required=""
+                                                   data-fill-with="branch"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom"
+                                     data-type="char" data-name="Field">
+                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 200px"
+                                               for="branch">
+                                            <span class="s_website_form_label_content">
+                                                Access Token
+                                            </span>
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="access_token"
+                                                   type="text"
+                                                   placeholder="Access Token"
+                                                   class="form-control s_website_form_input"
+                                                   name="access_token"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-0 py-2 col-12 s_website_form_submit"
+                                     data-name="Submit Button">
+                                    <div style="width: 200px;"
+                                         class="s_website_form_label"/>
+                                    <div type="button" id="submit"
+                                         class="btn cy-store-btn btn_create_repo">
+                                        Submit
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </template>
+    <!--CREATE REPO    -->
+    <!--Theme Page   -->
+    <template id="theme_list_template" name="Cyllo Themes">
+        <t t-set="no_footer" t-value="1"/>
+        <t t-call="website.layout">
+            <div class="oe_structure cyllo_apps cyllo_themes container">
+                <t t-set="test_app" t-value="True"/>
+                <t t-set="cy_app_theme" t-value="'Themes'"/>
+                <br/>
+                <t t-if="themes_type and themes_type != 'False'">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a t-attf-href="/apps/themes">Themes
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <t t-esc="themes_type"/>
+                            </li>
+                        </ol>
+                    </nav>
+                </t>
+                <!--FEATURED APPS                    -->
+                <section class="bs-section bs-feature-container">
+                    <t t-call="cyllo_apps_store.featured_app_template"/>
+                </section>
+                <!--FEATURED APPS                    -->
+                <div class="col-md-12 cy_filter_section cy-border_bottom px-md-2">
+                    <ul style="">
+                        <div id="myBtnContainer" style="display:flex;">
+                            <li class="nav-item dropdown o_no_autohide_item">
+                                <a href="#" role="button"
+                                   data-bs-toggle="dropdown"
+                                   class="dropdown-toggle btn  border-0 fw-bold btn_category_filter">
+                                    <span class="small">Category</span>
+                                </a>
+                                <div role="menu"
+                                     class="dropdown-menu cy_category_dropdown">
+                                    <a href="/apps/themes/" role="menuitem"
+                                       class="dropdown-item ps-3">All
+                                    </a>
+                                    <t t-foreach="categories" t-as="category">
+                                        <a t-attf-href="/apps/themes/category/{{slug(category)}}"
+                                           role="menuitem"
+                                           class="dropdown-item ps-3">
+                                            <t t-esc="category.name"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </li>
+                            <div class="dropdown dropdown-menu dropdown-menu-end"
+                                 role="menu"
+                                 id="category_items">
+                                <t t-foreach="categories" t-as="category">
+                                    <a class="dropdown-item">
+                                        <span t-esc="category"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+                <div style="overflow:hidden;width: 100%;">
+                    <t t-if="not search_apps">
+                        <div>
+                            <t t-if="themes">
+                                <h3 class="mb24 mt24 px-md-3 clearfix cy_header_title">
+                                    <t t-if="app_category">
+                                        <span class="bs-section-header-title">
+                                            Cyllo Themes:
+                                            <span t-esc="app_category.name"/>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="bs-section-header-title">
+                                            Top Themes
+                                        </span>
+                                    </t>
+                                    <a class="bs-section-header-link view_all_app"
+                                       id="viewAllTop"
+                                       style="float:inline-end"
+                                       t-attf-href="/apps/themes/show/top_themes">
+                                        View all
+                                    </a>
+                                </h3>
+                                <div class="apps row px-md-4">
+                                    <t t-foreach="themes" t-as="app">
+                                        <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                                            <div class="card top-apps-themes"
+                                                 style="">
+<!--                                                <a t-attf-href="/apps/themes/{{slug(app)}}"-->
+                                                <a t-attf-href="/apps/themes/{{app.technical_name}}"
+                                                   style="text-decoration: none">
+                                                    <div class="theme-banner">
+                                                        <img itemprop="image"
+                                                             style="width: 100%; height:100%;"
+                                                             t-attf-src="data:image/png;base64,{{app.theme_screenshot}}"
+                                                             alt="app icon"
+                                                             t-att-aria-label="'Banner of %s' % app.name"/>
+                                                    </div>
+                                                </a>
+                                                <div class="card-app-body">
+                                                    <div class="app-body">
+                                                        <div class="app-details">
+                                                            <h3 class="cy-app-name"
+                                                                t-esc="app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="app"/></t>
+                                                            <div class=" "
+                                                                 style="justify-content: space-between;">
+                                                                <div class="cy-app-auther">
+                                                                    <span class="app-auther"
+                                                                          t-esc="app.author"/>
+                                                                    <t t-call="cyllo_apps_store.cy_app_rating">
+                                                                        <t t-set="app"
+                                                                           t-value="app"/>
+                                                                    </t>
+                                                                </div>
+                                                                <div class="cy-app-properties">
+                                                                    <h5>
+                                                                        Free
+                                                                    </h5>
+                                                                    <span class="cy-apps-card_download-count">
+                                                                        <i class="fa fa-download"/>
+                                                                        <span class="bs-apps-stats__count"
+                                                                              t-esc="app.download_count"/>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="bs-pagination-container"
+                                     style="display:none;">
+                                    <t t-call="website.pager">
+                                        <t t-set="_classes">bs-paginations
+                                        </t>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                        <div>
+                            <t t-if="new_apps">
+                                <h3 class="mb24 mt24 px-md-3 clearfix cy_header_title">
+                                    <span class="bs-section-header-title">New Themes</span>
+                                    <a class="bs-section-header-link view_all_app"
+                                       style="float:inline-end"
+                                       id="viewAllNew"
+                                       t-attf-href="/apps/themes/show/new_themes">
+                                        View all
+                                    </a>
+                                </h3>
+                                <div class="new-apps-themes px-md-4 row">
+                                    <t t-set="count" t-value="0"/>
+                                    <t t-foreach="new_apps" t-as="new">
+                                        <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                                            <div class="card cardGroup new-apps-themes">
+                                                <div class="card-app-body">
+                                                    <div class="card_header">
+<!--                                                        <a t-attf-href="/apps/themes/{{slug(new)}}"-->
+                                                        <a t-attf-href="/apps/themes/{{new.technical_name}}"
+                                                           style="text-decoration: none">
+                                                            <div class="theme-banner">
+                                                                <img itemprop="image"
+                                                                     style="width: 100%; height:100%;"
+                                                                     t-attf-src="data:image/png;base64,{{new.theme_screenshot}}"
+                                                                     alt="app icon"
+                                                                     t-att-aria-label="'Banner of %s' % new.name"/>
+                                                            </div>
+                                                        </a>
+                                                        <div class="app-body p-2">
+                                                            <div class="app-details">
+                                                                <h3 class="cy-app-name"
+                                                                    t-esc="new.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="new"/></t>
+                                                                <div class=" "
+                                                                     style="justify-content: space-between;">
+                                                                    <div class="cy-app-auther">
+                                                                        <span class="app-auther"
+                                                                              t-esc="new.author"/>
+                                                                        <t t-call="cyllo_apps_store.cy_app_rating">
+                                                                            <t t-set="app"
+                                                                               t-value="new"/>
+                                                                        </t>
+                                                                    </div>
+                                                                    <div class="cy-app-properties">
+                                                                        <h5>
+                                                                            Free
+                                                                        </h5>
+                                                                        <span class="cy-apps-card_download-count">
+                                                                            <i class="fa fa-download"/>
+                                                                            <span class="bs-apps-stats__count"
+                                                                                  t-esc="new.download_count"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="bs-pagination-container"
+                                     id="paginationContainer"
+                                     style="display:none;">
+                                    <t t-call="website.pager">
+                                        <t t-set="_classes">bs-paginations
+                                        </t>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                        <div>
+                            <t t-if="most_downloaded">
+                                <h3 class="mb24 mt24 px-md-3 clearfix cy_header_title">
+                                    <span class="bs-section-header-title">
+                                        Most Downloaded Themes
+                                    </span>
+                                    <a class="bs-section-header-link view_all_app"
+                                       style="float:inline-end"
+                                       id="viewAllNew"
+                                       t-attf-href="/apps/themes/show/most_downloaded">
+                                        View all
+                                    </a>
+                                </h3>
+                                <div class="new-apps-themes px-md-4 row mb-4">
+                                    <t t-set="count" t-value="0"/>
+                                    <t t-foreach="most_downloaded" t-as="m_d">
+                                        <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                                            <div class="card cardGroup new-apps-themes">
+                                                <div class="card-app-body">
+                                                    <div class="card_header">
+<!--                                                        <a t-attf-href="/apps/themes/{{slug(m_d)}}"-->
+                                                        <a t-attf-href="/apps/themes/{{m_d.technical_name}}"
+                                                           style="text-decoration: none">
+                                                            <div class="theme-banner">
+                                                                <img itemprop="image"
+                                                                     style="width: 100%; height:100%;"
+                                                                     t-attf-src="data:image/png;base64,{{m_d.theme_screenshot}}"
+                                                                     alt="app icon"
+                                                                     t-att-aria-label="'Banner of %s' % m_d.name"/>
+                                                            </div>
+                                                        </a>
+                                                        <div class="app-body p-2">
+                                                            <div class="app-details">
+                                                                <h3 class="cy-app-name"
+                                                                    t-esc="m_d.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="m_d"/></t>
+                                                                <div class=" "
+                                                                     style="justify-content: space-between;">
+                                                                    <div class="cy-app-auther">
+                                                                        <span class="app-auther"
+                                                                              t-esc="m_d.author"/>
+                                                                        <t t-call="cyllo_apps_store.cy_app_rating">
+                                                                            <t t-set="app"
+                                                                               t-value="m_d"/>
+                                                                        </t>
+                                                                    </div>
+                                                                    <div class="cy-app-properties">
+                                                                        <h5>
+                                                                            Free
+                                                                        </h5>
+                                                                        <span class="cy-apps-card_download-count">
+                                                                            <i class="fa fa-download"
+                                                                               style="font-size: 0.75rem;"/>
+                                                                            <span class="bs-apps-stats__count"
+                                                                                  t-esc="m_d.download_count"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="bs-pagination-container"
+                                     id="paginationContainer"
+                                     style="display:none;">
+                                    <t t-call="website.pager">
+                                        <t t-set="_classes">
+                                            bs-paginations
+                                        </t>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                        <div>
+                         <t t-if="not themes and not new_apps and not most_downloaded">
+                                    <center class="nothing_to_display">
+                                        <p>No Themes Found to display</p>
+                                    </center>
+                                </t>
+                        </div>
+                    </t>
+                    <div>
+                        <t t-if="search_apps">
+                            <h3 class="mb24 mt24 px-md-3 clearfix cy_header_title">
+                                <span class="fw-light">Cyllo Theme :
+                                    <span t-esc="search"/>
+                                </span>
+                            </h3>
+                            <div class="px-md-4 row card-cy-search_themes">
+                                <t t-foreach="search_apps" t-as="s_app">
+                                    <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                                        <div class="card cardGroup search-themes w-100 mb-4">
+                                            <div class="card-app-body">
+                                                <div class="card_header">
+<!--                                                    <a t-attf-href="/apps/themes/{{slug(s_app)}}"-->
+                                                    <a t-attf-href="/apps/themes/{{s_app.technical_name}}"
+                                                       style="text-decoration: none">
+                                                        <div class="theme-banner">
+                                                            <img itemprop="image"
+                                                                 style="width: 100%;"
+                                                                 t-attf-src="data:image/png;base64,{{s_app.theme_screenshot}}"
+                                                                 alt="app icon"
+                                                                 t-att-aria-label="'Banner of %s' % s_app.name"
+                                                            />
+                                                        </div>
+                                                    </a>
+                                                    <div class="app-body p-2">
+                                                        <div class="app-details">
+                                                            <div class="app-details">
+                                                                <h3 class="cy-app-name"
+                                                                    t-esc="s_app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="s_app"/></t>
+                                                                <div class=" "
+                                                                     style="justify-content: space-between;">
+                                                                    <div class="cy-app-auther">
+                                                                        <span class="app-auther"
+                                                                              t-esc="s_app.author"/>
+                                                                        <t t-call="cyllo_apps_store.cy_app_rating">
+                                                                            <t t-set="app"
+                                                                               t-value="s_app"/>
+                                                                        </t>
+                                                                    </div>
+                                                                    <div class="cy-app-properties">
+                                                                        <h5>
+                                                                            Free
+                                                                        </h5>
+                                                                        <span class="cy-apps-card_download-count">
+                                                                            <i class="fa fa-download"
+                                                                               style="font-size: 0.75rem;"/>
+                                                                            <span class="bs-apps-stats__count"
+                                                                                  t-esc="s_app.download_count"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!--Theme Page    -->
+    <!--Apps Detailed Page   -->
+    <template id="app_details_template" name="App Details">
+        <t t-set="no_footer" t-value="1"/>
+        <t t-call="website.layout">
+        <t t-set="title" t-value="app.name"/>
+        <t t-set="x_icon" t-value="website.image_url(app, 'banner')"/>
+        <t t-set="cy_app_categ" t-value="app.category_id.parent_id.name"/>
+        <t t-set="cy_app_theme" t-value="cy_app_categ"/>
+            <div t-attf-class="oe_structure cyllo_apps container {{ 'cyllo_themes' if cy_app_categ != 'Apps' else '' }}"
+                 t-attf-id="{{cy_app_categ}}">
+                <t t-set="test_app" t-value="True"/>
+                <div class="main_cy_app_detailed">
+                    <nav aria-label="breadcrumb" class="pt-3">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a t-attf-href="/apps{{ '/themes' if cy_app_categ != 'Apps' else '' }}">
+                                    <t t-esc="cy_app_categ"/>
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <t t-esc="app.name"/>
+                            </li>
+                        </ol>
+                    </nav>
+                    <t t-if="app.thumbnail_image">
+                        <div class="detailed-app-banner bs-hero-banner m-3 card ms-depth-8">
+                            <img itemprop="image"
+                                 t-attf-src="data:image/png;base64,{{app.thumbnail_image}}"
+                                 alt="app icon" aria-label="app icon"/>
+                        </div>
+                    </t>
+                    <div class="row m-3 details">
+                        <div class="RightCol col-lg-9"
+                             style="background:white;">
+                            <div class="cy-appview_content">
+                                <div class="cy-detailed-icon">
+                                    <div class="telemetry" style="">
+                                        <img itemprop="image"
+                                             style="width: 100%;"
+                                             t-attf-src="data:image/png;base64,{{app.icon}}"
+                                             alt="app icon"
+                                             aria-label="app icon"/>
+                                    </div>
+                                </div>
+                                <div class="cy-apps-card__meta">
+                                    <h3 class="bs-appview_title"
+                                        t-esc="app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="app"/></t>
+                                    <div class="cy-app-auther">
+                                        <a t-attf-href="{{app.website}}"
+                                           style="text-decoration:none;">
+                                            <span class="app-auther"
+                                                  t-esc="app.author"/>
+                                        </a>
+                                    </div>
+                                    <div class="bs-apps-card__meta">
+                                        <ul class="bs-apps-card__meta-items bs-appview-meta__details">
+                                            <li class="bs-apps-card__meta-item">
+                                                <t t-call="cyllo_apps_store.cy_app_rating"/>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="cy-detailed-description"
+                                         style="display: flex; flex-wrap: wrap; margin-top: 12px;">
+                                        <span t-esc="app.description"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cy-appview_detail-demo">
+                                <ul class="nav nav-pills d-flex mb-4 mt-5"
+                                    id="pills-tab" role="tablist"
+                                    style="width: fit-content;margin: 0 auto;gap: 1rem;">
+                                    <li class="nav-item bs-tab_item"
+                                        role="presentation">
+                                        <button class="nav-link bs-nav_item__link active"
+                                                id="pills-home-tab"
+                                                data-bs-toggle="pill"
+                                                data-bs-target="#pills-home"
+                                                type="button" role="tab"
+                                                aria-controls="pills-home"
+                                                aria-selected="true">Description
+                                        </button>
+                                    </li>
+                                    <li class="nav-item bs-tab_item"
+                                        role="presentation">
+                                        <button class="nav-link bs-nav_item__link"
+                                                id="pills-profile-tab"
+                                                data-bs-toggle="pill"
+                                                data-bs-target="#pills-profile"
+                                                type="button" role="tab"
+                                                aria-controls="pills-profile"
+                                                aria-selected="false">License
+                                        </button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active w-100"
+                                         id="pills-home" role="tabpanel"
+                                         aria-labelledby="pills-home-tab">
+                                        <div class="cy-appview-preview">
+                                            <t t-esc="app.description_html"/>
+                                        </div>
+                                        <hr/>
+                                    </div>
+                                    <div class="tab-pane fade w-100"
+                                         id="pills-profile" role="tabpanel"
+                                         aria-labelledby="pills-profile-tab">
+                                        <t t-call="cyllo_apps_store.app_license_template">
+                                            <t t-set="license"
+                                               t-value="app.license"/>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="LeftCol col-lg-3">
+                            <div class="bs-appview__purchase-details sticky-lg-top">
+                                <div class="bs-appview_price-detail">
+                                    <span class="bs-appview__price">Free</span>
+                                    <div class="bs-apps-card__meta-item">
+                                        <span class="cy-apps-card_download-count">
+                                            <i class="fa fa-download"
+                                               style="font-size: 0.75rem;"/>
+                                            <span class="bs-apps-stats__count"
+                                                  t-esc="app.download_count"/>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="download_button"
+                                     style="padding-inline:20px;">
+                                    <a t-attf-href="/web/binary/download_file/{{app.id}}"
+                                       t-att-id="app.id"
+                                       class="btn mt-2 w-100 cy-store-btn cy-download-app">
+                                        Download
+                                    </a>
+                                </div>
+                                <div class="bs-appview_app-detail">
+                                    <div class="bs-app-detail-describition">
+                                        <span class="bs-sm_title">Technical
+                                            Name
+                                        </span>
+                                        <span class="bs-para_text"
+                                              style="font-family: monospace;"
+                                              t-esc="app.technical_name">
+                                        </span>
+                                    </div>
+                                    <div class="bs-app-detail-describition">
+                                        <span class="bs-sm_title">License</span>
+                                        <span class="bs-para_text"
+                                              t-esc="app.license"/>
+                                    </div>
+                                    <div class="bs-app-detail-describition">
+                                        <span class="bs-sm_title">Lines of
+                                            Code
+                                        </span>
+                                        <span class="bs-para_text"
+                                              t-esc="app.line_of_code"/>
+                                    </div>
+                                    <div class="bs-app-detail-describition">
+                                        <span class="bs-sm_title">Website</span>
+                                        <span class="bs-para_text">
+                                            <a t-attf-href="{{app.website}}"
+                                               class="bs-link"
+                                               t-esc="app.website">
+                                            </a>
+                                        </span>
+                                    </div>
+                                    <div class="bs-app-detail-description">
+                                        <div class="bs-appview_item">
+                                            <span class="accordion-header"
+                                                  id="flush-headingOne">
+                                                <button class="accordion-button bs-appview-accordion cy-sm_title collapsed"
+                                                        type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#flush-collapseOne"
+                                                        aria-expanded="false"
+                                                        aria-controls="flush-collapseOne">
+                                                    Dependencies
+                                                </button>
+                                            </span>
+                                            <div id="flush-collapseOne"
+                                                 class="accordion-collapse collapse"
+                                                 aria-labelledby="flush-headingOne"
+                                                 data-bs-parent="#accordionFlushExample"
+                                                 style="">
+                                                <div class="accordion-body bs-accordion_body">
+                                                    <ul>
+                                                        <t t-foreach="result_dict.items()"
+                                                           t-as="dependency">
+                                                            <li>
+                                                                <t t-if="dependency[1]">
+                                                                    <a style="text-decoration:none;"
+                                                                       t-attf-href="/apps{{ '/themes' if cy_app_categ != 'Apps' else '' }}/{{dependency[0]}}">
+                                                                        <!--                                                                       t-attf-href="/apps/module/{{dependency[1]}} if">-->
+                                                                        <span class="text-end cy-para_text"
+                                                                              t-esc="dependency[0]"/>
+                                                                    </a>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <span class="text-end cy-para_text"
+                                                                          t-esc="dependency[0]"/>
+                                                                </t>
+                                                            </li>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bs_appview-purchase--note">
+                                        <span class="bs-para_text">You bought
+                                            this module and need support?
+                                        </span>
+                                        <a href="" class="bs-para_text bs-link">
+                                            Click Here!
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

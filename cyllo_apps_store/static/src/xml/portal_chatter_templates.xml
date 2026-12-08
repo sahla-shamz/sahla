@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="portal_rating.chatter_rating_publisher">
+        <t t-log="rating"/>
+        <t t-log="request,'context'"/>
+        <div class="o_wrating_publisher_container">
+            <button t-if="is_publisher"
+                    t-attf-class="px-2 mb-2 btn-sm border cy-store-btn o_wrating_js_publisher_comment_btn {{ rating.publisher_comment !== '' ? 'd-none' : '' }}"
+                    t-att-data-mes_index="rating.mes_index">
+                <i class="fa fa-comment me-1"/>Reply
+            </button>
+            <div class="o_wrating_publisher_comment mt-2 mb-2">
+                <t t-if="rating.publisher_comment" t-call="portal_rating.chatter_rating_publisher_comment"/>
+            </div>
+        </div>
+    </t>
+</templates>

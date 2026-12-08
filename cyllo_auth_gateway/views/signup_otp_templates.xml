@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Body of the verification email. A plain QWeb view rather than a
+         mail.template: at signup time there is no record to render against,
+         so the values are passed in directly. -->
+    <template id="signup_otp_email" name="Cyllo Signup Verification Email">
+        <div style="margin:0;padding:0;font-family:Inter,Arial,sans-serif;">
+            <div style="max-width:480px;margin:0 auto;padding:24px;">
+                <p style="font-size:15px;color:#1f2937;">
+                    Hello<t t-if="name"> <t t-out="name"/></t>,
+                </p>
+                <p style="font-size:15px;color:#1f2937;">
+                    Use this code to finish creating your Cyllo account:
+                </p>
+                <p style="font-size:32px;font-weight:700;letter-spacing:6px;color:#9ea700;margin:24px 0;text-align:center;">
+                    <t t-out="code"/>
+                </p>
+                <p style="font-size:13px;color:#6b7280;">
+                    The code expires in <t t-out="minutes"/> minutes and can only be used once.
+                </p>
+                <p style="font-size:13px;color:#6b7280;">
+                    If you did not request this you can ignore this email &#8212; no account has been created.
+                </p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Step 2 of signup. Deliberately reuses cyllo_web's login chrome so the
+         two steps look like one flow.
+
+         The modifier class is cy-instance-otp, NOT cy-instance-login: that one
+         is the selector for cyllo_web's LoginBehavior widget, which binds to
+         #login and would throw on this page. Everything visual hangs off the
+         base .cy-instance classes, so the look is identical without the widget. -->
+    <template id="signup_otp_page" name="Cyllo Signup Verification Page">
+        <t t-call="web.frontend_layout">
+            <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+            <t t-set="body_classname" t-value="'bg-100'"/>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <section class="cy-instance cy-instance-otp">
+
+                <!-- Background decoration -->
+                <div class="cy-instance_bg">
+                    <img src="/cyllo_web/static/src/img/hero-des-r.svg" alt=""
+                         class="cy-instance_bg-img"/>
+                </div>
+
+                <!-- Card wrapper -->
+                <div class="cy-instance_box">
+                    <div class="cy-instance_content">
+
+                        <!-- Logo &amp; DB name -->
+                        <div class="cy-login-logo-wrap">
+                            <img src="/cyllo_web/static/src/img/cyllo.svg" alt="Cyllo logo"
+                                 class="cy-login-logo-img"/>
+                            <span t-if="request and request.db" class="cy-current-db-name">
+                                <i class="ri-database-2-line"></i>
+                                <t t-out="request.db"/>
+                            </span>
+                        </div>
+
+                        <div class="cy-step4 cy-form">
+                            <form role="form" action="/signup/verify" method="post"
+                                  novalidate="novalidate">
+                                <input type="hidden" name="csrf_token"
+                                       t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="return_to" t-att-value="return_to"/>
+
+                                <div class="cy-form_title">
+                                    <span class="cy-instance-title">Verify your email</span>
+                                    <span class="cy-login-subtitle">
+                                        Enter the 6-digit code we sent to
+                                        <t t-out="pending_email"/>
+                                    </span>
+                                </div>
+
+                                <div t-if="error" class="cy-login-warning" role="alert">
+                                    <i class="ri-information-line"></i>
+                                    <span t-out="error"/>
+                                </div>
+                                <div t-elif="message" class="cy-login-warning" role="status">
+                                    <i class="ri-information-line"></i>
+                                    <span t-out="message"/>
+                                </div>
+
+                                <div class="floating-label-group">
+                                    <input type="text"
+                                           name="otp_code"
+                                           id="otp_code"
+                                           class="form-control cy-input"
+                                           inputmode="numeric"
+                                           autocomplete="one-time-code"
+                                           pattern="[0-9]*"
+                                           maxlength="6"
+                                           required="required"
+                                           autofocus="autofocus"
+                                           placeholder=" "/>
+                                    <label for="otp_code">Verification code</label>
+                                </div>
+
+                                <div class="cy-login-actions">
+                                    <div class="cy-login-buttons">
+                                        <button type="submit" class="btn btn1">Verify</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <!-- Separate form: a resend is a POST of its own and
+                                 forms cannot nest. -->
+                            <form role="form" action="/signup/resend" method="post"
+                                  class="cy-login_bottom">
+                                <input type="hidden" name="csrf_token"
+                                       t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="return_to" t-att-value="return_to"/>
+                                <div class="cy-login-signup-row">
+                                    <p class="para">
+                                        Didn't get the code?
+                                        <button type="submit" class="click cy-link-button">
+                                            Send a new one
+                                        </button>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+
+                        <p class="para cy-login-db-link">
+                            Wrong email address?
+                            <a class="click" href="/web/signup">Start over</a>
+                        </p>
+
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

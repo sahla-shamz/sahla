@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--  My Repositories -->
+    <template id="my_repositories" name="My Repo">
+        <t t-set="no_footer" t-value="1"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty container container_my_repository">
+                <t t-set="repo_creation" t-value="True"/>
+                <div id="overlay">
+                    <div class="repo-sync-loader"/>
+                </div>
+                <section class="s_text_block pt40 pb40 o_colored_level "
+                         data-snippet="s_text_block">
+                    <div class="d-block">
+                        <div id="repo_alert"
+                             class="alert alert-warning p-5 m-2"
+                             style="display:none" role="alert"/>
+                        <div class="cy-section-header">
+                            <h2 class="bs-section-header-title">My
+                                Repository
+                            </h2>
+                        </div>
+                        <div class="bs-section-body">
+                            <t t-if="not record">
+                                <div class="alert alert-warning p-5 m-2"
+                                     role="alert" style="width:100%;">
+                                    <h4 class="alert-heading">No
+                                        Repositories to
+                                        display !
+                                    </h4>
+                                    <hr/>
+                                    <p>It seems like you haven't created any
+                                        repositories yet.
+                                        <br/>
+                                        Click
+                                        <a data-bs-toggle="modal"
+                                           data-bs-target="#CreateRepo"
+                                           class="alert-link"
+                                           style="cursor:pointer;">here
+                                        </a>
+                                        to start creating a new repository.
+                                    </p>
+                                </div>
+                            </t>
+                            <t t-foreach="record" t-as="data">
+                                <div class="bs-apps-card bs-repo__card">
+                                    <div class="bs-apps-repo__content">
+                                        <div class="bs-repo_detail">
+                                            <a t-attf-href="/my-repo/modules/{{slug(data)}}"
+                                               style="text-decoration: none">
+                                                <div class="bs-apps-card__meta">
+                                                    <h3 class="bs-apps-card__title bs-repo-card__title"
+                                                        t-esc="data.name">
+                                                    </h3>
+                                                    <span class="bs-apps-card__vendor bs-apps-card__vendor--verified"
+                                                          title="Verified"
+                                                          t-esc="data.owner">
+                                                    </span>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="bs-repo_detail bs-repo_card-btnGrp">
+                                            <t t-if="data.app_ids">
+                                                <button class="btn cy-store-btn bs-button_active bs-repo_syn-btn sync_modules"
+                                                        t-att-id="data.id">
+                                                    Update Module List
+                                                </button>
+                                            </t>
+                                            <t t-else="">
+                                                <button class="btn cy-store-btn bs-button_active bs-repo_syn-btn sync_modules"
+                                                        t-att-id="data.id">
+                                                    Sync Modules
+                                                </button>
+                                            </t>
+                                            <a href=""
+                                               class="bs-link bs-repo_branch-state"/>
+                                            <i
+                                                    class="ri-git-branch-line"/>
+                                            <t t-esc="data.branch"/>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+            <!--     MODAL       -->
+            <div role="dialog" id="CreateRepo" class="modal fade" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <header class="modal-header create-repo-header">
+                            <h4 class="modal-title">Create Repository
+                                <span class="o_subtitle text-muted small"/>
+                            </h4>
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"
+                                    tabindex="-1"/>
+                        </header>
+                        <div class="modal-body">
+                            <t t-call="cyllo_apps_store.create_repo_modal"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--     MODAL       -->
+        </t>
+    </template>
+    <!--  View Modules/Apps  -->
+    <template id="modules_view_template" name="Modules">
+        <t t-set="no_footer" t-value="1"/>
+        <t t-call="website.layout">
+            <div class="oe_structure container container_my_repository cyllo-apps">
+                <t t-set="repo_creation" t-value="True"/>
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a t-attf-href="/my-repo">Repo
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <t t-esc="repo"/>
+                            </li>
+                        </ol>
+                    </nav>
+                    <div class="cy-section-header">
+                        <h2 class="bs-section-header-title" t-esc="repo">
+                            Modules
+                        </h2>
+                    </div>
+                    <div class="bs-section-body">
+                        <t t-if="not modules">
+                            <div class="p-5 m-2" style="width:100%;">
+                                <h4 class="alert-heading">No Apps to
+                                    display !
+                                </h4>
+                                <hr/>
+                                <p>Click <a href="/my-repo"
+                                            style="cursor:pointer;">here
+                                </a> to return to the repository page
+                                </p>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <t t-foreach="modules" t-as="app">
+                                <div class="bs-apps-card bs-repo__card">
+                                    <div class="bs-apps-repo__content">
+                                        <div class="bs-repo_detail">
+                                            <div class="bs-repo-card-app_icon">
+                                                <img t-attf-src="data:image/png;base64,{{app.icon}}"
+                                                     class="bs-repo-card-app_icon"/>
+                                            </div>
+                                            <div class="bs-apps-card__meta cy-app-auther">
+                                                <h3 class="bs-apps-card__title bs-repo-card__title"
+                                                    t-esc="app.name"/>
+                                                <span class="bs-apps-card__vendor app-auther"
+                                                      title="Verified">
+                                                    <t t-esc="app.author"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="bs-module__detail">
+                                            <div class="bs-repo_detail ">
+                                                <a href=""
+                                                   class="bs-link  bs-module_branch-state">
+                                                    <i
+                                                            class="ri-git-branch-line"
+                                                            t-esc="app.apps_id.branch"/>
+                                                </a>
+                                                <div class="bs-apps-card__meta-item">
+                                                    <span class="cy-apps-card_download-count">
+                                                        <i class="fa fa-download"/>
+                                                        <span class="bs-apps-stats__count"
+                                                              t-esc="app.download_count"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <div role="dialog" id="CreateRepo" class="modal fade" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <header class="modal-header create-repo-header">
+                            <h4 class="modal-title">Create Repository
+                                <span class="o_subtitle text-muted small"/>
+                            </h4>
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"
+                                    tabindex="-1"/>
+                        </header>
+                        <div class="modal-body">
+                            <t t-call="cyllo_apps_store.create_repo_modal"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

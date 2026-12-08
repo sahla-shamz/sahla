@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="app_template" name="Cyllo Apps">
+        <t t-set="no_footer" t-value="1"/>
+        <t t-call="website.layout">
+            <div class="cyllo_apps container" style="">
+                <t t-set="test_app" t-value="True"/>
+                <t t-set="cy_app_theme" t-value="'Apps'"/>
+                <br/>
+                <t t-if="app_type and app_type != 'False'">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a t-attf-href="/apps">Apps
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <t t-esc="app_type"/>
+                            </li>
+                        </ol>
+                    </nav>
+                </t>
+                <!--FEATURED APPS -->
+                <section class="bs-section bs-feature-container">
+                    <t t-call="cyllo_apps_store.featured_app_template"/>
+                </section>
+                <!--FEATURED APPS                    -->
+                <section class="cy_filter_section col-md-12 cy-border_bottom px-md-2">
+                    <ul>
+                        <div id="myBtnContainer" style="display: flex;">
+                            <li class="nav-item dropdown o_no_autohide_item">
+                                <a href="#" role="button"
+                                   data-bs-toggle="dropdown"
+                                   class="dropdown-toggle btn  border-0 fw-bold btn_category_filter">
+                                    <span class="small">Category</span>
+                                </a>
+                                <div role="menu"
+                                     class="dropdown-menu cy_category_dropdown">
+                                    <a href="/apps" role="menuitem"
+                                       class="dropdown-item ps-3">All
+                                    </a>
+                                    <t t-foreach="categories" t-as="category">
+                                        <a t-attf-href="/apps/category/{{slug(category)}}"
+                                           role="menuitem"
+                                           class="dropdown-item ps-3">
+                                            <t t-esc="category.name"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </li>
+                            <div class="dropdown dropdown-menu dropdown-menu-end"
+                                 role="menu"
+                                 id="category_items">
+                                <t t-foreach="categories" t-as="category">
+                                    <a class="dropdown-item">
+                                        <span t-esc="category"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                        <li class="nav-item ml-auto">
+                        </li>
+                    </ul>
+                </section>
+                <div class="cy-app-list">
+                    <div style="display:flex;">
+                        <div class="leftCol">
+                        </div>
+                        <div style="overflow:hidden;width: 100%;">
+                            <t t-if="not search_apps">
+                                <!--              Section Top Apps                  -->
+                                <div class="section_apps">
+                                    <h3 class=" px-md-2 mt24 clearfix cy_header_title">
+                                        <t t-if="app_category">
+                                            <span class="bs-section-header-title">
+                                                Cyllo Apps:
+                                                <span t-esc="app_category.name"/>
+                                            </span>
+                                            <a class="bs-section-header-link view_all_app"
+                                               id="viewAllTop"
+                                               style="float:inline-end"
+                                               t-attf-href="/apps/category/{{slug(app_category)}}/show/top_categ">View
+                                                all
+                                            </a>
+                                        </t>
+                                        <t t-elif="not app_category and apps">
+                                            <span class="bs-section-header-title">
+                                                Top Apps
+                                            </span>
+                                            <a class="bs-section-header-link view_all_app"
+                                               id="viewAllTop"
+                                               style="float:inline-end"
+                                               t-attf-href="apps/show/top_apps">View all
+                                            </a>
+                                        </t>
+                                    </h3>
+                                    <t t-if="apps">
+                                        <div class="top-apps px-md-2 row cy-apps-list">
+                                            <t t-foreach="apps" t-as="app">
+                                                <div class="col-md-6 col-lg-4 col-xl-3"
+                                                     style="padding: 16px;">
+                                                    <div class="card  cardGroup top-apps">
+                                                        <div class="card-app-body">
+                                                            <div class="card_header">
+                                                            <a t-attf-href="/apps/{{app.technical_name}}"
+                                                                   style="text-decoration: none">
+                                                                    <div class="app-banner">
+                                                                        <div class="o_text_002">
+                                                                            <p class="card-text"
+                                                                               t-esc="app.summary">
+                                                                            </p>
+                                                                        </div>
+                                                                        <img itemprop="image"
+                                                                             style="width: 100%; height:100%"
+                                                                             t-attf-src="data:image/png;base64,{{app.banner}}"
+                                                                             alt="app icon"
+                                                                             t-att-aria-label="'Banner of %s' % app.name"/>
+                                                                    </div>
+                                                                </a>
+                                                                <div class="app-body">
+                                                                    <div class="delayLoadImage">
+                                                                        <img itemprop="image"
+                                                                             t-attf-src="data:image/png;base64,{{app.icon}}"
+                                                                             alt="app icon"
+                                                                             aria-label="app icon"/>
+                                                                    </div>
+                                                                    <div class="app-details">
+                                                                        <h3 class="cy-app-name"
+                                                                            t-esc="app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="app"/></t>
+                                                                        <div class=""
+                                                                             style="justify-content: space-between;">
+                                                                            <div class="cy-app-auther">
+                                                                                <span class="app-auther"
+                                                                                      t-esc="app.author"/>
+                                                                            </div>
+                                                                            <div class="cy-app-properties">
+                                                                                <h5>
+                                                                                    Free
+                                                                                </h5>
+                                                                                <span class="cy-apps-card_download-count">
+                                                                                    <i class="fa fa-download"/>
+                                                                                    <span class="bs-apps-stats__count"
+                                                                                          t-esc="app.download_count"/>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <div class="bs-pagination-container"
+                                             id="paginationContainer"
+                                             style="display:none">
+                                            <t t-call="website.pager">
+                                                <t t-set="_classes">
+                                                    bs-paginations
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!--              Section Top Apps                  -->
+                                <!--              Section New Apps                  -->
+                                <div class="section_apps">
+                                    <t t-if="new_apps">
+                                        <h3 class="clearfix px-md-2 cy_header_title">
+                                            <span class="bs-section-header-title">New Apps
+                                            </span>
+                                            <a class="bs-section-header-link view_all_app"
+                                               style="float:inline-end"
+                                               t-attf-href="apps/show/new_apps"
+                                               id="viewAllNew">
+                                                View all
+                                            </a>
+                                        </h3>
+                                        <div class="new-apps px-md-2 row cy-apps-list">
+                                            <t t-set="count" t-value="0"/>
+                                            <t t-foreach="new_apps" t-as="new">
+                                                <div class="col-md-6 col-lg-4 col-xl-3"
+                                                     style="padding: 16px;">
+                                                    <div class="card cardGroup new-apps">
+                                                        <div class="card-app-body">
+                                                            <div class="card_header">
+<!--                                                                <a t-attf-href="/apps/{{slug(new)}}"-->
+                                                                <a t-attf-href="/apps/{{new.technical_name}}"
+                                                                   style="text-decoration: none">
+                                                                    <div class="app-banner">
+                                                                        <div class="o_text_002">
+                                                                            <p class="card-text"
+                                                                               t-esc="new.summary">
+                                                                            </p>
+                                                                        </div>
+                                                                        <img itemprop="image"
+                                                                             style="width: 100%;"
+                                                                             t-attf-src="data:image/png;base64,{{new.banner}}"
+                                                                             alt="app icon"
+                                                                             t-att-aria-label="'Banner of %s' % new.name"/>
+                                                                    </div>
+                                                                </a>
+                                                                <div class="app-body">
+                                                                    <div class="delayLoadImage">
+                                                                        <img itemprop="image"
+                                                                             t-attf-src="data:image/png;base64,{{new.icon}}"
+                                                                             alt="app icon"
+                                                                             aria-label="app icon"/>
+                                                                    </div>
+                                                                    <div class="app-details">
+                                                                        <h3 class="cy-app-name"
+                                                                            t-esc="new.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="new"/></t>
+                                                                        <div class=""
+                                                                             style="justify-content: space-between;">
+                                                                            <div class="cy-app-auther">
+                                                                                <span class="app-auther"
+                                                                                      t-esc="new.author"/>
+
+                                                                            </div>
+                                                                            <div class="cy-app-properties">
+                                                                                <h5>
+                                                                                    Free
+                                                                                </h5>
+                                                                                <span class="cy-apps-card_download-count">
+                                                                                    <i class="fa fa-download"/>
+                                                                                    <span class="bs-apps-stats__count"
+                                                                                          t-esc="new.download_count"/>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <div class="bs-pagination-container"
+                                             style="display:none">
+                                            <t t-call="website.pager">
+                                                <t t-set="_classes">
+                                                    bs-paginations
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!--              Section New Apps                  -->
+                                <!--              Section Most Downloaded           -->
+                                <div class="section_apps">
+                                    <t t-if="most_downloaded">
+                                        <h3 class="clearfix px-md-2 cy_header_title">
+                                            <span class="bs-section-header-title">Most
+                                                Downloaded Apps
+                                            </span>
+                                            <a class="bs-section-header-link view_all_app"
+                                               id="viewAllTop"
+                                               style="float:inline-end"
+                                               t-attf-href="apps/show/most_download">
+                                                View all
+                                            </a>
+                                        </h3>
+                                        <div class="top-apps row px-md-2 cy-apps-list">
+                                            <t t-foreach="most_downloaded" t-as="d_app">
+                                                <div class="col-md-6 col-lg-4 col-xl-3"
+                                                     style="padding: 16px;">
+                                                    <div class="card  cardGroup top-apps">
+                                                        <div class="card-app-body">
+                                                            <div class="card_header">
+<!--                                                                <a t-attf-href="/apps/{{slug(d_app)}}"-->
+                                                                <a t-attf-href="/apps/{{d_app.technical_name}}"
+                                                                   style="text-decoration: none">
+                                                                    <div class="app-banner">
+                                                                        <div class="o_text_002">
+                                                                            <p class="card-text"
+                                                                               t-esc="d_app.summary">
+                                                                            </p>
+                                                                        </div>
+                                                                        <img itemprop="image"
+                                                                             style="width: 100%; height:100%"
+                                                                             t-attf-src="data:image/png;base64,{{d_app.banner}}"
+                                                                             alt="app icon"
+                                                                             t-att-aria-label="'Banner of %s' % d_app.name"/>
+                                                                    </div>
+                                                                </a>
+                                                                <div class="app-body">
+                                                                    <div class="delayLoadImage">
+                                                                        <img itemprop="image"
+                                                                             t-attf-src="data:image/png;base64,{{d_app.icon}}"
+                                                                             alt="app icon"
+                                                                             aria-label="app icon"/>
+                                                                    </div>
+                                                                    <div class="app-details">
+                                                                        <h3 class="cy-app-name"
+                                                                            t-esc="d_app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="d_app"/></t>
+                                                                        <div class=" "
+                                                                             style="justify-content: space-between;">
+                                                                            <div class="cy-app-auther">
+                                                                                <span class="app-auther"
+                                                                                      t-esc="d_app.author"/>
+                                                                            </div>
+                                                                            <div class="cy-app-properties">
+                                                                                <h5>
+                                                                                    Free
+                                                                                </h5>
+                                                                                <span class="cy-apps-card_download-count">
+                                                                                    <i class="fa fa-download"/>
+                                                                                    <span class="bs-apps-stats__count"
+                                                                                          t-esc="d_app.download_count"/>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <div class="bs-pagination-container"
+                                             id="paginationContainer"
+                                             style="display: none;">
+                                            <t t-call="website.pager">
+                                                <t t-set="_classes">
+                                                    bs-paginations
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                                <t t-if="not apps and not new_apps and not most_downloaded">
+                                    <center class="nothing_to_display">
+                                        <p>No Apps Found to display</p>
+                                    </center>
+                                </t>
+                                <!--              Section Most Downloaded           -->
+                            </t>
+                            <div>
+                                <t t-if="search_apps">
+                                    <h3 class="mt24 px-md-2 clearfix">
+                                        <span class="fw-light">Cyllo Apps :
+                                            <span t-esc="search"/>
+                                        </span>
+                                    </h3>
+                                    <div class="search_apps px-md-2 row">
+                                        <t t-foreach="search_apps" t-as="s_app">
+                                            <div class="col-md-6 col-lg-4 col-xl-3"
+                                                 style="padding: 16px;">
+                                                <div class="card cardGroup search-apps"
+                                                     style="width: 100%">
+                                                    <div class="card-app-body">
+                                                        <div class="card_header">
+<!--                                                            <a t-attf-href="/apps/{{slug(s_app)}}"-->
+                                                            <a t-attf-href="/apps/{{s_app.technical_name}}"
+                                                               style="text-decoration: none">
+                                                                <div class="app-banner">
+                                                                    <div class="o_text_002">
+                                                                        <p class="card-text" t-esc="s_app.summary">
+                                                                        </p>
+                                                                    </div>
+                                                                    <img itemprop="image" class="cy-app-icon"
+                                                                         style="width: 100%;"
+                                                                         t-attf-src="data:image/png;base64,{{s_app.banner}}"
+                                                                         alt="app icon"
+                                                                         t-att-aria-label="'Banner of %s' % s_app.name"/>
+                                                                </div>
+                                                            </a>
+                                                            <div class="app-body">
+                                                                <div class="delayLoadImage">
+                                                                    <img itemprop="image"
+                                                                         t-attf-src="data:image/png;base64,{{s_app.icon}}"
+                                                                         alt="app icon"
+                                                                         aria-label="app icon"/>
+                                                                </div>
+                                                                <div class="app-details">
+                                                                    <span t-esc="s_app.name"/>
+<t t-call="cyllo_apps_store.cy_verified_badge"><t t-set="verified_app" t-value="s_app"/></t>
+                                                                    <div class="cy-app-auther">
+                                                                        <span class="app-auther"
+                                                                              t-esc="s_app.author"/>
+                                                                    </div>
+                                                                    <div class="cy-app-properties d-flex">
+                                                                        <h5>
+                                                                            Free
+                                                                        </h5>
+                                                                        <span class="cy-apps-card_download-count">
+                                                                            <i class="fa fa-download"/>
+                                                                            <span class="bs-apps-stats__count"
+                                                                                  t-esc="s_app.download_count"/>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="bs-pagination-container"
+                                         id="paginationContainer"
+                                         style="display: none;">
+                                        <t t-call="website.pager">
+                                            <t t-set="_classes">
+                                                bs-paginations
+                                            </t>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="cyllo_apps_store.cy_header_text_element"
+              inherit_id="website.placeholder_header_text_element"
+              name="Header Text element">
+        <xpath expr="." position="replace">
+            <li t-attf-class="#{_item_class}">
+            </li>
+        </xpath>
+    </template>
+    <template id="cyllo_apps_store.user_sign_in" name="User Sign In"
+              inherit_id="portal.user_sign_in">
+        <xpath expr="." position="replace">
+            <li t-nocache="Profile session and user group can change unrelated to parent caches."
+                t-nocache-_item_class="_item_class"
+                t-nocache-_link_class="_link_class"
+                groups="base.group_public"
+                t-attf-class="#{_item_class} o_no_autohide_item">
+                <a t-attf-href="/web/login"
+                   t-attf-class="#{_link_class} cy_login_icon">
+                    <i class="fa fa-sign-in me-2"/>Sign in
+                    <span t-if="request.session.profile_session"
+                          class="text-danger fa fa-circle"/>
+                </a>
+            </li>
+        </xpath>
+    </template>
+    <template id="website_navbar_cyllo"
+              inherit_id="website.header_search_box"
+              name="Template Header Theme" active="True">
+        <xpath expr="//li[@t-attf-class='#{_item_class}']" position="replace">
+            <t t-if="test_app">
+                <ul class="navbar-nav bs-navbar_switch">
+                    <li class="nav-item bs-nav_item">
+                        <a t-attf-class="nav-link bs-nav_item__link app_category #{'active' if cy_app_theme == 'Apps' else ''}"
+                           style="font-weight: 600;"
+                           t-attf-href="/apps?search=False">Apps
+                        </a>
+                    </li>
+                    <li class="nav-item bs-nav_item">
+                        <a t-attf-class="nav-link bs-nav_item__link theme_category #{'active' if cy_app_theme == 'Themes' else ''}"
+                           style="font-weight: 600;"
+                           t-attf-href="/apps/themes?search=False">Themes
+                        </a>
+                    </li>
+                </ul>
+            </t>
+            <t t-else="">
+                <li t-attf-class="#{_item_class}">
+                    <t t-if="_layout == 'modal'">
+                        <div class="modal fade" id="o_search_modal"
+                             aria-hidden="true" tabindex="-1">
+                            <div class="modal-dialog modal-lg pt-5">
+                                <div class="modal-content mt-5">
+                                    <t t-call="website.header_search_box_input">
+                                        <t t-set="_classes"
+                                           t-valuef="input-group-lg"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                        <a t-attf-class="btn rounded-circle p-1 lh-1 #{_button_classes or 'bg-o-color-3'} o_not_editable"
+                           data-bs-target="#o_search_modal"
+                           data-bs-toggle="modal" role="button" title="Search">
+                            <i class="oi oi-search fa-stack lh-lg"/>
+                        </a>
+                    </t>
+                    <t t-else="">
+                        <t t-call="website.header_search_box_input"/>
+                    </t>
+                </li>
+            </t>
+        </xpath>
+    </template>
+    <template id="cyllo_apps_store.create_repo_button"
+              inherit_id="website.header_call_to_action"
+              name="Header Call to Action" active="True">
+        <xpath expr="." position="replace">
+            <t t-if="repo_creation">
+                <li t-attf-class="#{_item_class}">
+                    <div t-attf-class="oe_structure oe_structure_solo #{_div_class}">
+                        <section
+                                class="oe_unremovable oe_unmovable s_text_block create_user_repo"
+                                data-snippet="s_text_block" data-name="Text">
+                            <div class="container">
+                                <a id="btn_create_repository"
+                                   class="oe_unremovable btn cy-store-btn btn_cta"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#CreateRepo">
+                                    Create Repo
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+                </li>
+            </t>
+        </xpath>
+    </template>
+    <template id="custom_option_header_brand_logo"
+              inherit_id="website.placeholder_header_brand"
+              name="Custom Header Brand Logo" active="True">
+        <!-- Inheriting the original template -->
+        <xpath expr="//a[@data-name='Navbar Logo']" position="replace">
+            <!-- Replacing the logo with your custom logo or content -->
+            <a data-name="Navbar Logo" href="/"
+               t-attf-class="navbar-brand logo">
+                <img src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNzkuNTggMTY4Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjOWVhNzAwOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfNCIgZGF0YS1uYW1lPSJMYXllciA0Ij4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0wLDg2LjU5YzAtMjguOCwyMS40Mi01MC45NSw1MC43Ny01MC45NSwyNS4yOSwwLDQxLjU0LDE2LjI1LDQ1Ljk3LDMxLjM4bC0yMS4wNSw4LjMxYy0zLjE0LTExLjI2LTEyLTE4LjgzLTI0LjU1LTE4LjgzLTE1LjUxLDAtMjcuNjksMTEuODItMjcuNjksMjkuOTFzMTIuMTgsMjkuOTEsMjcuODgsMjkuOTFjMTIuNTUsMCwyMS43OS03LjU3LDI0LjkyLTE4LjY1bDIxLjA1LDguNDljLTQuNDMsMTQuNzctMjAuNjgsMzEuMDItNDYuNTIsMzEuMDItMjguOTksMC01MC43OC0yMS43OS01MC43OC01MC41OVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMjc1LjgyLDg2LjRjMC0yOS4xNywyMS40Mi01MC45NSw1MS44OC01MC45NXM1MS44OCwyMS43OSw1MS44OCw1MC45NS0yMS42LDUwLjc3LTUxLjg4LDUwLjc3LTUxLjg4LTIxLjc5LTUxLjg4LTUwLjc3Wm04MC4xMi0uMThjMC0xNy4zNS0xMS4yNi0yOS43Mi0yOC4wNi0yOS43MnMtMjguNjIsMTIuMzctMjguNjIsMjkuOTEsMTEuNjMsMjkuOTEsMjguNjIsMjkuOTEsMjguMDYtMTIuNTUsMjguMDYtMzAuMDloMFoiLz4KICAgICAgPGc+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMTk1LjMzLDM3LjY2bC0zNy4xMSw5Ny4yOS0xMi41NSwzMy4wNWgtMjMuMDhsMTMuMjktMzMuMDVoLTcuMzlsLTM0LjM0LTk3LjI5aDI0LjE5bDI1LjExLDc4LjQ2LDI3LjUxLTc4LjQ2aDI0LjM3WiIvPgogICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMTM2LjYzIiB5PSIxMDYuMTUiIHdpZHRoPSIxNi41MyIgaGVpZ2h0PSIxMi4yNiIvPgogICAgICA8L2c+CiAgICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIyMDEuNDIgMTYuMTggMjAxLjQyIDEzNC45NiAyMjQuODcgMTM0Ljk2IDIyNC44NyAwIDIwMS40MiAxNi4xOCIvPgogICAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjQxLjExIDE2LjE4IDI0MS4xMSAxMzQuOTYgMjY0LjU2IDEzNC45NiAyNjQuNTYgMCAyNDEuMTEgMTYuMTgiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg=='
+                     aria-label="Cyllo Logo" alt="Cyllo Logo"/>
+                <span t-if="cy_app_theme" class="cy_brand_text">Store</span>
+                <span t-else="" class="cy_brand_text">Forum</span>
+            </a>
+            <form t-if="cy_app_theme"
+                  class="search-form search_apps_themes d-flex align-items-center"
+                  t-att-action="'/apps/themes' if cy_app_theme == 'Themes' else '/apps'">
+                <div role="search" class="input-group app_search_box">
+                    <input type="text" name="search"
+                           class="bs-searchbar"
+                           placeholder="Search for apps, categories, versions and more"
+                    />
+                    <button type="submit" aria-label="Search"
+                            title="Search" id="submit_search"
+                            class="btn oe_search_button btn search-icon bs-search-icon">
+                        <i class="oi oi-search"/>
+                    </button>
+                </div>
+            </form>
+        </xpath>
+    </template>
+    <template id="inherit_template_header_mobile"
+              inherit_id="website.template_header_mobile"
+              name="Inherited Template Header Mobile">
+        <xpath expr="//ul[@class='o_header_mobile_buttons_wrap navbar-nav flex-row align-items-center gap-2 mb-0']/li[1]"
+               position="before">
+            <li>
+                <button class="btn oe_search_button btn search-icon bs-search-icon"
+                        id="bs-mobile-search">
+                    <i class="oi oi-search"/>
+                </button>
+            </li>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_view_apps" model="ir.actions.act_window">
+        <field name="name">Apps</field>
+        <field name="res_model">cyllo.apps</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Repo and sync modules
+            </p>
+        </field>
+    </record>
+    <!-- Apps Kanban View   -->
+    <record id="view_cyllo_apps_kanban" model="ir.ui.view">
+        <field name="name">view.cyllo.apps.kanban</field>
+        <field name="model">cyllo.apps</field>
+        <field name="arch" type="xml">
+            <kanban create="0">
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="category"/>
+                <field name="author"/>
+                <field name="version"/>
+                <field name="rating_ids"/>
+                <field name="is_published"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_card">
+                                <div class="oe_kanban_card_header">
+                                    <div class="oe_kanban_card_title">
+                                        <field name="name"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_card_content">
+                                    <field name="technical_name"/>
+                                </div>
+                                <div class="oe_kanban_card_footer">
+                                    <button name="action_download_modules"
+                                            string="Download"
+                                            type="object"
+                                            class="oe_highlight"/>
+                                    <field name="is_published"
+                                           string="Published"
+                                           widget="boolean_toggle"
+                                           class="text-end"/>
+                                    <field name="top_apps"
+                                           string="Is Top App"
+                                           widget="boolean_toggle"
+                                           class="text-end"/>
+                                    <field name="verified"
+                                           string="Verified"
+                                           widget="boolean_toggle"
+                                           class="text-end"
+                                           groups="base.group_system"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- Apps Kanban View   -->
+    <!--Apps Form view    -->
+    <record id="view_cyllo_apps_form" model="ir.ui.view">
+        <field name="name">view.cyllo.apps.form</field>
+        <field name="model">cyllo.apps</field>
+        <field name="arch" type="xml">
+            <form string="Cybro App Form">
+                <header>
+                    <button name="action_download_modules"
+                            string="Download"
+                            type="object"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="row justify-content-between position-relative w-100 m-0 mb-2">
+                        <div class="oe_title mw-75 ps-0 pe-2">
+                            <h1 class="d-flex flex-row align-items-center">
+                                <field name="name"
+                                       style="font-size: min(4vw, 2.6rem);"/>
+                            </h1>
+                        </div>
+                        <div class="m-0 p-0 d-flex position-relative"
+                             style="width: fit-content;">
+                            <field name="icon" widget="image"
+                                   class="oe_avatar m-0"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="technical_name"/>
+                            <field name="category_id"/>
+                            <field name="category"/>
+                            <field name="depends"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="summary"/>
+                            <field name="author"/>
+                            <field name="website"/>
+                            <field name="version"/>
+                            <field name="images"/>
+                            <field name="license"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="apps_path"/>
+                            <field name="apps_id"/>
+                            <field name="line_of_code"/>
+                            <field name="download_count"/>
+                        </group>
+                        <group>
+                            <field name="is_published"
+                                   string="Published"
+                                   widget="boolean_toggle"
+                                   class="text-end"/>
+                            <field name="top_apps"
+                                   widget="boolean_toggle"
+                                   class="text-end"/>
+                            <field name="verified" widget="boolean_toggle"
+                                   class="text-end" groups="base.group_system"/>
+                            <field name="verified_by" groups="base.group_system"
+                                   invisible="not verified"/>
+                            <field name="verified_date" groups="base.group_system"
+                                   invisible="not verified"/>
+                            <field name="banner" filename="banner_name" widget="binary"/>
+                            <field name="banner_name" invisible="1"/>
+                            <field name="thumbnail_image" filename="thumbnail_image_name" widget="binary"/>
+                            <field name="thumbnail_image_name" invisible="1"/>
+                            <field name="theme_screenshot" filename="theme_screenshot_name" widget="binary"/>
+                            <field name="theme_screenshot_name" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"
+                           options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--Apps Form view -->
+    <!--Apps Search view -->
+    <record id="view_cyllo_apps_search" model="ir.ui.view">
+        <field name="model">cyllo.apps</field>
+        <field name="arch" type="xml">
+            <search string="Filters">
+                <field name="name" string="Filter Name"/>
+                <filter string="Published" domain="[('is_published','=',True)]" name="published"
+                        help="Filters visible only for published apps"/>
+                <filter string="Verified" name="verified" domain="[('verified', '=', True)]"/>
+                <separator/>
+                <filter string="Apps" name="apps" domain="[('category_id.parent_id', '=', 'Apps')]"/>
+                <filter string="Themes" name="themes" domain="[('category_id.parent_id', '=', 'Themes')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="category" domain="[]" context="{'group_by':'category_id'}"/>
+                </group>
+                <field name="technical_name"/>
+                <field name="apps_id"/>
+            </search>
+        </field>
+    </record>
+</odoo>

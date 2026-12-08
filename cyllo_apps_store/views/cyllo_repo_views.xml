@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_view_repository" model="ir.actions.act_window">
+        <field name="name">Repository</field>
+        <field name="res_model">cyllo.repo</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new database configuration.
+            </p>
+        </field>
+    </record>
+    <!--    Repository Kanban View-->
+    <record id="view_cyllo_repo_kanban" model="ir.ui.view">
+        <field name="name">view.cyllo.repo.kanban</field>
+        <field name="model">cyllo.repo</field>
+        <field name="arch" type="xml">
+            <kanban class="o_hr_employee_kanban">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_hr_kanban_record">
+                            <div class="oe_kanban_details">
+                                <div class="row mb4">
+                                    <div class="col-6 o_kanban_record_headings">
+                                        <strong>
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <field name="branch"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <field name="owner"/>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <field name="user_id"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_cyllo_repo_tree" model="ir.ui.view">
+        <field name="name">view.cyllo.repo.tree</field>
+        <field name="model">cyllo.repo</field>
+        <field name="arch" type="xml">
+            <tree string="Cybro Apps Tree">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="owner"/>
+                <field name="branch"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Cybro apps Form View -->
+    <record id="view_cyllo_repo_form" model="ir.ui.view">
+        <field name="name">view.cyllo.repo.form</field>
+        <field name="model">cyllo.repo</field>
+        <field name="arch" type="xml">
+            <form string="Cybro Apps Form">
+                <header>
+                    <button name="action_sync_repo"
+                            string="Update Module List"
+                            type="object" class="oe_highlight"
+                            invisible="not app_ids"/>
+                    <button name="action_sync_repo" string="Sync Modules"
+                            type="object" class="oe_highlight"
+                            invisible="app_ids"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="user_id"/>
+                        <field name="owner"/>
+                        <field name="branch"/>
+                        <field name="access" password="True"/>
+                    </group>
+                    <notebook>
+                        <page string="Apps">
+                            <button class="btn btn-primary mb-4 m-0" name="action_publish_all" type="object"
+                                    invisible="not app_ids" icon="fa-check" string="Publish All"/>
+                            <br/>
+                            <field name="app_ids">
+                                <kanban create="0">
+                                    <field name="name"/>
+                                    <field name="technical_name"/>
+                                    <field name="category"/>
+                                    <field name="author"/>
+                                    <field name="version"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click oe_kanban_card">
+                                                <div class="row mb4">
+                                                    <div class="oe_kanban_card_header">
+                                                        <strong class="oe_kanban_card_title">
+                                                            <field name="name"/>
+                                                        </strong>
+                                                    </div>
+                                                    <div class="oe_kanban_card_content">
+                                                        <field name="technical_name"/>
+                                                    </div>
+                                                    <div class="oe_kanban_card_footer pt-4">
+                                                        <button name="action_download_modules"
+                                                                string="Download"
+                                                                type="object"
+                                                                class="oe_highlight"/>
+                                                        <div style="float:right;">
+                                                            <label class="col-sm-auto px-2"
+                                                                   for="is_published">
+                                                                <span>
+                                                                    Publish
+                                                                </span>
+                                                            </label>
+                                                            <field name="is_published"
+                                                                   string="Published"
+                                                                   widget="boolean_toggle"
+                                                                   class="text-end "/>
+                                                            <br/>
+                                                            <label class="col-sm-auto px-2"
+                                                                   for="top_apps">
+                                                                <span>
+                                                                    Is Top App
+                                                                </span>
+                                                            </label>
+                                                            <field name="top_apps"
+                                                                   string="Is Top App"
+                                                                   widget="boolean_toggle"
+                                                                   class="text-end" invisible="not is_published"/>
+                                                            <br/>
+                                                            <label class="col-sm-auto px-2" for="verified"
+                                                                   groups="base.group_system">
+                                                                <span>Verified</span>
+                                                            </label>
+                                                            <field name="verified" string="Verified"
+                                                                   widget="boolean_toggle" class="text-end"
+                                                                   groups="base.group_system"
+                                                                   invisible="not is_published"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

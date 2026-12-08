@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- To close selected periods -->
+    <record id="model_cyllo_apps_action" model="ir.actions.server">
+        <field name="name">Publish Modules</field>
+        <field name="model_id" ref="model_cyllo_apps"/>
+        <field name="binding_model_id" ref="cyllo_apps_store.model_cyllo_apps"/>
+        <field name="state">code</field>
+        <field name="code">
+            records.publish_modules()
+        </field>
+    </record>
+</odoo>

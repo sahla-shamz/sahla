@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Cyllo App Store",
+    'version': "1.0",
+    'summary': "Explore and Download Cyllo Apps and Themes.",
+    'description': "This module provides a user-friendly interface for searching and downloading Cyllo Apps and Themes."
+                   "Users can explore apps organized by categories.",
+    'author': 'Cyllo',
+    'maintainer': 'Cyllo',
+    'company': 'Cyllo',
+    "website": "https://www.cyllo.com",
+    'depends': ['base', 'website', 'rating', 'portal'],
+    'data': [
+        "security/ir.model.access.csv",
+        "security/cyllo_apps_store_security.xml",
+        "data/ir_actions_server_data.xml",
+        "data/website_menu_data.xml",
+        'data/app_category_demo.xml',
+        "views/cyllo_repo_views.xml",
+        "views/cyllo_apps_views.xml",
+        "views/menu_items.xml",
+        "views/header_templates.xml",
+        "views/app_list_templates.xml",
+        "views/website_templates.xml",
+        "views/cyllo_repository_templates.xml",
+        "views/featured_app_views.xml",
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'cyllo_apps_store/static/src/css/app_store.css',
+            'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap',
+            'https://code.jquery.com/jquery-3.6.4.min.js',
+            'cyllo_apps_store/static/src/js/cy_header.js',
+            'cyllo_apps_store/static/src/js/cybro_apps_store.js',
+            'cyllo_apps_store/static/src/xml/portal_chatter_templates.xml',
+        ],
+    },
+    'external_dependancy': ['lxml'],
+    'license': 'LGPL-3',
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+}

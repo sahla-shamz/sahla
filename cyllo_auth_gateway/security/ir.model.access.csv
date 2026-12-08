@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cyllo_auth_handoff_system,access.cyllo.auth.handoff.system,model_cyllo_auth_handoff,base.group_system,1,1,1,1
+access_cyllo_signup_otp_system,access.cyllo.signup.otp.system,model_cyllo_signup_otp,base.group_system,1,1,1,1

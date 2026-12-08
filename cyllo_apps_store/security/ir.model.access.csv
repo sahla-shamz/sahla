@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cyllo_repo,access.cyllo.repo,model_cyllo_repo,,1,1,1,1
+access_cybro_app,access.cyllo.apps,model_cyllo_apps,,1,1,1,1
+access_cybro_app_download,access.app.download.count,model_app_download_count,,1,1,1,1
+access_cybro_app_category,access.app.category,model_app_category,,1,1,1,1
+access_featured_app_user,access.featured.app,model_featured_app,,1,1,1,1

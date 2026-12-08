@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="app_category_apps" model="app.category">
+        <field name="name">Apps</field>
+    </record>
+
+    <record id="app_category_accounting" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Accounting</field>
+    </record>
+
+    <record id="app_category_discuss" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Discuss</field>
+    </record>
+
+    <record id="app_category_document_management" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Document Management</field>
+    </record>
+
+    <record id="app_category_human_resources" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Human Resources</field>
+    </record>
+
+    <record id="app_category_industries" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Industries</field>
+    </record>
+
+    <record id="app_category_localization" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Localization</field>
+    </record>
+
+    <record id="app_category_manufacturing" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Manufacturing</field>
+    </record>
+
+    <record id="app_category_marketing" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Marketing</field>
+    </record>
+
+    <record id="app_category_point_of_sale" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Point of Sale</field>
+    </record>
+
+    <record id="app_category_productivity" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Productivity</field>
+    </record>
+
+    <record id="app_category_project" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Project</field>
+    </record>
+
+    <record id="app_category_purchases" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Purchases</field>
+    </record>
+
+    <record id="app_category_sales" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Sales</field>
+    </record>
+
+    <record id="app_category_warehouse" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Warehouse</field>
+    </record>
+
+    <record id="app_category_ecommerce" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">eCommerce</field>
+    </record>
+
+    <record id="app_category_website" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Website</field>
+    </record>
+
+    <record id="app_category_extra_tools" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Extra Tools</field>
+    </record>
+
+    <record id="app_category_tutorial" model="app.category">
+        <field name="parent_id" ref="app_category_apps"/>
+        <field name="name">Tutorial</field>
+    </record>
+
+    <record id="app_category_themes" model="app.category">
+        <field name="name">Theme</field>
+    </record>
+    <record id="app_category_backend" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Backend</field>
+    </record>
+    <record id="app_category_corporate" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Corporate</field>
+    </record>
+
+    <record id="app_category_creative" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Creative</field>
+    </record>
+
+    <record id="app_category_ecommerce" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Ecommerce</field>
+    </record>
+
+    <record id="app_category_education" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Education</field>
+    </record>
+
+    <record id="app_category_entertainment" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Entertainment</field>
+    </record>
+
+    <record id="app_category_personal" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Personal</field>
+    </record>
+
+    <record id="app_category_retail" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Retail</field>
+    </record>
+
+    <record id="app_category_services" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Services</field>
+    </record>
+
+    <record id="app_category_technology" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Technology</field>
+    </record>
+
+    <record id="app_category_miscellaneous" model="app.category">
+        <field name="parent_id" ref="app_category_themes"/>
+        <field name="name">Miscellaneous</field>
+    </record>
+</odoo>
