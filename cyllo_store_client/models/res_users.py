@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 from odoo import api, models
+import logging
+from urllib.parse import urlencode
+from odoo.http import request
+
+_logger = logging.getLogger(__name__)
 
 
 class ResUsers(models.Model):

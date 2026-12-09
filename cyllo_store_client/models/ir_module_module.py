@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import _, api, models
+from odoo import _, api, models, SUPERUSER_ID
 
 
 class IrModuleModule(models.Model):
