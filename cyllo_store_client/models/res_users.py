@@ -11,7 +11,7 @@ class ResUsers(models.Model):
 
     @api.model
     def _auth_oauth_signin(self, provider, validation, params):
-    """Link an existing user and store the Cyllo download token after login."""
+        """Link an existing user and store the Cyllo download token after login."""
         cyllo = self.env.ref(
 		'auth_oauth.provider_openerp',
 		raise_if_not_found=False,
