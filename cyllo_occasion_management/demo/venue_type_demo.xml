@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Venue Types Records -->
+        <record id="demo_venue_type1" model="venue.type">
+            <field name="name">Conference centers</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type1.png"/>
+        </record>
+        <record id="demo_venue_type2" model="venue.type">
+            <field name="name">Meeting Room</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type2.png"/>
+        </record>
+        <record id="demo_venue_type3" model="venue.type">
+            <field name="name">Convention centers</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type3.png"/>
+        </record>
+        <record id="demo_venue_type4" model="venue.type">
+            <field name="name">Social clubs and lounges</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type4.png"/>
+        </record>
+        <record id="demo_venue_type5" model="venue.type">
+            <field name="name">Mini Conference centers</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type5.png"/>
+        </record>
+        <record id="demo_venue_type6" model="venue.type">
+            <field name="name">Stadiums</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type6.png"/>
+        </record>
+        <record id="demo_venue_type7" model="venue.type">
+            <field name="name">Community centers</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type7.png"/>
+        </record>
+        <record id="demo_venue_type8" model="venue.type">
+            <field name="name">Resorts</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type8.png"/>
+        </record>
+        <record id="demo_venue_type9" model="venue.type">
+            <field name="name">Auditorium</field>
+            <field name="image" type="base64"
+                   file="cyllo_occasion_management/static/img/venue_type9.png"/>
+        </record>
+    </data>
+</odoo>

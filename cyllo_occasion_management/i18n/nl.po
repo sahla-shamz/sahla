@@ -1,0 +1,2549 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_occasion_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-22 03:37+0000\n"
+"PO-Revision-Date: 2026-06-22 03:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: nl\n"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,body_html:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Dear customer <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                    We have received a booking for the venue\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong>. Please proceed\n"
+"                    with necessary actions.\n"
+"                    <br/><br/>\n"
+"                    Thank You\n"
+"                </p>\n"
+"                \n"
+"            "
+msgstr ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Beste klant <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                    We hebben een boeking ontvangen voor de locatie\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong>. Ga verder\n"
+"                    met de nodige acties.\n"
+"                    <br/><br/>\n"
+"                    Bedankt\n"
+"                </p>\n"
+"                \n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:mail.template,body_html:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Dear customer <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                   Your booking for the venue\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong> on has been cancelled.\n"
+"                    <br/><br/>\n"
+"                    Thank You\n"
+"                </p>\n"
+"                \n"
+"            "
+msgstr ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Beste klant <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                   Uw boeking voor de locatie\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong> is geannuleerd.\n"
+"                    <br/><br/>\n"
+"                    Bedankt\n"
+"                </p>\n"
+"                \n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__additional_charge_hour
+msgid " Additional Charge Per Hour"
+msgstr " Extra kosten per uur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__closed_time
+msgid " Close Time"
+msgstr " Sluitingstijd"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__open_time
+msgid " Open Time"
+msgstr " Openingstijd"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_count
+msgid "# of Events"
+msgstr "Aantal evenementen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>Customer:</b>"
+msgstr "<b>Klant:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>From:</b>"
+msgstr "<b>Van:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>To:</b>"
+msgstr "<b>Tot:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<b>Venue Booking</b>"
+msgstr "<b>Locatieboeking</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>Venue:</b>"
+msgstr "<b>Locatie:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "<i class=\"fa fa-cog\" title=\"setting\"/>"
+msgstr "<i class=\"fa fa-cog\" title=\"setting\"/>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-2 text-muted\" aria-label=\"Arrow "
+"icon\" title=\"Arrow\"/>"
+msgstr "<i class=\"fa fa-long-arrow-right mx-2 text-muted\" aria-label=\"Arrow icon\" title=\"Arrow\"/>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Select Country\n"
+"                                                            </option>"
+msgstr ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Selecteer land\n"
+"                                                            </option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Select State\n"
+"                                                            </option>"
+msgstr ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Selecteer provincie\n"
+"                                                            </option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<option value=\"\">Select Venue</option>"
+msgstr "<option value=\"\">Selecteer locatie</option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<select name=\"booking_type\" id=\"booking_type\" class=\"form-control s_website_form_input\" required=\"true\">\n"
+"                                                            <option value=\"\">Choose Booking Type</option>\n"
+"                                                            <option value=\"day\">Day</option>\n"
+"                                                            <option value=\"hour\">Hour</option>\n"
+"                                                        </select>"
+msgstr ""
+"<select name=\"booking_type\" id=\"booking_type\" class=\"form-control s_website_form_input\" required=\"true\">\n"
+"                                                            <option value=\"\">Kies boekingstype</option>\n"
+"                                                            <option value=\"day\">Dag</option>\n"
+"                                                            <option value=\"hour\">Uur</option>\n"
+"                                                        </select>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid ""
+"<span class=\" o_primary\" style=\"float: left;margin-top:2px;\">\n"
+"                                            Total Booking :\n"
+"                                        </span>"
+msgstr ""
+"<span class=\" o_primary\" style=\"float: left;margin-top:2px;\">\n"
+"                                            Totaal aantal boekingen :\n"
+"                                        </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Booking Type\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Boekingstype\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Ref No.\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Referentienr.\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">State\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Provincie\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Locatie\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue Booking\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Locatieboeking\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue Type\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Locatietype\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                <span>Your venue booking has been created <b>successfully</b></span>"
+msgstr ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                <span>Uw locatieboeking is <b>succesvol</b> aangemaakt</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "<span class=\"o_stat_text\">Event</span>"
+msgstr "<span class=\"o_stat_text\">Evenement</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+msgid "<span class=\"o_stat_text\">Venue Booking</span>"
+msgstr "<span class=\"o_stat_text\">Locatieboeking</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Booking Type</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Boekingstype</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Country</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Land</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<span class=\"s_website_form_label_content\">Enter Mobile No</span>"
+msgstr "<span class=\"s_website_form_label_content\">Voer mobiel nummer in</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">From Date</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Vanaf datum</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Name</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Naam</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">State</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Provincie</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">To Date</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Tot datum</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Venue</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Locatie</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+msgid ""
+"<span data-oe-model=\"ir.ui.view\" data-oe-id=\"540\" data-oe-field=\"arch\" data-oe-xpath=\"/t[1]/div[1]/a[1]/div[2]/h5[1]/span[1]\" class=\"d-none\" data-placeholder_count=\"venue_booking_count\">0\n"
+"                            </span>\n"
+"                            <span>Venue Booking</span>"
+msgstr ""
+"<span data-oe-model=\"ir.ui.view\" data-oe-id=\"540\" data-oe-field=\"arch\" data-oe-xpath=\"/t[1]/div[1]/a[1]/div[2]/h5[1]/span[1]\" class=\"d-none\" data-placeholder_count=\"venue_booking_count\">0\n"
+"                            </span>\n"
+"                            <span>Locatieboeking</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<span>Date:</span>"
+msgstr "<span>Datum:</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<span>Venue/Event Booking Report</span>"
+msgstr "<span>Locatie-/evenementboekingsrapport</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Booking Type:</strong>"
+msgstr "<strong>Boekingstype:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Klant:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>End Time:</strong>"
+msgstr "<strong>Eindtijd:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>From Date:</strong>"
+msgstr "<strong>Vanaf datum:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>Telefoon:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Venue Booking:</strong>"
+msgstr "<strong>Locatieboeking:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Venue:</strong>"
+msgstr "<strong>Locatie:</strong>"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.constraint,message:cyllo_occasion_management.constraint_platter_member_line_unique_category
+msgid "A category can only be added once per platter."
+msgstr "Een categorie kan slechts één keer per schaal worden toegevoegd."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.constraint,message:cyllo_occasion_management.constraint_platter_food_line_unique_category
+msgid "A food category can only be added once per platter."
+msgstr "Een voedselcategorie kan slechts één keer per schaal worden toegevoegd."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_needaction
+msgid "Action Needed"
+msgstr "Actie vereist"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Uitzonderingsopmaak activiteit"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_state
+msgid "Activity State"
+msgstr "Activiteitsstatus"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictogram activiteitstype"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Add Extra Amount to Venue Booking."
+msgstr "Extra bedrag toevoegen aan locatieboeking."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__is_additional_charge
+msgid "Add Extra Charge?"
+msgstr "Extra kosten toevoegen?"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__is_additional_charge
+msgid "Add additional charge for the booking"
+msgstr "Extra kosten toevoegen voor de boeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__additional_charge_day
+msgid "Additional Charge Per Day"
+msgstr "Extra kosten per dag"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Additional Charges"
+msgstr "Extra kosten"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "All"
+msgstr "Alle"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "All Bookings"
+msgstr "Alle boekingen"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "All Venues"
+msgstr "Alle locaties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__allowed_amenity_ids
+msgid "Allowed Amenity"
+msgstr "Toegestane voorziening"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.amenities_action
+#: model:ir.model,name:cyllo_occasion_management.model_amenities
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_line_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__amenity_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__amenities_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.amenities_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Amenities"
+msgstr "Voorzieningen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_line_ids
+msgid "Amenities for the venue"
+msgstr "Voorzieningen voor de locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__amount
+msgid "Amount"
+msgstr "Bedrag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__amount_per_person
+msgid "Amount Per Person"
+msgstr "Bedrag per persoon"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__amount
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__amount
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__amount
+msgid "Amount of the Amenities"
+msgstr "Bedrag van de voorzieningen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__is_extra
+msgid "Apply Extra Amount"
+msgstr "Extra bedrag toepassen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Are you sure to confirm this Booking?"
+msgstr "Weet u zeker dat u deze boeking wilt bevestigen?"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__available_employee_ids
+msgid "Available Employee"
+msgstr "Beschikbare werknemer"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "Back to Booking"
+msgstr "Terug naar boeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.platter_type_action
+msgid "Banqueting Packages"
+msgstr "Banquetingpakketten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__budget
+msgid "Booking Amount Budget"
+msgstr "Budget boekingsbedrag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Booking Charge Per Day"
+msgstr "Boekingskosten per dag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_hour
+msgid "Booking Charge Per Hour"
+msgstr "Boekingskosten per uur"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Booking Date"
+msgstr "Boekingsdatum"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_booking_line_ids
+msgid "Booking Line for the given venue"
+msgstr "Boekingsregel voor de opgegeven locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_user_request
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_request
+msgid "Booking Requests"
+msgstr "Boekingsverzoeken"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Booking Status Distribution"
+msgstr "Verdeling van boekingsstatus"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__booking_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_type
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Booking Type"
+msgstr "Boekingstype"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__cancel
+msgid "Canceled"
+msgstr "Geannuleerd"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,name:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid "Cancelled Venue Booking"
+msgstr "Geannuleerde locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__capacity
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__capacity
+msgid "Capacity"
+msgstr "Capaciteit"
+
+#. module: cyllo_occasion_management
+#: model:ir.module.category,description:cyllo_occasion_management.module_occasion_management
+msgid "Category for Venue Booking Management"
+msgstr "Categorie voor locatieboekingsbeheer"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Catering"
+msgstr "Catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_booking
+msgid "Catering Booking"
+msgstr "Cateringboeking"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Catering Bookings"
+msgstr "Cateringboekingen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_category
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__category_id
+msgid "Catering Category"
+msgstr "Cateringcategorie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__catering_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__catering_count
+msgid "Catering Count"
+msgstr "Aantal cateringen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_product__catering_food_category_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_template__catering_food_category_ids
+msgid "Catering Food Categories"
+msgstr "Cateringvoedselcategorieën"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_food_category
+msgid "Catering Food Category"
+msgstr "Cateringvoedselcategorie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__catering_member_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Catering Members"
+msgstr "Cateringleden"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__catering_ids
+msgid "Catering Orders"
+msgstr "Cateringbestellingen"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Catering charge with %s"
+msgstr "Cateringkosten met %s"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_charge_day
+msgid "Charge Per Day"
+msgstr "Kosten per dag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_charge_hour
+msgid "Charge Per Hour"
+msgstr "Kosten per uur"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.check_venue_availability_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.check_venue_availability_menu
+msgid "Check Venue Availability"
+msgstr "Beschikbaarheid van locatie controleren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__need_catering
+msgid "Check if catering is needed for this event"
+msgstr "Vink aan als catering nodig is voor dit evenement"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__need_catering
+msgid "Check if catering is needed for this venue booking"
+msgstr "Vink aan als catering nodig is voor deze locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_product_product__is_catering_product
+#: model:ir.model.fields,help:cyllo_occasion_management.field_product_template__is_catering_product
+msgid "Check if this product is used for catering"
+msgstr "Vink aan als dit product wordt gebruikt voor catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__need_venue
+msgid "Check if venue is needed for this event"
+msgstr "Vink aan als een locatie nodig is voor dit evenement"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__is_extra_check
+msgid "Checks Additional Charges"
+msgstr "Controleert extra kosten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__is_extra_check
+msgid "Checks additional charge is enabled on settings"
+msgstr "Controleert of extra kosten zijn ingeschakeld in de instellingen"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_biryani_product_template
+msgid "Chicken Biryani"
+msgstr "Kip Biryani"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.amenities_action
+msgid "Click to add Amenities."
+msgstr "Klik om voorzieningen toe te voegen."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_type_action
+msgid "Click to add Venue type."
+msgstr "Klik om een locatietype toe te voegen."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_action
+msgid "Click to add Venue."
+msgstr "Klik om een locatie toe te voegen."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_view_kanban
+msgid "Click to add an Venue Reservation."
+msgstr "Klik om een locatiereservering toe te voegen."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__close
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Close"
+msgstr "Sluiten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__closed_time
+msgid "Close time of the venue"
+msgstr "Sluitingstijd van de locatie"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Closed"
+msgstr "Gesloten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_count
+msgid "Compute field for calculate the venue count"
+msgstr "Berekend veld voor het aantal locaties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuratie-instellingen"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_configuration_menu
+msgid "Configuration"
+msgstr "Configuratie"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__catering_booking__state__confirm
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__confirm
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_confirmed
+#, python-format
+msgid "Confirmed Bookings"
+msgstr "Bevestigde boekingen"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,name:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid "Confirmed Venue Booking"
+msgstr "Bevestigde locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_confirmed
+msgid "Confirmed bookings"
+msgstr "Bevestigde boekingen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__count
+msgid "Count"
+msgstr "Aantal"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/event_event.py:0
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Create Catering Booking"
+msgstr "Cateringboeking aanmaken"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Create Catering Order"
+msgstr "Cateringbestelling aanmaken"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Create Invoice"
+msgstr "Factuur aanmaken"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.res_partner_action_booking_customer
+msgid "Create a new customer in your address book"
+msgstr "Maak een nieuwe klant aan in uw adresboek"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_confirmed
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_user_request
+msgid "Create a new record!"
+msgstr "Maak een nieuw record aan!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_menu_booking_child
+msgid "Culinary & Banqueting"
+msgstr "Culinair & Banqueting"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_food_category_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_food_category_menu
+msgid "Culinary Categories"
+msgstr "Culinaire categorieën"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_booking_action
+msgid "Culinary Services"
+msgstr "Culinaire diensten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_platter_type__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__currency_id
+msgid "Currency field for booking Venue"
+msgstr "Valutaveld voor het boeken van de locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__partner_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__partner_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__partner_id
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Customer"
+msgstr "Klant"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Customer Analysis By Invoice"
+msgstr "Klantanalyse per factuur"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Customer Name"
+msgstr "Naam klant"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Customer:"
+msgstr "Klant:"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.res_partner_action_booking_customer
+#: model:ir.ui.menu,name:cyllo_occasion_management.customer_menu
+msgid "Customers"
+msgstr "Klanten"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.client,name:cyllo_occasion_management.dashboard_view_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_dashboard_menu
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__date
+#, python-format
+msgid "Date"
+msgstr "Datum"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+msgid "Date Range"
+msgstr "Datumbereik"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__date
+msgid "Date field for booking the Venue"
+msgstr "Datumveld voor het boeken van de locatie"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Date:"
+msgstr "Datum:"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__check_venue_availability__booking_type__day
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__booking_type__day
+msgid "Day"
+msgstr "Dag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__days_difference
+msgid "Days Difference"
+msgstr "Verschil in dagen"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Dear %s"
+msgstr "Beste %s"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Discard"
+msgstr "Negeren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__display_name
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking_line__state__done
+msgid "Done"
+msgstr "Voltooid"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__catering_booking__state__draft
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__draft
+msgid "Draft"
+msgstr "Concept"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Dynamic"
+msgstr "Dynamisch"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__employee_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_category_view_form
+msgid "Employees"
+msgstr "Werknemers"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__employee_ids
+msgid "Employees Included"
+msgstr "Inbegrepen werknemers"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_category__employee_ids
+msgid "Employees included in this catering category"
+msgstr "Werknemers die zijn opgenomen in deze cateringcategorie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__is_extra
+msgid "Enable, if extra charge want to add"
+msgstr "Schakel in als u extra kosten wilt toevoegen"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__end_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__end_date
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#, python-format
+msgid "End Date"
+msgstr "Einddatum"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__end_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__end_date
+msgid "End date"
+msgstr "Einddatum"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Enquiry"
+msgstr "Aanvraag"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "Enter Name"
+msgstr "Naam invoeren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__extra_amount
+msgid "Enter extra amount"
+msgstr "Extra bedrag invoeren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_event_event
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__event_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__event_id
+msgid "Event"
+msgstr "Evenement"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__event_id
+msgid "Event associated with this venue booking"
+msgstr "Evenement gekoppeld aan deze locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_1
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_2
+msgid ""
+"Every year we invite our community, partners and end-users to come and meet us! It's the ideal event to get together and present new features, roadmap of future versions, achievements of the software, workshops, training sessions, etc...\n"
+"            This event is also an opportunity to showcase our partners' case studies, methodology or developments. Be there and see directly from the source the features of the new version!"
+msgstr ""
+"Elk jaar nodigen we onze community, partners en eindgebruikers uit om ons te komen ontmoeten! Het is het ideale evenement om samen te komen en nieuwe functies, de roadmap van toekomstige versies, de prestaties van de software, workshops, trainingssessies, enz. te presenteren...\n"
+"            Dit evenement is ook een kans om de casestudy's, methodologie of ontwikkelingen van onze partners te tonen. Wees erbij en ontdek rechtstreeks uit de bron de functies van de nieuwe versie!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__extra_amount
+msgid "Extra Amount"
+msgstr "Extra bedrag"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Extra amount"
+msgstr "Extra bedrag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Field for adding Booking Charge Per Day"
+msgstr "Veld voor het toevoegen van boekingskosten per dag"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_charge_per_hour
+msgid "Field for adding Booking Charge Per hour"
+msgstr "Veld voor het toevoegen van boekingskosten per uur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__partner_id
+msgid "Field to choosing the customer"
+msgstr "Veld voor het kiezen van de klant"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Filters"
+msgstr "Filters"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__pending_invoice
+msgid "Find out is there any pending invoice"
+msgstr "Controleer of er een openstaande factuur is"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Fleet Integration"
+msgstr "Fleet-integratie"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+msgid ""
+"Follow and View your Venue Booking\n"
+"                            Orders"
+msgstr ""
+"Volg en bekijk uw\n"
+"                            locatieboekingsorders"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Partners)"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-pictogram, bijv. fa-tasks"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__category_id
+msgid "Food Category"
+msgstr "Voedselcategorie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__food_ids
+msgid "Foods"
+msgstr "Voedingsmiddelen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__platter_food_line_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Foods and Beverages"
+msgstr "Eten en drinken"
+
+#. module: cyllo_occasion_management
+#: model:event.event,name:cyllo_occasion_management.demo_event_1
+msgid "Global Tech Summit 2026"
+msgstr "Global Tech Summit 2026"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Group By"
+msgstr "Groeperen op"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__has_cancelled_invoice
+msgid "Has Cancelled Invoice"
+msgstr "Heeft geannuleerde factuur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_view_kanban
+msgid "Here you can create and manage your Venue ."
+msgstr "Hier kunt u uw locaties aanmaken en beheren."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_action
+msgid "Here you can create different Venue."
+msgstr "Hier kunt u verschillende locaties aanmaken."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.amenities_action
+msgid "Here you can create different types of Amenities."
+msgstr "Hier kunt u verschillende soorten voorzieningen aanmaken."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_type_action
+msgid "Here you can create different types of venue."
+msgstr "Hier kunt u verschillende soorten locaties aanmaken."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "History"
+msgstr "Geschiedenis"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_menu_booking
+msgid "Hospitality"
+msgstr "Horeca"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__hours_difference
+msgid "Hourly Difference"
+msgstr "Verschil per uur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__check_venue_availability__booking_type__hour
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__booking_type__hour
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Hours"
+msgstr "Uren"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogram"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictogram om een uitzonderingsactiviteit aan te geven."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt, vereisen nieuwe berichten uw aandacht."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt, hebben sommige berichten een bezorgfout."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__image
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__image
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__image
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "Image"
+msgstr "Afbeelding"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__is_included
+msgid "Included Amenity in Venue"
+msgstr "Inbegrepen voorziening in locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__is_included
+msgid ""
+"Included amenities are excluded from the total. Additional amenities are "
+"charged and added to the total."
+msgstr "Inbegrepen voorzieningen worden uitgesloten van het totaal. Extra voorzieningen worden in rekening gebracht en toegevoegd aan het totaal."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__is_fleet_integrated
+msgid "Integrate Fleet"
+msgstr "Fleet integreren"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Integrate Fleet management with occasions"
+msgstr "Fleetbeheer integreren met evenementen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Invoice"
+msgstr "Factuur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__invoice_count
+msgid "Invoice Count"
+msgstr "Aantal facturen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__pending_invoice
+msgid "Invoice Pending"
+msgstr "Factuur in behandeling"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__is_invoiced
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__invoice
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Invoiced"
+msgstr "Gefactureerd"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Invoiced Amount"
+msgstr "Gefactureerd bedrag"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "Invoiced Bookings"
+msgstr "Gefactureerde boekingen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_product__is_catering_product
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_template__is_catering_product
+msgid "Is Catering Product"
+msgstr "Is cateringproduct"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_is_follower
+msgid "Is Follower"
+msgstr "Is volger"
+
+#. module: cyllo_occasion_management
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_1
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_2
+msgid "Join us for this 24 hours Event"
+msgstr "Doe mee aan dit 24-uurs evenement"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Last Month"
+msgstr "Vorige maand"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Last Week"
+msgstr "Vorige week"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Last Year"
+msgstr "Vorig jaar"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_location
+msgid "Location"
+msgstr "Locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__currency_id
+msgid "Main currency of the company."
+msgstr "Hoofdvaluta van het bedrijf."
+
+#. module: cyllo_occasion_management
+#: model:res.groups,name:cyllo_occasion_management.occasion_management_group_venue_manager
+msgid "Manager"
+msgstr "Manager"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_error
+msgid "Message Delivery error"
+msgstr "Berichtbezorgfout"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "Mobile Number"
+msgstr "Mobiel nummer"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mijn activiteitsdeadline"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__name
+#, python-format
+msgid "Name"
+msgstr "Naam"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__name
+msgid "Name of the Amenities"
+msgstr "Naam van de voorzieningen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__ref
+msgid "Name of the venue that created as sequencing"
+msgstr "Naam van de locatie die is aangemaakt als sequencing"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__name
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__name
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_type__name
+msgid "Name of the venue type"
+msgstr "Naam van het locatietype"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__need_catering
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__need_catering
+msgid "Need Catering"
+msgstr "Catering nodig"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__need_venue
+msgid "Need Venue"
+msgstr "Locatie nodig"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline volgende activiteit"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_summary
+msgid "Next Activity Summary"
+msgstr "Samenvatting volgende activiteit"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type volgende activiteit"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.action_venue_booking_analysis
+msgid "No Venue Booking analysis found."
+msgstr "Geen locatieboekingsanalyse gevonden."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__days_difference
+msgid "Number of Days to Booking the venue"
+msgstr "Aantal dagen om de locatie te boeken"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__guest_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__guest_count
+msgid "Number of Guests"
+msgstr "Aantal gasten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__hours_difference
+msgid "Number of Hours to Booking the venue"
+msgstr "Aantal uren om de locatie te boeken"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten dat actie vereist"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met een bezorgfout"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.occasion_management_menu_root
+msgid "Occasion Management"
+msgstr "Evenementenbeheer"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.res_partner_action_booking_customer
+msgid ""
+"Cyllo helps you easily track all activities related to a\n"
+"                customer."
+msgstr ""
+"Cyllo helpt u eenvoudig alle activiteiten met betrekking tot een\n"
+"                klant bij te houden."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__open_time
+msgid "Open time of the venue"
+msgstr "Openingstijd van de locatie"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Partner Details"
+msgstr "Partnergegevens"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking_line__state__pending
+msgid "Pending"
+msgstr "In behandeling"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Period"
+msgstr "Periode"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_food_line
+msgid "Platter Food Line"
+msgstr "Schaal voedselregel"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_member_line
+msgid "Platter Member Line"
+msgstr "Schaal ledenregel"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Platter Name"
+msgstr "Naam schaal"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__platter_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__platter_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__platter_id
+msgid "Platter Type"
+msgstr "Type schaal"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Pricing"
+msgstr "Prijsstelling"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Print PDF"
+msgstr "PDF afdrukken"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Print XLSX"
+msgstr "XLSX afdrukken"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_product_template
+msgid "Product"
+msgstr "Product"
+
+#. module: cyllo_occasion_management
+#: model:event.event,name:cyllo_occasion_management.demo_event_2
+msgid "Product Launch 2026"
+msgstr "Productlancering 2026"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__product_ids
+msgid "Products"
+msgstr "Producten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__quantity
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__quantity
+msgid "Quantity"
+msgstr "Hoeveelheid"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__quantity
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__quantity
+msgid "Quantity of the Amenities"
+msgstr "Hoeveelheid van de voorzieningen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__ref
+msgid "Ref"
+msgstr "Ref."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Ref.No"
+msgstr "Referentienr."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__name
+msgid "Reference"
+msgstr "Referentie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__venue_type_id
+msgid "Related Venue Type"
+msgstr "Gerelateerd locatietype"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_menu_report
+msgid "Reporting"
+msgstr "Rapportage"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Reset to Draft"
+msgstr "Terugzetten naar concept"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "S.NO"
+msgstr "Volgnr."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Sms-bezorgfout"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+msgid "Search"
+msgstr "Zoeken"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Search in All"
+msgstr "Zoeken in alles"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Search in Venue"
+msgstr "Zoeken in locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__seating
+msgid "Seating"
+msgstr "Zitplaatsen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__venue_id
+msgid "Select venue for the event"
+msgstr "Selecteer een locatie voor het evenement"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Send Mail"
+msgstr "E-mail verzenden"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Seq.No"
+msgstr "Volgnr."
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.platter_type_menu
+msgid "Service Packages"
+msgstr "Servicepakketten"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_category_action
+msgid "Service Staff Categories"
+msgstr "Categorieën bedienend personeel"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_category_menu
+msgid "Service Staff Roles"
+msgstr "Functies bedienend personeel"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.res_config_settings_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.res_config_settings_menu_action
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "Settings"
+msgstr "Instellingen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Setup default terms and conditions in your company settings."
+msgstr "Stel standaardalgemene voorwaarden in bij uw bedrijfsinstellingen."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Sl.no"
+msgstr "Volgnr."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "Space Reservation Management"
+msgstr "Ruimtereserveringsbeheer"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_spring_rolls_product_template
+msgid "Spring Rolls"
+msgstr "Loempia's"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__start_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__start_date
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#, python-format
+msgid "Start Date"
+msgstr "Startdatum"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Start and End Date"
+msgstr "Start- en einddatum"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__start_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__start_date
+msgid "Start date"
+msgstr "Startdatum"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Start date must be less than End date"
+msgstr "Startdatum moet vóór einddatum liggen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__state
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "State"
+msgstr "Provincie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__state
+msgid "State of venue booking"
+msgstr "Status van de locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__state
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status gebaseerd op activiteiten\n"
+"Verlopen: Vervaldatum is al verstreken\n"
+"Vandaag: Activiteitsdatum is vandaag\n"
+"Gepland: Toekomstige activiteiten."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__sub_total
+msgid "Sub Total"
+msgstr "Subtotaal"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__sub_total
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__sub_total
+msgid "Sub Total of the Values"
+msgstr "Subtotaal van de waarden"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__sub_total
+msgid "Subtotal"
+msgstr "Subtotaal"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__allowed_amenity_ids
+msgid "Technical field to store allowed amenities for the selected venue"
+msgstr "Technisch veld om toegestane voorzieningen voor de geselecteerde locatie op te slaan"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__note
+msgid "Terms and Conditions"
+msgstr "Algemene voorwaarden"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Thank You"
+msgstr "Bedankt"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "Thank You!"
+msgstr "Bedankt!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__seating
+msgid "The Seating of the venue"
+msgstr "De zitplaatsen van de locatie"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/catering_booking.py:0
+#, python-format
+msgid "The Start Date cannot be greater than the End Date."
+msgstr "De startdatum kan niet later zijn dan de einddatum."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__is_invoiced
+msgid ""
+"The boolean value used for finding the venue booking is invoiced or not"
+msgstr "De booleaanse waarde die wordt gebruikt om te bepalen of de locatieboeking al dan niet is gefactureerd"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__capacity
+msgid "The capacity of the venue"
+msgstr "De capaciteit van de locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__additional_charge_day
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_charge_day
+msgid "The charge per day of the venue"
+msgstr "De kosten per dag van de locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__additional_charge_hour
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_charge_hour
+msgid "The charge per hour of the venue"
+msgstr "De kosten per uur van de locatie"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/platter_type.py:0
+#, python-format
+msgid ""
+"The count cannot be less than the number of selected employees for category "
+"%s."
+msgstr "Het aantal kan niet lager zijn dan het aantal geselecteerde werknemers voor categorie %s."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__currency_id
+msgid "The currency of the booking line"
+msgstr "De valuta van de boekingsregel"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__amenities_id
+msgid "The field used to link the amenities model"
+msgstr "Het veld dat wordt gebruikt om het voorzieningenmodel te koppelen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__note
+msgid "The note field for Venue Booking"
+msgstr "Het notitieveld voor locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__venue_booking_id
+msgid "The relation added for the venue Booking "
+msgstr "De relatie toegevoegd voor de locatieboeking "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__amenity_id
+msgid "The relational field for the booking line with the amenities model"
+msgstr "Het relationele veld voor de boekingsregel met het voorzieningenmodel"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__venue_id
+msgid "The relational field for the venue model"
+msgstr "Het relationele veld voor het locatiemodel"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__booking_type
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_type
+msgid "The selection field for Booking Type"
+msgstr "Het selectieveld voor boekingstype"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__state
+msgid "The state of the venue Booking line"
+msgstr "De status van de locatieboekingsregel"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_location
+msgid "The venue location for Booking"
+msgstr "De locatie voor de boeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__venue_type_id
+msgid "The venue type of the booking line"
+msgstr "Het locatietype van de boekingsregel"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"There are currently no Venue Booking for your\n"
+"                    account."
+msgstr ""
+"Er zijn momenteel geen locatieboekingen voor uw\n"
+"                    account."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Month"
+msgstr "Deze maand"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "This Quarter"
+msgstr "Dit kwartaal"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Week"
+msgstr "Deze week"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Year"
+msgstr "Dit jaar"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__image
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__image
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_type__image
+msgid ""
+"This field holds the image used as image for the event, limited to "
+"1080x720px."
+msgstr "Dit veld bevat de afbeelding die wordt gebruikt voor het evenement, beperkt tot 1080x720px."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Time of Booking"
+msgstr "Tijdstip van boeking"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Today"
+msgstr "Vandaag"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Top 10 Customers"
+msgstr "Top 10 klanten"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Top 10 Venues"
+msgstr "Top 10 locaties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__price_subtotal
+msgid "Total"
+msgstr "Totaal"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__total_amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__total
+#, python-format
+msgid "Total Amount"
+msgstr "Totaalbedrag"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Total Booking"
+msgstr "Totaal aantal boekingen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__total_food_amount
+msgid "Total Food Amount"
+msgstr "Totaal voedselbedrag"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Total Venue"
+msgstr "Totaal aantal locaties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__total
+msgid "Total amount for the Venue Booking"
+msgstr "Totaalbedrag voor de locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__invoice_count
+msgid "Total invoice count"
+msgstr "Totaal aantal facturen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__price_subtotal
+msgid "Total price of the venue"
+msgstr "Totale prijs van de locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type van de geregistreerde uitzonderingsactiviteit."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Upcoming"
+msgstr "Aankomend"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__partner_id
+msgid "Used to Choose the Booking Person"
+msgstr "Wordt gebruikt om de boekingspersoon te kiezen"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_type_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_type_id
+msgid "Used to choose the type of the particular venue"
+msgstr "Wordt gebruikt om het type van de specifieke locatie te kiezen"
+
+#. module: cyllo_occasion_management
+#: model:res.groups,name:cyllo_occasion_management.occasion_management_group_venue_user
+msgid "User"
+msgstr "Gebruiker"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_ice_cream_product_template
+msgid "Vanilla Ice Cream"
+msgstr "Vanille-ijs"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_action
+#: model:ir.model,name:cyllo_occasion_management.model_venue
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__venue_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_venue_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Venue"
+msgstr "Locatie"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Analysis By Invoice"
+msgstr "Locatieanalyse per factuur"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_check_venue_availability
+msgid "Venue Availability"
+msgstr "Beschikbaarheid van locatie"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/event_event.py:0
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_view_kanban
+#: model:ir.actions.report,name:cyllo_occasion_management.action_venue_booking_management_report
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__venue_booking_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__venue_booking_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__venue_booking_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_2
+#: model:website.menu,name:cyllo_occasion_management.menu_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_home_menu_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_pivot
+#, python-format
+msgid "Venue Booking"
+msgstr "Locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.action_venue_booking_analysis
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_analysis_action
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking_analysis
+#: model:ir.ui.menu,name:cyllo_occasion_management.menu_venue_booking_analysis
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_graph
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_pivot
+msgid "Venue Booking Analysis"
+msgstr "Locatieboekingsanalyse"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_analysis_menu
+msgid "Venue Booking Analysis Report"
+msgstr "Locatieboekingsanalyserapport"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Booking Dashboard"
+msgstr "Locatieboekingsdashboard"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Venue Booking Details"
+msgstr "Details locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__end_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__end_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__end_date
+msgid "Venue Booking End Date"
+msgstr "Einddatum locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_type_action_view_kanban
+msgid "Venue Booking Kanban Board"
+msgstr "Kanbanbord locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking_line
+msgid "Venue Booking Lines"
+msgstr "Locatieboekingsregels"
+
+#. module: cyllo_occasion_management
+#: model:ir.module.category,name:cyllo_occasion_management.module_occasion_management
+msgid "Venue Booking Management"
+msgstr "Beheer van locatieboekingen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid "Venue Booking Records"
+msgstr "Locatieboekingsrecords"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__start_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__start_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__start_date
+msgid "Venue Booking Start Date"
+msgstr "Startdatum locatieboeking"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_calender
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_graph
+msgid "Venue Bookings"
+msgstr "Locatieboekingen"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Venue Charges"
+msgstr "Locatiekosten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_lines
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__venue_id
+msgid "Venue Lines"
+msgstr "Locatieregels"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Name"
+msgstr "Naam locatie"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_type_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_type_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "Venue Type"
+msgstr "Locatietype"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,subject:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid ""
+"Venue booking cancelled: The Venue Booking for\n"
+"                {{ object.venue_id.name }}\n"
+"            "
+msgstr ""
+"Locatieboeking geannuleerd: De locatieboeking voor\n"
+"                {{ object.venue_id.name }}\n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:mail.template,subject:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid ""
+"Venue booking: Received the Venue Booking for {{ object.venue_id.name }}\n"
+"            "
+msgstr ""
+"Locatieboeking: De locatieboeking voor {{ object.venue_id.name }} is ontvangen\n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__capacity
+msgid "Venue capacity for the Booking"
+msgstr "Locatiecapaciteit voor de boeking"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_id
+msgid "Venue for the Event"
+msgstr "Locatie voor het evenement"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_type_action
+msgid "Venue type"
+msgstr "Locatietype"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Venue:"
+msgstr "Locatie:"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_booking_line_ids
+msgid "Venues"
+msgstr "Locaties"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__budget
+msgid "We can check the budget amount"
+msgstr "We kunnen het budgetbedrag controleren"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "We will get back to you shortly to confirm the details."
+msgstr "We nemen binnenkort contact met u op om de details te bevestigen."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__website_message_ids
+msgid "Website Messages"
+msgstr "Websiteberichten"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__website_message_ids
+msgid "Website communication history"
+msgstr "Communicatiegeschiedenis van de website"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__venue_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__venue_id
+msgid "You can choose the Venue"
+msgstr "U kunt de locatie kiezen"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "You can close The Booking only when all Procedure is Done and Invoiced"
+msgstr "U kunt de boeking alleen afsluiten wanneer alle procedures zijn voltooid en gefactureerd"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid ""
+"Your booking for the venue %s has been cancelled. Please log in to your "
+"portal for further details."
+msgstr "Uw boeking voor de locatie %s is geannuleerd. Log in op uw portal voor meer informatie."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "count"
+msgstr "aantal"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "day"
+msgstr "dag"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "dynamic"
+msgstr "dynamisch"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "last_month"
+msgstr "vorige maand"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "last_year"
+msgstr "vorig jaar"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "month"
+msgstr "maand"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_report_cyllo_occasion_management_report_venue_booking
+msgid "report.cyllo_occasion_management.report_venue_booking"
+msgstr "report.cyllo_occasion_management.report_venue_booking"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "week"
+msgstr "week"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "year"
+msgstr "jaar"

@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tour Booking Page – Multi-Step Wizard -->
+    <template id="tour_booking_page" name="Tour Booking Page">
+        <t t-call="cyllo_vacations.tour_layout">
+            <div class="container my-5 js_tour_booking_wizard tour-booking-page"
+                 t-att-data-package-id="package.id"
+                 t-att-data-price-type="package.price_type"
+                 t-att-data-adult-price="package.adult_price or package.base_price"
+                 t-att-data-child-price="package.child_price or 0"
+                 t-att-data-infant-price="package.infant_price or 0"
+                 t-att-data-base-price="package.base_price"
+                 t-att-data-currency="package.currency_id.symbol">
+
+                <!-- ── Progress Bar ── -->
+                <div class="tour-wizard-progress mb-4">
+                    <div class="d-flex justify-content-between align-items-center position-relative">
+                        <div class="tour-wizard-line"/>
+                        <t t-set="_steps" t-value="['Travel Details', 'Customize', 'Notes', 'Confirm']"/>
+                        <t t-foreach="_steps" t-as="step">
+                            <div class="tour-wizard-step" t-att-data-step="step_index + 1">
+                                <div class="tour-wizard-bubble">
+                                    <t t-esc="step_index + 1"/>
+                                </div>
+                                <div class="tour-wizard-label"><t t-esc="step"/></div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- ── Left: Wizard Steps ── -->
+                    <div class="col-lg-8">
+                        <form action="/tour/booking/submit" method="post" id="tour_booking_form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="package_id" t-att-value="package.id"/>
+
+                            <!-- STEP 1: Travel Details -->
+                            <div class="tour-wizard-pane active" data-pane="1">
+                                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                                    <div class="card-header tour-wizard-card-header rounded-top-4">
+                                        <i class="fa fa-calendar me-2"/>Step 1 – Travel Details
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <div class="mb-4">
+                                            <label class="form-label fw-semibold" for="travel_start_date">
+                                                Departure Date <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="date" class="form-control tour-wizard-input"
+                                                   id="travel_start_date" name="travel_start_date"
+                                                   required="required" t-att-value="travel_date"/>
+                                        </div>
+                                        <label class="form-label fw-semibold">Travellers</label>
+                                        <div class="row g-3">
+                                            <div class="col-md-4">
+                                                <div class="tour-passenger-control">
+                                                    <div class="tour-passenger-label">
+                                                        <i class="fa fa-user-o text-primary"/>
+                                                        <span>Adults</span>
+                                                    </div>
+                                                    <div class="tour-passenger-counter">
+                                                        <button type="button" class="tour-counter-btn js_dec" data-target="num_adults">−</button>
+                                                        <input type="number" class="tour-counter-val js_num_passengers"
+                                                               id="num_adults" name="num_adults" min="1"
+                                                               t-att-value="num_adults or 1"/>
+                                                        <button type="button" class="tour-counter-btn js_inc" data-target="num_adults">+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="tour-passenger-control">
+                                                    <div class="tour-passenger-label">
+                                                        <i class="fa fa-child text-success"/>
+                                                        <span>Children</span>
+                                                    </div>
+                                                    <div class="tour-passenger-counter">
+                                                        <button type="button" class="tour-counter-btn js_dec" data-target="num_children">−</button>
+                                                        <input type="number" class="tour-counter-val js_num_passengers"
+                                                               id="num_children" name="num_children" min="0"
+                                                               t-att-value="num_children or 0"/>
+                                                        <button type="button" class="tour-counter-btn js_inc" data-target="num_children">+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="tour-passenger-control">
+                                                    <div class="tour-passenger-label">
+                                                        <i class="fa fa-heart text-warning"/>
+                                                        <span>Infants</span>
+                                                    </div>
+                                                    <div class="tour-passenger-counter">
+                                                        <button type="button" class="tour-counter-btn js_dec" data-target="num_infants">−</button>
+                                                        <input type="number" class="tour-counter-val js_num_passengers"
+                                                               id="num_infants" name="num_infants" min="0"
+                                                               t-att-value="num_infants or 0"/>
+                                                        <button type="button" class="tour-counter-btn js_inc" data-target="num_infants">+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" class="btn btn-gradient-primary btn-lg px-5 js_wizard_next">
+                                        Next <i class="fa fa-arrow-right ms-2"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: Customise Package (rendered dynamically by JS) -->
+                            <div class="tour-wizard-pane" data-pane="2">
+                                <t t-if="package.preset_ids">
+                                    <div class="mb-4">
+                                        <p class="fw-semibold mb-2 text-muted small text-uppercase letter-spacing">
+                                            <i class="fa fa-magic me-1"/>Quick Bundles
+                                        </p>
+                                        <div class="d-flex flex-wrap gap-2 js_preset_buttons">
+                                            <!-- Preset buttons injected by JS from /tour/customization-data -->
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Option accordion panels – injected by JS -->
+                                <div class="tour-options-accordion" id="tourOptionsAccordion">
+                                    <!-- Skeleton loader shown while JS fetches data -->
+                                    <div class="js_options_loading">
+                                        <t t-foreach="[1, 2, 3]" t-as="i">
+                                            <div class="card border-0 shadow-sm rounded-4 mb-3">
+                                                <div class="card-body p-4">
+                                                    <div class="tour-skeleton tour-skeleton-h16 mb-3 w-50"/>
+                                                    <div class="row g-2">
+                                                        <t t-foreach="[1,2]" t-as="j">
+                                                            <div class="col-md-6">
+                                                                <div class="tour-skeleton tour-skeleton-card"/>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <!-- Filled by JS: one .tour-option-group per option -->
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-3">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5 js_wizard_prev">
+                                        <i class="fa fa-arrow-left me-2"/>Back
+                                    </button>
+                                    <button type="button" class="btn btn-gradient-primary btn-lg px-5 js_wizard_next">
+                                        Next <i class="fa fa-arrow-right ms-2"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: Notes -->
+                            <div class="tour-wizard-pane" data-pane="3">
+                                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                                    <div class="card-header tour-wizard-card-header rounded-top-4">
+                                        <i class="fa fa-pencil me-2"/>Step 3 – Additional Notes
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <div class="mb-4">
+                                            <label class="form-label fw-semibold" for="customer_notes">
+                                                Notes for our team
+                                            </label>
+                                            <textarea class="form-control tour-wizard-input" id="customer_notes"
+                                                      name="customer_notes" rows="3"
+                                                      placeholder="Any specific notes, preferences or questions…"/>
+                                        </div>
+                                        <div>
+                                            <label class="form-label fw-semibold" for="special_requirements">
+                                                Special Requirements
+                                            </label>
+                                            <textarea class="form-control tour-wizard-input" id="special_requirements"
+                                                      name="special_requirements" rows="3"
+                                                      placeholder="Dietary, medical, accessibility or other requirements…"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5 js_wizard_prev">
+                                        <i class="fa fa-arrow-left me-2"/>Back
+                                    </button>
+                                    <button type="button" class="btn btn-gradient-primary btn-lg px-5 js_wizard_next">
+                                        Review Booking <i class="fa fa-arrow-right ms-2"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 4: Confirm -->
+                            <div class="tour-wizard-pane" data-pane="4">
+                                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                                    <div class="card-header tour-wizard-card-header rounded-top-4">
+                                        <i class="fa fa-check-circle me-2"/>Step 4 – Confirm Your Booking
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <div class="alert alert-info rounded-3 mb-4">
+                                            <i class="fa fa-info-circle me-1"/>
+                                            Please review your booking details below before submitting.
+                                        </div>
+                                        <!-- Summary injected by JS -->
+                                        <div class="js_booking_review"/>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5 js_wizard_prev">
+                                        <i class="fa fa-arrow-left me-2"/>Back
+                                    </button>
+                                    <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+                                        <i class="fa fa-paper-plane me-2"/>Confirm Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ── Right: Sticky Price Summary ── -->
+                    <div class="col-lg-4">
+                        <div class="tour-booking-sidebar sticky-top">
+                            <!-- Package thumbnail -->
+                            <div class="card border-0 shadow-sm rounded-4 mb-3 overflow-hidden">
+                                <t t-if="package.image_512">
+                                    <img class="w-100 object-fit-cover" style="max-height:160px;"
+                                         t-att-src="image_data_uri(package.image_512)"
+                                         t-att-alt="package.name"/>
+                                </t>
+                                <div class="card-body px-3 py-2">
+                                    <div class="fw-bold text-dark small mb-1"><t t-esc="package.name"/></div>
+                                    <div class="text-muted" style="font-size:12px;">
+                                        <i class="fa fa-map-marker text-danger me-1"/>
+                                        <t t-esc="package.destination"/>
+                                        <span class="ms-2">
+                                            <i class="fa fa-clock-o me-1"/>
+                                            <t t-esc="package.duration_days"/> Days
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Price Card -->
+                            <div class="card border-0 shadow-sm rounded-4">
+                                <div class="card-header tour-wizard-card-header rounded-top-4">
+                                    <i class="fa fa-tag me-2"/>Booking Summary
+                                </div>
+                                <div class="card-body px-4 py-3">
+                                    <div class="d-flex justify-content-between mb-2 small text-muted">
+                                        <span>Base price</span>
+                                        <span class="fw-semibold text-dark js_base_price_display">
+                                            <t t-esc="package.currency_id.symbol"/>
+                                            <t t-esc="'{:,.2f}'.format(package.base_price)"/>
+                                        </span>
+                                    </div>
+                                    <!-- Custom choice lines (injected by JS) -->
+                                    <div class="js_customization_summary_lines"/>
+                                    <hr class="my-2"/>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold">Total</span>
+                                        <span class="h5 mb-0 fw-bold text-primary js_total_price"
+                                              t-att-data-currency-symbol="package.currency_id.symbol">
+                                            <t t-esc="package.currency_id.symbol"/>
+                                            <t t-if="package.price_type == 'per_person'">
+                                                <t t-esc="'{:,.2f}'.format(package.adult_price or package.base_price)"/>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-esc="'{:,.2f}'.format(package.base_price)"/>
+                                            </t>
+                                        </span>
+                                    </div>
+                                    <div class="text-muted text-end small js_price_note mt-1"/>
+                                </div>
+                            </div>
+
+                            <!-- Back to package link -->
+                            <div class="text-center mt-3">
+                                <a t-attf-href="/tour/package/{{package.id}}" class="text-muted small">
+                                    <i class="fa fa-arrow-left me-1"/>Back to package details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Booking Error Page -->
+    <template id="tour_booking_error" name="Booking Error">
+        <t t-call="cyllo_vacations.tour_layout">
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-md-6 mx-auto">
+                        <div class="alert alert-danger text-center rounded-4 p-5 shadow-sm">
+                            <i class="fa fa-exclamation-triangle fa-3x mb-3"/>
+                            <h2>Booking Error</h2>
+                            <p>Sorry, there was an error processing your booking.</p>
+                            <p class="text-muted"><t t-esc="error"/></p>
+                            <a href="/tours" class="btn btn-primary mt-3 rounded-pill px-4">
+                                <i class="fa fa-arrow-left me-1"/>Back to Tours
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Booking Confirmation Success Page -->
+    <template id="tour_booking_confirmed" name="Booking Confirmed">
+        <t t-call="cyllo_vacations.tour_layout">
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card border-0 shadow rounded-4 overflow-hidden">
+                            <div class="card-header bg-success text-white text-center py-4">
+                                <i class="fa fa-check-circle fa-3x mb-2"/>
+                                <h2 class="mb-0">Booking Confirmed!</h2>
+                            </div>
+                            <div class="card-body text-center p-5">
+                                <p class="lead">Thank you! Your tour booking has been confirmed.</p>
+                                <p>Booking Reference: <strong><t t-esc="booking.name"/></strong></p>
+                                <p>Package: <strong><t t-esc="booking.package_name"/></strong></p>
+                                <p>Travel Date: <strong><span t-field="booking.travel_start_date"/></strong></p>
+                                <p>Total Amount: <strong><span t-field="booking.price_total" t-options='{"widget": "monetary", "display_currency": booking.currency_id}'/></strong></p>
+                                <hr/>
+                                <p class="text-muted">
+                                    A confirmation email has been sent to your registered email address.
+                                    You can view your booking details anytime from your account.
+                                </p>
+                                <div class="mt-4 d-flex gap-3 justify-content-center">
+                                    <a t-attf-href="/my/bookings/{{booking.id}}" class="btn btn-primary btn-lg rounded-pill px-4">
+                                        <i class="fa fa-eye me-1"/>View Booking
+                                    </a>
+                                    <a href="/tours" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                                        <i class="fa fa-search me-1"/>Browse More Tours
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

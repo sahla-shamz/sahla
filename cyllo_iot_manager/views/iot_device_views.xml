@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======== IoT Device Form ======== -->
+    <record id="iot_device_view_form" model="ir.ui.view">
+        <field name="name">iot.device.form</field>
+        <field name="model">iot.device</field>
+        <field name="arch" type="xml">
+            <form string="IoT Device">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="disconnected,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="box_id"/>
+                            <field name="device_type"/>
+                            <field name="driver"/>
+                            <field name="connection_type"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <!-- ── PRINTER: Linked Reports ─────────────────────── -->
+                        <page string="Linked Reports" name="linked_reports"
+                              invisible="device_type != 'printer'">
+                            <div class="alert alert-info" role="alert"
+                                 style="margin-bottom:12px">
+                                <strong>How it works:</strong>
+                                Add reports below. When anyone prints one of these
+                                reports from anywhere in Cyllo, it will automatically
+                                route to this printer instead of downloading a PDF.
+                            </div>
+                            <field name="report_link_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="report_id"
+                                           domain="[('report_type','like','qweb')]"
+                                           options="{'no_create': False}"/>
+                                    <field name="report_name" optional="show"/>
+                                    <field name="report_model" optional="show"/>
+                                    <field name="copies"/>
+                                </tree>
+                            </field>
+                            <p class="text-muted" style="margin-top:8px">
+                                <strong>Common reports:</strong>
+                                Delivery Slip, Sales Order, Purchase Order, Invoice, Product Label
+                            </p>
+                        </page>
+
+                        <!-- ── DISPLAY: Customer Display ──────────────────── -->
+                        <page string="Customer Display" name="display_config"
+                              invisible="device_type != 'display'">
+                            <div class="alert alert-info" role="alert"
+                                 style="margin-bottom:12px">
+                                <strong>Customer Display</strong> shows live POS order
+                                lines, payment amount and thank-you screen on a second
+                                screen facing the customer. Open the URL on any browser
+                                connected to the Pi.
+                            </div>
+                            <group string="Display URL">
+                                <div style="padding:8px 0">
+                                    <code>http://[Pi IP]:[port]/display</code>
+                                </div>
+                                <button name="action_open_display"
+                                        type="object"
+                                        string="Open Customer Display"
+                                        class="btn btn-primary"
+                                        invisible="box_id == False"/>
+                            </group>
+                        </page>
+
+                        <!-- ── DISPLAY: Kiosk Configuration ───────────────── -->
+                        <page string="Kiosk Configuration" name="kiosk_config"
+                              invisible="device_type != 'display'">
+                            <div class="alert alert-info" role="alert"
+                                 style="margin-bottom:12px">
+                                <strong>Self-Order Kiosk:</strong>
+                                Select a POS below — the kiosk URL is pushed to the
+                                Pi automatically on save. Open the POS session at
+                                least once first so Cyllo generates its access token,
+                                then click <strong>Sync Kiosk URL</strong> if needed.
+                            </div>
+                            <group>
+                                <field name="kiosk_pos_id"/>
+                            </group>
+                            <div style="display:flex;gap:10px;margin-top:12px"
+                                 invisible="not kiosk_pos_id">
+                                <button name="action_sync_kiosk_button"
+                                        type="object"
+                                        string="Sync Kiosk URL to Pi"
+                                        class="btn btn-secondary"/>
+                                <button name="action_open_kiosk"
+                                        type="object"
+                                        string="Open Kiosk"
+                                        class="btn btn-primary"/>
+                            </div>
+                            <group string="Kiosk URL" invisible="not kiosk_pos_id">
+                                <div class="text-muted" style="padding:8px 0">
+                                    Open this URL on the kiosk touchscreen:
+                                    <code>http://[Pi IP]:[port]/kiosk</code>
+                                </div>
+                            </group>
+                        </page>
+
+                        <!-- ── DISPLAY: Shop Floor ────────────────────────── -->
+                        <page string="Shop Floor" name="shopfloor_config"
+                              invisible="device_type != 'display'">
+                            <div class="alert alert-info" role="alert"
+                                 style="margin-bottom:12px">
+                                <strong>Shop Floor Tablet:</strong>
+                                Select a Work Center — operators can Start, Pause and
+                                Finish work orders, scan lot numbers and view component
+                                availability directly from a touchscreen on the factory
+                                floor. Employee login via PIN or RFID badge.
+                            </div>
+                            <group>
+                                <field name="workcenter_id"/>
+                            </group>
+                            <div style="display:flex;gap:10px;margin-top:12px"
+                                 invisible="not workcenter_id">
+                                <button name="action_sync_shopfloor_button"
+                                        type="object"
+                                        string="Sync to Pi"
+                                        class="btn btn-secondary"/>
+                                <button name="action_open_shopfloor"
+                                        type="object"
+                                        string="Open Shop Floor"
+                                        class="btn btn-primary"/>
+                            </div>
+                            <group string="Shop Floor URL" invisible="not workcenter_id">
+                                <div class="text-muted" style="padding:8px 0">
+                                    Open this URL on the work center tablet:
+                                    <code>http://[Pi IP]:[port]/shopfloor</code>
+                                </div>
+                            </group>
+                        </page>
+
+                        <!-- ── DISPLAY: Kitchen Display ───────────────────── -->
+                        <page string="Kitchen Display" name="kitchen_display_config"
+                              invisible="device_type != 'display'">
+                            <div class="alert alert-info" role="alert"
+                                 style="margin-bottom:12px">
+                                <strong>Kitchen Display Screen:</strong>
+                                Select a POS Config — cooks can track order progress,
+                                mark lines as ready, and move orders between stages
+                                (Draft, Completed, Cancelled) in real time.
+                            </div>
+                            <group>
+                                <field name="kitchen_pos_id"/>
+                            </group>
+                            <div style="display:flex;gap:10px;margin-top:12px"
+                                 invisible="not kitchen_pos_id">
+                                <button name="action_sync_kitchen_button"
+                                        type="object"
+                                        string="Sync to Pi"
+                                        class="btn btn-secondary"/>
+                                <button name="action_open_kitchen"
+                                        type="object"
+                                        string="Open Kitchen Display"
+                                        class="btn btn-primary"/>
+                            </div>
+                            <group string="Kitchen Display URL" invisible="not kitchen_pos_id">
+                                <div class="text-muted" style="padding:8px 0">
+                                    Open this URL on the kitchen display monitor:
+                                    <code>http://[Pi IP]:[port]/kitchen_display</code>
+                                </div>
+                            </group>
+                        </page>
+
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ======== IoT Device List — details only ======== -->
+    <record id="iot_device_view_list" model="ir.ui.view">
+        <field name="name">iot.device.list</field>
+        <field name="model">iot.device</field>
+        <field name="arch" type="xml">
+            <tree string="IoT Devices">
+                <field name="name"/>
+                <field name="box_id"/>
+                <field name="device_type" widget="badge"/>
+                <field name="driver"/>
+                <field name="connection_type"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"
+                       decoration-muted="state == 'disconnected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_iot_device" model="ir.actions.act_window">
+        <field name="name">IoT Devices</field>
+        <field name="res_model">iot.device</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

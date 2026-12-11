@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cyllo_store_install_wizard_form" model="ir.ui.view">
+        <field name="name">cyllo.store.install.wizard.form</field>
+        <field name="model">cyllo.store.install.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Install from the Cyllo App Store">
+                <field name="app_id" invisible="1"/>
+                <field name="has_blockers" invisible="1"/>
+                <h3><field name="app_name"/></h3>
+                <group>
+                    <field name="mode" widget="radio"/>
+                    <field name="folder" invisible="mode != 'custom'"/>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="mode != 'data_dir'">
+                    The app is stored in Odoo's data directory, next to the filestore.
+                    Odoo loads this folder at every start, so no change to odoo.conf is needed.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="mode != 'custom'">
+                    Only folders currently configured in Odoo's addons_path are listed.
+                    To use a new folder, create it, add it to addons_path in odoo.conf,
+                    and restart Odoo. Avoid Git-managed folders, as downloaded apps may
+                    be overwritten or lost during updates.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="mode != 'manual'">
+                    Nothing is written to this server. You get the checked package and the
+                    steps to install it yourself.
+                </div>
+                <separator string="Server checks"/>
+                <field name="checks_html" readonly="1"/>
+                <separator string="Notice"/>
+                <field name="notice_html" readonly="1"/>
+                <group invisible="has_blockers">
+                    <field name="consent"/>
+                </group>
+                <footer>
+                    <button name="action_accept_install" type="object"
+                            string="Accept and Install" class="btn-primary"
+                            invisible="has_blockers or mode == 'manual'"/>
+                    <button name="action_accept_install" type="object"
+                            string="Accept and Download" class="btn-primary"
+                            invisible="has_blockers or mode != 'manual'"/>
+                    <button name="action_use_manual" type="object"
+                            string="Use manual mode instead" class="btn-secondary"
+                            invisible="not has_blockers or mode == 'manual'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

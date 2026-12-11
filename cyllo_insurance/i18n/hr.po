@@ -1,0 +1,1615 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_insurance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-29 03:34+0000\n"
+"PO-Revision-Date: 2026-06-29 03:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"Language: hr\n"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_needaction
+msgid "Action Needed"
+msgstr "Potrebna radnja"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activation_policy
+msgid "Activation Policy"
+msgstr "Politika aktivacije"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__is_active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__is_active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__active
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__active
+msgid "Active"
+msgstr "Aktivno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_ids
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Oznaka iznimke aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_state
+msgid "Activity State"
+msgstr "Status aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikona vrste aktivnosti"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Add"
+msgstr "Dodaj"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__description
+msgid "Additional details about the claim."
+msgstr "Dodatni detalji o šteti."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__addon_added
+msgid "Addon Added"
+msgstr "Dodatak dodan"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan_coverage__coverage_type__addons
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy_coverage__coverage_type__addons
+msgid "Addons"
+msgstr "Dodaci"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__age
+msgid "Age"
+msgstr "Dob"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__approved_amount
+msgid "Amount approved by the company."
+msgstr "Iznos koji je odobrila tvrtka."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__deductible
+msgid "Amount deducted from each approved claim."
+msgstr "Iznos koji se odbija od svake odobrene štete."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__claimed_amount
+msgid "Amount requested by the policy holder."
+msgstr "Iznos koji zahtijeva ugovaratelj police."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__plan_ids
+msgid "Applicable Plans"
+msgstr "Primjenjivi planovi"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Approve"
+msgstr "Odobri"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__approved
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__approved
+msgid "Approved"
+msgstr "Odobreno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__approved_amount
+msgid "Approved Amount"
+msgstr "Odobreni iznos"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__approved_date
+msgid "Approved Date"
+msgstr "Datum odobrenja"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_reporting
+msgid "Reporting"
+msgstr "Izvještavanje"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy_report
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy_report
+msgid "Policies Analysis"
+msgstr "Analiza polica"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Archived"
+msgstr "Arhivirano"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Assess Risk"
+msgstr "Procijeni rizik"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__attachment_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__attachment_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__attachment_ids
+msgid "Attachment"
+msgstr "Privitak"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Broj privitaka"
+
+#. module: cyllo_insurance
+#: model:ir.actions.server,name:cyllo_insurance.ir_cron_auto_renew_policy_ir_actions_server
+msgid "Auto Renew Policies"
+msgstr "Automatsko obnavljanje polica"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__risk_assessment_notes
+msgid "Auto-generated notes from the underwriting risk assessment."
+msgstr "Automatski generirane bilješke iz procjene rizika pri ugovaranju."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Cancel"
+msgstr "Otkaži"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__cancel
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__has_no_claim_bonus
+msgid "Check this to allow NCB accumulation on renewal."
+msgstr "Označite ovo da biste dopustili akumulaciju bonusa za neprijavljene štete prilikom obnove."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__child_policy_ids
+msgid "Child Policy"
+msgstr "Podređena polica"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activation_policy
+msgid "Choose when the policy should be activated."
+msgstr "Odaberite kada se polica treba aktivirati."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__claim_ids
+msgid "Claim"
+msgstr "Šteta"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__name
+msgid "Claim No"
+msgstr "Broj štete"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__claim_window_days
+msgid "Claim Window Days"
+msgstr "Broj dana za prijavu štete"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__claimed_amount
+msgid "Claimed Amount"
+msgstr "Zatraženi iznos"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_claim
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Claims"
+msgstr "Štete"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__company_id
+msgid "Company"
+msgstr "Tvrtka"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_config
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Confirm"
+msgstr "Potvrdi"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__confirm
+msgid "Confirm (Activate on Validation)"
+msgstr "Potvrdi (Aktiviraj prilikom validacije)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__confirmed
+msgid "Confirmed"
+msgstr "Potvrđeno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_id
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Coverage"
+msgstr "Pokriće"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_amount
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_amount
+msgid "Coverage Amount"
+msgstr "Iznos pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__coverage_limit
+msgid "Coverage Limit"
+msgstr "Limit pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__coverage_line_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__coverage_line_ids
+msgid "Coverage Line"
+msgstr "Stavka pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_type
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_type
+msgid "Coverage Type"
+msgstr "Vrsta pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_coverage
+#: model:ir.ui.menu,name:cyllo_insurance.menu_coverage
+msgid "Coverages"
+msgstr "Pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan_coverage__coverage_type__covered
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy_coverage__coverage_type__covered
+msgid "Covered"
+msgstr "Pokriveno"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Create Invoice"
+msgstr "Izradi račun"
+
+#. module: cyllo_insurance
+#: model_terms:ir.actions.act_window,help:cyllo_insurance.action_underwriting_rules
+msgid ""
+"Create rules to automate risk assessment.\n"
+"                When a policy is confirmed and \"Assess Risk\" is clicked,\n"
+"                each rule is evaluated. Triggered rules send the policy\n"
+"                to <strong>Under Review</strong> for manual admin approval."
+msgstr ""
+"Izradite pravila za automatizaciju procjene rizika.\n                Kada se polica potvrdi i klikne se na \"Procijeni rizik\",\n                svako pravilo se evaluira. Aktivirana pravila šalju policu\n                u status <strong>Na pregledu</strong> radi ručnog odobrenja administratora."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__create_uid
+msgid "Created by"
+msgstr "Izradio"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__create_date
+msgid "Created on"
+msgstr "Izrađeno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__ncb_percentage
+msgid "Current No Claim Bonus percentage."
+msgstr "Trenutni postotak bonusa za neprijavljene štete."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__partner_id
+msgid "Customer who owns this policy."
+msgstr "Klijent koji je vlasnik ove police."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__approved_date
+msgid "Date when the claim was approved."
+msgstr "Datum kada je šteta odobrena."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__filing_date
+msgid "Date when the claim was filed."
+msgstr "Datum kada je šteta prijavljena."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__incident_date
+msgid "Date when the incident happened."
+msgstr "Datum kada se dogodio incident."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__days
+msgid "Days"
+msgstr "Dani"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__deductible
+msgid "Deductible"
+msgstr "Franšiza"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__deductible_applied
+msgid "Deductible Applied"
+msgstr "Primijenjena franšiza"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__deductible_applied
+msgid "Deductible amount applied from the approved amount."
+msgstr "Iznos franšize primijenjen na odobreni iznos."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_coverage_limit
+msgid "Default Coverage Limit"
+msgstr "Zadani limit pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_deductible
+msgid "Default Deductible"
+msgstr "Zadana franšiza"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_deductible
+msgid "Default deductible amount."
+msgstr "Zadani iznos franšize."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Describe the intent and impact of this rule..."
+msgstr "Opišite svrhu i učinak ovog pravila..."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__description
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Description"
+msgstr "Opis"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__description
+msgid "Description of this policy type."
+msgstr "Opis ove vrste police."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__description
+msgid "Description of what this coverage includes."
+msgstr "Opis onoga što ovo pokriće obuhvaća."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__name
+msgid "Descriptive name for this underwriting rule."
+msgstr "Opisni naziv za ovo pravilo ugovaranja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__description
+msgid "Detailed description of this rule and its intent."
+msgstr "Detaljan opis ovog pravila i njegove svrhe."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__sequence
+msgid "Determines the order in which rules are evaluated."
+msgstr "Određuje redoslijed kojim se pravila evaluiraju."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__display_name
+msgid "Display Name"
+msgstr "Naziv za prikaz"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__draft
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__draft
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__draft
+msgid "Draft"
+msgstr "Nacrt"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__duration
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "Duration"
+msgstr "Trajanje"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__duration_type
+msgid "Duration Type"
+msgstr "Vrsta trajanja"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__has_no_claim_bonus
+msgid "Enable No Claim Bonus"
+msgstr "Omogući bonus za neprijavljene štete"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__end_date
+msgid "End Date"
+msgstr "Datum završetka"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__excluded_incident_ids
+msgid "Excluded Incidents"
+msgstr "Isključeni incidenti"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Expire"
+msgstr "Istekni"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__expired
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__expired
+msgid "Expired"
+msgstr "Isteklo"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__filing_date
+msgid "Filing Date"
+msgstr "Datum prijave"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__payout_amount
+msgid "Final amount paid after deducting deductible."
+msgstr "Konačni isplaćeni iznos nakon odbitka franšize."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "Financial"
+msgstr "Financijsko"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_follower_ids
+msgid "Followers"
+msgstr "Pratitelji"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pratitelji (Partneri)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome ikona, npr. fa-tasks"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_premium
+msgid "Full Premium"
+msgstr "Puna premija"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__has_message
+msgid "Has Message"
+msgstr "Ima poruku"
+
+#. module: cyllo_insurance
+#: model:ir.module.category,description:cyllo_insurance.module_category_insurance_management
+msgid "Helps to manage various assets operations"
+msgstr "Pomaže u upravljanju raznim operacijama imovine"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__claim_frequency
+msgid "High Claim Frequency"
+msgstr "Visoka učestalost štetnih događaja"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__high_risk_incident
+msgid "High-Risk Incident Type"
+msgstr "Vrsta incidenta visokog rizika"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__high_risk_incident_ids
+msgid "High-Risk Incident Types"
+msgstr "Vrste incidenata visokog rizika"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona za označavanje aktivnosti iznimke."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ako je označeno, nove poruke zahtijevaju vašu pažnju."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ako je označeno, neke poruke imaju pogrešku u dostavi."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__is_active
+msgid "Inactive rules are skipped during risk assessment."
+msgstr "Neaktivna pravila se preskaču prilikom procjene rizika."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__incident_date
+msgid "Incident Date"
+msgstr "Datum incidenta"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_incident_type
+#: model:ir.model,name:cyllo_insurance.model_insurance_incident_type
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__incident_type_id
+#: model:ir.ui.menu,name:cyllo_insurance.menu_incident_type
+msgid "Incident Type"
+msgstr "Vrsta incidenta"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_root
+msgid "Insurance"
+msgstr "Osiguranje"
+
+#. module: cyllo_insurance
+#: model:res.groups,name:cyllo_insurance.group_insurance_admin
+msgid "Insurance Admin"
+msgstr "Administrator osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_claim
+msgid "Insurance Claim"
+msgstr "Šteta iz osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_claim
+msgid "Insurance Claims"
+msgstr "Štete iz osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_coverage
+msgid "Insurance Coverage"
+msgstr "Pokriće osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.module.category,name:cyllo_insurance.module_category_insurance_management
+msgid "Insurance Management"
+msgstr "Upravljanje osiguranjem"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_plan
+msgid "Insurance Plan"
+msgstr "Plan osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_plan_coverage
+msgid "Insurance Plan Coverage"
+msgstr "Pokriće plana osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_plan
+#: model:ir.ui.menu,name:cyllo_insurance.menu_plan
+msgid "Insurance Plans"
+msgstr "Planovi osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy
+msgid "Insurance Policies"
+msgstr "Police osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_bank_statement_line__insurance_policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_move__insurance_policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_payment__insurance_policy_id
+msgid "Insurance Policy"
+msgstr "Polica osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy_coverage
+msgid "Insurance Policy Coverage"
+msgstr "Pokriće police osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy_type
+msgid "Insurance Policy Type"
+msgstr "Vrsta police osiguranja"
+
+#. module: cyllo_insurance
+#: model:product.template,name:cyllo_insurance.product_product_insurance_premium_product_template
+msgid "Insurance Premium"
+msgstr "Premija osiguranja"
+
+#. module: cyllo_insurance
+#: model:res.groups,name:cyllo_insurance.group_insurance_user
+msgid "Insurance User"
+msgstr "Korisnik osiguranja"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__plan_id
+msgid "Insurance plan selected for this policy."
+msgstr "Plan osiguranja odabran za ovu policu."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__invoice_id
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Invoice"
+msgstr "Račun"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__invoice
+msgid "Invoice (Activate on Invoice Post)"
+msgstr "Račun (Aktiviraj prilikom knjiženja računa)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__invoice_count
+msgid "Invoice Count"
+msgstr "Broj računa"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__invoiced
+msgid "Invoiced"
+msgstr "Fakturirano"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_is_follower
+msgid "Is Follower"
+msgstr "Je pratitelj"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__issue_date
+msgid "Issue Date"
+msgstr "Datum izdavanja"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_account_move
+msgid "Journal Entry"
+msgstr "Knjigovodstvena stavka"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__write_uid
+msgid "Last Updated by"
+msgstr "Posljednji ažurirao"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__write_date
+msgid "Last Updated on"
+msgstr "Posljednje ažurirano"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__plan_ids
+msgid ""
+"Leave empty to apply this rule to ALL plans. Set plans to restrict the rule "
+"to specific plans only."
+msgstr ""
+"Ostavite prazno da bi se ovo pravilo primijenilo na SVE planove. Postavite planove da biste pravilo ograničili samo na određene planove."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Leave empty to apply to ALL plans"
+msgstr "Ostavite prazno za primjenu na SVE planove"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__claim_period_months
+msgid "Lookback Period (months)"
+msgstr "Razdoblje retrospektive (mjeseci)"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+msgid "Mark Paid"
+msgstr "Označi kao plaćeno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_approved_claims
+msgid "Max Approved/Paid Claims"
+msgstr "Maks. odobrenih/plaćenih šteta"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_claims_in_period
+msgid "Max Claims in Period"
+msgstr "Maks. šteta u razdoblju"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_age
+msgid "Maximum Age (years)"
+msgstr "Maksimalna dob (godine)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__max_age
+msgid "Maximum Applicant Age"
+msgstr "Maksimalna dob podnositelja zahtjeva"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_coverage_amount
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__max_coverage
+msgid "Maximum Coverage Limit"
+msgstr "Maksimalni limit pokrića"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__max_ncb_percentage
+msgid "Maximum NCB (%)"
+msgstr "Maksimalni bonus za neprijavljene štete (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__coverage_limit
+msgid "Maximum amount that can be claimed."
+msgstr "Maksimalni iznos koji se može potraživati."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_coverage_limit
+msgid "Maximum coverage amount allowed."
+msgstr "Maksimalno dopušteni iznos pokrića."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Pogreška u dostavi poruke"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_ids
+msgid "Messages"
+msgstr "Poruke"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__min_premium_amount
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__min_premium
+msgid "Minimum Premium Amount"
+msgstr "Minimalni iznos premije"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__months
+msgid "Months"
+msgstr "Mjeseci"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Rok moje aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__ncb_percentage
+msgid "NCB (%)"
+msgstr "Bonus za neprijavljene štete (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__ncb_discount_amount
+msgid "NCB Discount"
+msgstr "Popust po bonusu za neprijavljene štete"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__ncb_step_percentage
+msgid "NCB Increment per Renewal (%)"
+msgstr "Povećanje bonusa po obnovi (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__name
+msgid "Name"
+msgstr "Naziv"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__name
+msgid "Name of the coverage."
+msgstr "Naziv pokrića."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__name
+msgid "Name of the insurance plan."
+msgstr "Naziv plana osiguranja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__name
+msgid "Name of the policy type."
+msgstr "Naziv vrste police."
+
+#. module: cyllo_insurance
+#. cyllo-python
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#, python-format
+msgid "New"
+msgstr "Novo"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sljedeći kalendarski događaj aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Rok sljedeće aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sažetak sljedeće aktivnosti"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Vrsta sljedeće aktivnosti"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "No Claim Bonus (NCB)"
+msgstr "Bonus za neprijavljene štete"
+
+#. module: cyllo_insurance
+#: model_terms:ir.actions.act_window,help:cyllo_insurance.action_underwriting_rules
+msgid "No underwriting rules defined yet."
+msgstr "Još nisu definirana pravila ugovaranja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Broj radnji"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Broj pogrešaka"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Broj poruka koje zahtijevaju radnju"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Broj poruka s pogreškom u dostavi"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__claim_period_months
+msgid "Number of months to look back when checking claim frequency."
+msgstr "Broj mjeseci unatrag koji se uzimaju u obzir prilikom provjere učestalosti štetnih događaja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__sequence
+msgid "Order of display."
+msgstr "Redoslijed prikaza."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__paid
+msgid "Paid"
+msgstr "Plaćeno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__parent_policy_id
+msgid "Parent Policy"
+msgstr "Roditeljska polica"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__payment
+msgid "Payment (Activate on Full Payment)"
+msgstr "Plaćanje (Aktiviraj nakon potpune isplate)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__payout_amount
+msgid "Payout Amount"
+msgstr "Iznos isplate"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__plan_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__plan_id
+msgid "Plan"
+msgstr "Plan"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy
+msgid "Policies"
+msgstr "Police"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__policy_id
+msgid "Policy"
+msgstr "Polica"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__name
+msgid "Policy No"
+msgstr "Broj police"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__policy_type_id
+msgid "Policy Type"
+msgstr "Vrsta police"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy_type
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy_type
+msgid "Policy Types"
+msgstr "Vrste polica"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__partner_id
+msgid "Policy holder who owns this claim."
+msgstr "Ugovaratelj police koji je vlasnik ove štete."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__policy_id
+msgid "Policy under which this claim is submitted."
+msgstr "Polica pod kojom je ova šteta prijavljena."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__premium_amount
+msgid "Premium Amount"
+msgstr "Iznos premije"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Premium and Coverage"
+msgstr "Premija i pokriće"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__rating_ids
+msgid "Ratings"
+msgstr "Ocjene"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__is_recurring
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__is_recurring
+msgid "Recurring Plan"
+msgstr "Ponavljajući plan"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Reject"
+msgstr "Odbij"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__rejected
+msgid "Rejected"
+msgstr "Odbijeno"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__remaining_coverage
+msgid "Remaining Coverage"
+msgstr "Preostalo pokriće"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__remaining_coverage
+msgid "Remaining coverage amount available."
+msgstr "Dostupan preostali iznos pokrića."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Renew Policy"
+msgstr "Obnovi policu"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__renewal_history_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Renewal History"
+msgstr "Povijest obnova"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Reset to draft"
+msgstr "Vrati na nacrt"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_partner_id
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Risk Assessment"
+msgstr "Procjena rizika"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__risk_assessment_notes
+msgid "Risk Assessment Notes"
+msgstr "Bilješke procjene rizika"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__risk_triggered
+msgid "Risk Triggered"
+msgstr "Rizik aktiviran"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rule_type
+msgid "Rule Type"
+msgstr "Vrsta pravila"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Pogreška u dostavi SMS-a"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__sequence
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__sequence
+msgid "Sequence"
+msgstr "Redoslijed"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__severe_accident_history
+msgid "Severe Accident / Claim History"
+msgstr "Povijest teških nesreća / šteta"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__code
+msgid "Short code for the policy type."
+msgstr "Kratka oznaka za vrstu police."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__code
+msgid "Short code to identify the coverage."
+msgstr "Kratka oznaka za identifikaciju pokrića."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__start_date
+msgid "Start Date"
+msgstr "Datum početka"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__state
+msgid "State"
+msgstr "Status"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__status_badge
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status temeljen na aktivnostima\nKasni: Datum dospijeća je već prošao\nDanas: Datum aktivnosti je danas\nPlanirano: Buduće aktivnosti."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+msgid "Submit"
+msgstr "Pošalji"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__submitted
+msgid "Submitted"
+msgstr "Poslano"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rule_type
+msgid "The type of risk criterion this rule checks."
+msgstr "Vrsta kriterija rizika koji ovo pravilo provjerava."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Threshold Parameters"
+msgstr "Parametri praga"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__used_coverage
+msgid "Total approved claim amount used."
+msgstr "Ukupno iskorišten odobreni iznos štete."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_premium
+msgid "Total premium amount for this plan duration."
+msgstr "Ukupan iznos premije za trajanje ovog plana."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__premium_amount
+msgid "Total premium including addons."
+msgstr "Ukupna premija uključujući dodatke."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__high_risk_incident_ids
+msgid ""
+"Trigger review if any of these incident types appear in the insured's claim "
+"history. Used when rule_type = 'high_risk_incident'."
+msgstr ""
+"Pokreće pregled ako se neka od ovih vrsta incidenata pojavi u povijesti šteta osiguranika. Koristi se kada je rule_type = 'high_risk_incident'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_claims_in_period
+msgid ""
+"Trigger review if the insured filed more than this many claims within the "
+"lookback period. Used when rule_type = 'claim_frequency'."
+msgstr ""
+"Pokreće pregled ako je osiguranik prijavio više od ovog broja šteta u razdoblju retrospektive. Koristi se kada je rule_type = 'claim_frequency'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_approved_claims
+msgid ""
+"Trigger review if the insured has more than this many approved or paid "
+"claims across all policies. Used when rule_type = 'severe_accident_history'."
+msgstr ""
+"Pokreće pregled ako osiguranik ima više od ovog broja odobrenih ili plaćenih šteta na svim policama. Koristi se kada je rule_type = 'severe_accident_history'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_age
+msgid ""
+"Trigger review if the insured person's age exceeds this value. Used when "
+"rule_type = 'max_age'."
+msgstr ""
+"Pokreće pregled ako dob osiguranika prelazi ovu vrijednost. Koristi se kada je rule_type = 'max_age'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__min_premium_amount
+msgid ""
+"Trigger review if the policy premium is below this threshold. Used when "
+"rule_type = 'min_premium'."
+msgstr ""
+"Pokreće pregled ako je premija police niža od ovog praga. Koristi se kada je rule_type = 'min_premium'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_coverage_amount
+msgid ""
+"Trigger review if the requested coverage limit exceeds this value. Used when"
+" rule_type = 'max_coverage'."
+msgstr ""
+"Pokreće pregled ako traženi limit pokrića prelazi ovu vrijednost. Koristi se kada je rule_type = 'max_coverage'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__risk_triggered
+msgid "True if any underwriting rule was triggered during assessment."
+msgstr "Točno ako je tijekom procjene aktivirano neko pravilo ugovaranja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__policy_type_id
+msgid "Type of policy this plan belongs to."
+msgstr "Vrsta police kojoj ovaj plan pripada."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Vrsta zabilježene aktivnosti iznimke."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__active
+msgid "Uncheck to archive this plan."
+msgstr "Isključite oznaku za arhiviranje ovog plana."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__active
+msgid "Uncheck to archive this policy type."
+msgstr "Isključite oznaku za arhiviranje ove vrste police."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__active
+msgid "Uncheck to hide this coverage without deleting it."
+msgstr "Isključite oznaku za skrivanje ovog pokrića bez njegovog brisanja."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__under_review
+msgid "Under Review"
+msgstr "Na pregledu"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_cyllo_insurance_underwriting_rule
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Underwriting Rule"
+msgstr "Pravilo ugovaranja"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_underwriting_rules
+#: model:ir.actions.act_window,name:cyllo_insurance.action_underwriting_rules_menu
+#: model:ir.ui.menu,name:cyllo_insurance.menu_underwriting_rules
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_tree
+msgid "Underwriting Rules"
+msgstr "Pravila ugovaranja"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__code
+msgid "Unique code for the plan."
+msgstr "Jedinstveni kod plana."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__used_coverage
+msgid "Used Coverage"
+msgstr "Iskorišteno pokriće"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__partner_id
+msgid "User"
+msgstr "Korisnik"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__website_message_ids
+msgid "Website Messages"
+msgstr "Poruke web stranice"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__website_message_ids
+msgid "Website communication history"
+msgstr "Povijest komunikacije putem web stranice"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__years
+msgid "Years"
+msgstr "Godine"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "e.g. Maximum Applicant Age"
+msgstr "npr. Maksimalna dob podnositelja zahtjeva"
+

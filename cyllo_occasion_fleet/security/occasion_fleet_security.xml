@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="transport_booking_rule_write_own" model="ir.rule">
+        <field name="name">Write Own Records of Transport Booking</field>
+        <field name="model_id" ref="model_transport_booking"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('cyllo_occasion_management.occasion_management_group_venue_user'))]"/>
+    </record>
+
+    <record id="transport_booking_rule_manager" model="ir.rule">
+        <field name="name">Transport Booking Manager View All</field>
+        <field ref="model_transport_booking" name="model_id"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups"
+               eval="[(4, ref('cyllo_occasion_management.occasion_management_group_venue_manager'))]"/>
+    </record>
+
+    <!-- Multi-Company Rules -->
+    <record id="transport_booking_company_rule" model="ir.rule">
+        <field name="name">Transport Booking Multi-Company Rule</field>
+        <field name="model_id" ref="model_transport_booking"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,707 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_linkedin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-30 08:43+0000\n"
+"PO-Revision-Date: 2026-10-30 08:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__one_day
+msgid "1 Day"
+msgstr "1 dag"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__fourteen_days
+msgid "14 Days"
+msgstr "14 dagen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__three_days
+msgid "3 Days"
+msgstr "3 dagen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__seven_days
+msgid "7 Days"
+msgstr "7 dagen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access Token"
+msgstr "Toegangstoken"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access token for your linkedin app"
+msgstr "Toegangstoken voor uw LinkedIn-app"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Account Information"
+msgstr "Accountinformatie"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "Action Needed"
+msgstr "Actie vereist"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Uitzonderingsopmaak activiteit"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_state
+msgid "Activity State"
+msgstr "Status van activiteit"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictogram activiteitstype"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Ask a question..."
+msgstr "Stel een vraag..."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_id
+msgid "Client ID"
+msgstr "Client-ID"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Client Secret"
+msgstr "Clientgeheim"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Connect LinkedIn"
+msgstr "LinkedIn koppelen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__connected
+msgid "Connected"
+msgstr "Verbonden"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Disconnect"
+msgstr "Verbinding verbreken"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__display_name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__display_name
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to connect to LinkedIn: %s"
+msgstr "Verbinden met LinkedIn mislukt: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to fetch user info: %s"
+msgstr "Ophalen van gebruikersinformatie mislukt: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to obtain access token. Response: %s"
+msgstr "Kan geen toegangstoken verkrijgen. Reactie: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid ""
+"Failed to post to LinkedIn (%s).\n"
+"URN used: %s\n"
+"Error: %s\n"
+"\n"
+"TIP: If this is an organization page, ensure you have the 'w_organization_social' permission."
+msgstr ""
+"Kan niet posten naar LinkedIn (%s).\n"
+"Gebruikte URN: %s\n"
+"Fout: %s\n"
+"\n"
+"TIP: Als dit een organisatiepagina is, zorg dan dat u de 'w_organization_social'-machtiging heeft."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Fetch Feeds"
+msgstr "Feeds ophalen"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Relaties)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-pictogram, bijv. fa-tasks"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__id
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogram"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictogram om een uitzonderingsactiviteit aan te geven."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt, vereisen nieuwe berichten uw aandacht."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt, hebben sommige berichten een bezorgfout."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__image
+msgid "Image"
+msgstr "Afbeelding"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__inactive
+msgid "Inactive"
+msgstr "Inactief"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Info"
+msgstr "Informatie"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__is_default
+msgid "Is Default"
+msgstr "Is standaard"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_is_follower
+msgid "Is Follower"
+msgstr "Is volger"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last Orgs Sync"
+msgstr "Laatste organisatiesynchronisatie"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last time organizations were synced from LinkedIn"
+msgstr "Laatste keer dat organisaties zijn gesynchroniseerd vanuit LinkedIn"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid ""
+"LinkedIn Access Credentials are empty!\n"
+"Please fill them in the Auth Provider form."
+msgstr ""
+"LinkedIn-toegangsgegevens zijn leeg!\n"
+"Vul deze in op het formulier van de authenticatieprovider."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__account_id
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "LinkedIn Account"
+msgstr "LinkedIn-account"
+
+#. module: cyllo_linkedin
+#: model:ir.actions.act_window,name:cyllo_linkedin.action_linkedin_account
+#: model:ir.ui.menu,name:cyllo_linkedin.menu_linkedin_accounts
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_tree
+msgid "LinkedIn Accounts"
+msgstr "LinkedIn-accounts"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "LinkedIn Content Type"
+msgstr "LinkedIn-inhoudstype"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_organization
+msgid "LinkedIn Organization"
+msgstr "LinkedIn-organisatie"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+msgid "LinkedIn Organization Logo URL"
+msgstr "URL van LinkedIn-organisatielogo"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "LinkedIn Pages"
+msgstr "LinkedIn-pagina's"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid "LinkedIn Pages Already Posted"
+msgstr "LinkedIn-pagina's al geplaatst"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid ""
+"LinkedIn Provider credentials are missing. Please fill in the Client ID and "
+"Client Secret in the OAuth Provider settings."
+msgstr ""
+"Inloggegevens van de LinkedIn-provider ontbreken. Vul de Client-ID en het "
+"Clientgeheim in bij de instellingen van de OAuth-provider."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "LinkedIn URN, e.g. urn:li:organization:123 or urn:li:person:456"
+msgstr "LinkedIn-URN, bijv. urn:li:organization:123 of urn:li:person:456"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "LinkedIn organization logo URL"
+msgstr "URL van LinkedIn-organisatielogo"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "LinkedIn organization pages linked to this account."
+msgstr "LinkedIn-organisatiepagina's gekoppeld aan dit account."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid "Linkedin Post Urn"
+msgstr "LinkedIn-bericht URN"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "Logo URL"
+msgstr "Logo-URL"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Managed Organizations"
+msgstr "Beheerde organisaties"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error
+msgid "Message Delivery error"
+msgstr "Fout bij berichtbezorging"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mijn activiteitendeadline"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__name
+msgid "Name"
+msgstr "Naam"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Volgende activiteit agenda-gebeurtenis"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline volgende activiteit"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_summary
+msgid "Next Activity Summary"
+msgstr "Samenvatting volgende activiteit"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type volgende activiteit"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "No LinkedIn organizations found to sync."
+msgstr "Geen LinkedIn-organisaties gevonden om te synchroniseren."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__not_connected
+msgid "Not Connected"
+msgstr "Niet verbonden"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten dat actie vereist"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met bezorgfout"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "OAuth App Credentials"
+msgstr "Inloggegevens OAuth-app"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_provider_id
+msgid "OAuth Provider"
+msgstr "OAuth-provider"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_auth_oauth_provider
+msgid "OAuth2 provider"
+msgstr "OAuth2-provider"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid "Oauth Nonce"
+msgstr "OAuth-nonce"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid ""
+"One-time random token proving the OAuth callback for this account was "
+"actually triggered by us - the old 'smm_<account_id>' state was just the "
+"account id with a prefix, letting any logged-in user rebind any account's "
+"LinkedIn identity by guessing its id (the callback writes via sudo(), "
+"bypassing normal ACLs). Cleared once consumed."
+msgstr ""
+"Eenmalig willekeurig token dat bewijst dat de OAuth-callback voor dit "
+"account daadwerkelijk door ons is geactiveerd - de oude "
+"'smm_<account_id>'-status was slechts het account-ID met een voorvoegsel, "
+"waardoor elke aangemelde gebruiker de LinkedIn-identiteit van elk account "
+"opnieuw kon binden door het ID te raden (de callback schrijft via sudo(), "
+"waardoor normale ACL's worden omzeild). Gewist zodra gebruikt."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Only need LinkedIn, Twitter etc.."
+msgstr "Alleen nodig voor LinkedIn, Twitter enz."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_1
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 1"
+msgstr "Optie 1"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_2
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 2"
+msgstr "Optie 2"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_3
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 3 (optional)"
+msgstr "Optie 3 (optioneel)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_4
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 4 (optional)"
+msgstr "Optie 4 (optioneel)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__username
+msgid "Optional. Enter to autofill LinkedIn login page."
+msgstr ""
+"Optioneel. Voer in om de LinkedIn-inlogpagina automatisch in te vullen."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__organization
+msgid "Organization"
+msgstr "Organisatie"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "Organization Pages"
+msgstr "Organisatiepagina's"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__person
+msgid "Person"
+msgstr "Persoon"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Please connect to LinkedIn first."
+msgstr "Maak eerst verbinding met LinkedIn."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__poll
+msgid "Poll"
+msgstr "Peiling"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_duration
+msgid "Poll Duration"
+msgstr "Duur van de peiling"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Poll Question"
+msgstr "Peilingvraag"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Question for the LinkedIn poll."
+msgstr "Vraag voor de LinkedIn-peiling."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__company_id
+msgid "Related Company"
+msgstr "Gerelateerd bedrijf"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-bezorgfout"
+
+#. module: cyllo_linkedin
+#: model:auth.oauth.provider,body:cyllo_linkedin.provider_linkedin
+msgid "Share post with LinkedIn"
+msgstr "Bericht delen met LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_account
+msgid "Social Media LinkedIn Account"
+msgstr "Social media LinkedIn-account"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_post
+msgid "Social Media Post"
+msgstr "Social media-post"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_snapshot
+msgid "Social Media Snapshot"
+msgstr "Momentopname van sociale media"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_stream_column
+msgid "Social Stream Column"
+msgstr "Social stream-kolom"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "Specific LinkedIn organization pages to post to."
+msgstr "Specifieke LinkedIn-organisatiepagina's om naar te posten."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__state
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__state
+msgid "State"
+msgstr "Status"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status op basis van activiteiten\n"
+"Achterstallig: Vervaldatum is al verstreken\n"
+"Vandaag: Activiteitsdatum is vandaag\n"
+"Gepland: Toekomstige activiteiten."
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#: code:addons/cyllo_linkedin/models/linkedin_organization.py:0
+#, python-format
+msgid "Success"
+msgstr "Succes"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid "Successfully posted to LinkedIn (%s)"
+msgstr "Succesvol geplaatst op LinkedIn (%s)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__text
+msgid "Text Only"
+msgstr "Alleen tekst"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__company_id
+msgid "The company associated with the social media account."
+msgstr "Het bedrijf dat aan dit social media-account is gekoppeld."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid ""
+"The id LinkedIn returned for the published post - lets Open on LinkedIn link"
+" straight to it."
+msgstr ""
+"Het ID dat LinkedIn heeft geretourneerd voor het gepubliceerde bericht - "
+"hiermee linkt Openen op LinkedIn er rechtstreeks naar."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__followers_count
+msgid "Total Audience"
+msgstr "Totaal publiek"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__type
+msgid "Type"
+msgstr "Type"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "Type of content to post on LinkedIn."
+msgstr "Type inhoud om op LinkedIn te posten."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type uitzonderingsactiviteit op het record."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "URN"
+msgstr "URN"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__username
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website Messages"
+msgstr "Websiteberichten"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website communication history"
+msgstr "Communicatiegeschiedenis van de website"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid ""
+"Which of linkedin_organization_ids already got a successful post - lets a "
+"retry (after a different page failed) skip pages that already succeeded "
+"instead of posting to them a second time."
+msgstr ""
+"Welke van linkedin_organization_ids al een succesvol bericht hebben "
+"ontvangen - hiermee kan een nieuwe poging (nadat een andere pagina is "
+"mislukt) pagina's overslaan die al zijn geslaagd in plaats van er een tweede"
+" keer naar te posten."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "eg: LinkedIn Profile"
+msgstr "bijv.: LinkedIn-profiel"

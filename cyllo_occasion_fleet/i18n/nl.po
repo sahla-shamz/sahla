@@ -1,0 +1,459 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_occasion_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-23 04:53+0000\n"
+"PO-Revision-Date: 2026-06-23 04:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_needaction
+msgid "Action Needed"
+msgstr "Actie vereist"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Uitzonderingsopmaak van activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_state
+msgid "Activity State"
+msgstr "Status van activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icoon activiteitstype"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__booked_capacity
+msgid "Booked Capacity"
+msgstr "Gereserveerde capaciteit"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#, python-format
+msgid "Booked capacity (%s) cannot exceed vehicle maximum capacity (%s)."
+msgstr "Gereserveerde capaciteit (%s) mag de maximale capaciteit van het voertuig (%s) niet overschrijden."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_event_event__need_transport
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_venue_booking__need_transport
+msgid "Check if transport is needed"
+msgstr "Vink aan als vervoer nodig is"
+
+#. module: cyllo_occasion_fleet
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.transport_booking_view_form
+msgid "Start and End Date"
+msgstr "Start- en einddatum"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__company_id
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: cyllo_occasion_fleet
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.transport_booking_view_form
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields.selection,name:cyllo_occasion_fleet.selection__transport_booking__state__confirm
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#, python-format
+msgid "Create Transport Booking"
+msgstr "Vervoersreservering aanmaken"
+
+#. module: cyllo_occasion_fleet
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.event_event_view_form_inherit_transport
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.venue_booking_view_form_inherit_transport
+msgid "Create Transport Order"
+msgstr "Vervoersorder aanmaken"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_fleet_vehicle__daily_charge
+msgid "Daily Charge"
+msgstr "Dagtarief"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__daily_rate
+msgid "Daily Rate"
+msgstr "Dagtarief"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields.selection,name:cyllo_occasion_fleet.selection__transport_booking__state__draft
+msgid "Draft"
+msgstr "Concept"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__driver_id
+msgid "Driver"
+msgstr "Chauffeur"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__end_date
+msgid "End Date"
+msgstr "Einddatum"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model,name:cyllo_occasion_fleet.model_event_event
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__event_id
+msgid "Event"
+msgstr "Evenement"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.ui.menu,name:cyllo_occasion_fleet.transport_menu_booking_child
+msgid "Event Logistics & Fleet"
+msgstr "Evenementenlogistiek & wagenpark"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Partners)"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-icoon, bijv. fa-tasks"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_exception_icon
+msgid "Icon"
+msgstr "Icoon"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icoon om een uitzonderingsactiviteit aan te geven."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt, vereisen nieuwe berichten uw aandacht."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt, hebben sommige berichten een afleverfout."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_is_follower
+msgid "Is Follower"
+msgstr "Is volger"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.ui.menu,name:cyllo_occasion_fleet.transport_menu_booking
+msgid "Logistics"
+msgstr "Logistiek"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__max_capacity
+msgid "Max Capacity"
+msgstr "Maximale capaciteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_fleet_vehicle__max_capacity
+msgid "Maximum Capacity"
+msgstr "Maximale capaciteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_fleet_vehicle__max_capacity
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__max_capacity
+msgid "Maximum number of persons this vehicle can carry"
+msgstr "Maximaal aantal personen dat dit voertuig kan vervoeren"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_has_error
+msgid "Message Delivery error"
+msgstr "Foutmelding bij aflevering bericht"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.actions.act_window,name:cyllo_occasion_fleet.transport_booking_action
+msgid "Mobility Services"
+msgstr "Mobiliteitsdiensten"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Deadline van mijn activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_event_event__need_transport
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_venue_booking__need_transport
+msgid "Need Transport"
+msgstr "Vervoer nodig"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#, python-format
+msgid "New"
+msgstr "Nieuw"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline volgende activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_summary
+msgid "Next Activity Summary"
+msgstr "Samenvatting volgende activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type volgende activiteit"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten die actie vereisen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met een afleverfout"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__booked_capacity
+msgid "Number of persons booked"
+msgstr "Aantal gereserveerde personen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__name
+msgid "Reference"
+msgstr "Referentie"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Foutmelding bij aflevering sms"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_fleet_vehicle__daily_charge
+msgid "Standard daily rate for this vehicle"
+msgstr "Standaard dagtarief voor dit voertuig"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__start_date
+msgid "Start Date"
+msgstr "Startdatum"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#, python-format
+msgid "Start Date must be before End Date."
+msgstr "De startdatum moet vóór de einddatum liggen."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__state
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status gebaseerd op activiteiten\n"
+"Verlopen: vervaldatum is al verstreken\n"
+"Vandaag: activiteitsdatum is vandaag\n"
+"Gepland: toekomstige activiteiten."
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/transport_booking.py:0
+#, python-format
+msgid "This vehicle is already booked for the selected time period in %s."
+msgstr "Dit voertuig is al gereserveerd voor de geselecteerde periode in %s."
+
+#. module: cyllo_occasion_fleet
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.transport_booking_view_tree
+msgid "Total"
+msgstr "Totaal"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__total_amount
+msgid "Total Amount"
+msgstr "Totaalbedrag"
+
+#. module: cyllo_occasion_fleet
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.event_event_view_form_inherit_transport
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_fleet.venue_booking_view_form_inherit_transport
+msgid "Transport"
+msgstr "Vervoer"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model,name:cyllo_occasion_fleet.model_transport_booking
+msgid "Transport Booking"
+msgstr "Vervoersreservering"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_event_event__transport_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_venue_booking__transport_ids
+#, python-format
+msgid "Transport Bookings"
+msgstr "Vervoersreserveringen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_event_event__transport_count
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_venue_booking__transport_count
+msgid "Transport Count"
+msgstr "Aantal vervoersreserveringen"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_venue_booking__transport_warning
+msgid "Transport Warning"
+msgstr "Vervoerswaarschuwing"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#, python-format
+msgid "Transport charge with %s"
+msgstr "Vervoerskosten met %s"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type van de geregistreerde uitzonderingsactiviteit."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model,name:cyllo_occasion_fleet.model_fleet_vehicle
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__vehicle_id
+msgid "Vehicle"
+msgstr "Voertuig"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model,name:cyllo_occasion_fleet.model_venue_booking
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__venue_booking_id
+msgid "Venue Booking"
+msgstr "Locatiereservering"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#, python-format
+msgid "Warning: Need more transport bookings. (Booked: %s, Guests: %s)"
+msgstr "Waarschuwing: meer vervoersreserveringen nodig. (Gereserveerd: %s, Gasten: %s)"
+
+#. module: cyllo_occasion_fleet
+#. cyllo-python
+#: code:addons/cyllo_occasion_fleet/models/venue_booking.py:0
+#, python-format
+msgid ""
+"Warning: The booked transport count (%s) is greater than the total guest "
+"count (%s)."
+msgstr ""
+"Waarschuwing: het aantal gereserveerde vervoersreserveringen (%s) is groter "
+"dan het totale aantal gasten (%s)."
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,field_description:cyllo_occasion_fleet.field_transport_booking__website_message_ids
+msgid "Website Messages"
+msgstr "Websiteberichten"
+
+#. module: cyllo_occasion_fleet
+#: model:ir.model.fields,help:cyllo_occasion_fleet.field_transport_booking__website_message_ids
+msgid "Website communication history"
+msgstr "Communicatiegeschiedenis website"

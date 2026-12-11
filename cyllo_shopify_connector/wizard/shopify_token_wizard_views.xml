@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_shopify_token_wizard_form" model="ir.ui.view">
+        <field name="name">shopify.token.wizard.form</field>
+        <field name="model">shopify.token.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Shopify Token">
+                <field name="status" invisible="1"/>
+                <div style="padding: 4px 12px 8px 12px;">
+
+                    <div style="margin-bottom: 16px;">
+                        <h4 style="margin: 0 0 2px 0; font-size: 1rem; font-weight: 700; color: #1a1a2e;">
+                            Generate Shopify Access Token
+                        </h4>
+                        <p style="margin: 0; font-size: 0.82rem; color: #6c757d;">
+                            Enter your app credentials, then authorize on Shopify to receive a
+                            non-expiring access token you can paste into your Shopify instance.
+                        </p>
+                    </div>
+
+                    <div invisible="status == 'done'"
+                         style="border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;">
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="shop_domain" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="shop_domain" nolabel="1" style="flex: 1;"/>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="client_id" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="client_id" nolabel="1" style="flex: 1;"/>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="client_secret" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="client_secret" password="True" nolabel="1" style="flex: 1;"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div invisible="status != 'done'"
+                         style="border: 1px solid #b7e0c7; background-color: #f2faf5; border-radius: 6px; padding: 10px 14px;">
+                        <div style="font-size: 0.7rem; font-weight: 700; color: #2f7d4f; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">
+                            Token Generated
+                        </div>
+                        <field name="access_token" nolabel="1" style="width: 100%;"/>
+                        <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #6c757d;">
+                            Copy this token into the Password field on your Shopify instance, then click Connect there.
+                        </p>
+                    </div>
+
+                </div>
+
+                <footer>
+                    <button name="action_generate_token"
+                            string="Generate Token"
+                            type="object"
+                            class="btn-primary"
+                            invisible="status == 'done'"/>
+                    <button name="action_reset"
+                            string="Generate Another"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="status != 'done'"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_token_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Shopify Token</field>
+        <field name="res_model">shopify.token.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_shopify_token_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

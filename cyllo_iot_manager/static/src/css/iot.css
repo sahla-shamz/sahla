@@ -1,0 +1,48 @@
+/* Community IoT Box - Frontend Styles */
+
+.o_iot_status_connected {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.o_iot_status_disconnected {
+    color: #6c757d;
+}
+
+.o_iot_status_error {
+    color: #dc3545;
+}
+
+.o_iot_device_card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+}
+
+.o_iot_device_card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.o_iot_device_icon {
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+.o_iot_scanning {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.o_iot_box_header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}

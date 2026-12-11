@@ -1,0 +1,1615 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_insurance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-29 03:34+0000\n"
+"PO-Revision-Date: 2026-06-29 03:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"Language: nl\n"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_needaction
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_needaction
+msgid "Action Needed"
+msgstr "Actie vereist"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activation_policy
+msgid "Activation Policy"
+msgstr "Activeringsbeleid"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__is_active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__is_active
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__active
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoratie voor activiteitsuitzondering"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_state
+msgid "Activity State"
+msgstr "Status van activiteit"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictogram activiteitstype"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Add"
+msgstr "Toevoegen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__description
+msgid "Additional details about the claim."
+msgstr "Extra details over de claim."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__addon_added
+msgid "Addon Added"
+msgstr "Add-on toegevoegd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan_coverage__coverage_type__addons
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy_coverage__coverage_type__addons
+msgid "Addons"
+msgstr "Add-ons"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__age
+msgid "Age"
+msgstr "Leeftijd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__approved_amount
+msgid "Amount approved by the company."
+msgstr "Door de maatschappij goedgekeurd bedrag."
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_reporting
+msgid "Reporting"
+msgstr "Rapportage"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy_report
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy_report
+msgid "Policies Analysis"
+msgstr "Polisanalyse"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__deductible
+msgid "Amount deducted from each approved claim."
+msgstr "Bedrag dat van elke goedgekeurde claim wordt afgetrokken."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__claimed_amount
+msgid "Amount requested by the policy holder."
+msgstr "Door de polishouder aangevraagd bedrag."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__plan_ids
+msgid "Applicable Plans"
+msgstr "Toepasselijke plannen"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Approve"
+msgstr "Goedkeuren"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__approved
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__approved
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__approved_amount
+msgid "Approved Amount"
+msgstr "Goedgekeurd bedrag"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__approved_date
+msgid "Approved Date"
+msgstr "Goedkeuringsdatum"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Assess Risk"
+msgstr "Risico beoordelen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__attachment_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__attachment_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__attachment_ids
+msgid "Attachment"
+msgstr "Bijlage"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: cyllo_insurance
+#: model:ir.actions.server,name:cyllo_insurance.ir_cron_auto_renew_policy_ir_actions_server
+msgid "Auto Renew Policies"
+msgstr "Polissen automatisch verlengen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__risk_assessment_notes
+msgid "Auto-generated notes from the underwriting risk assessment."
+msgstr "Automatisch gegenereerde notities van de risicobeoordeling bij acceptatie."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__cancel
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__has_no_claim_bonus
+msgid "Check this to allow NCB accumulation on renewal."
+msgstr "Vink dit aan om opbouw van de no-claimkorting bij verlenging toe te staan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__child_policy_ids
+msgid "Child Policy"
+msgstr "Subpolis"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activation_policy
+msgid "Choose when the policy should be activated."
+msgstr "Kies wanneer de polis geactiveerd moet worden."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__claim_ids
+msgid "Claim"
+msgstr "Claim"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__name
+msgid "Claim No"
+msgstr "Claimnummer"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__claim_window_days
+msgid "Claim Window Days"
+msgstr "Aantal dagen claimtermijn"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__claimed_amount
+msgid "Claimed Amount"
+msgstr "Geclaimd bedrag"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_claim
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Claims"
+msgstr "Claims"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__code
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__code
+msgid "Code"
+msgstr "Code"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__company_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__company_id
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_config
+msgid "Configuration"
+msgstr "Configuratie"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__confirm
+msgid "Confirm (Activate on Validation)"
+msgstr "Bevestigen (Activeren bij validatie)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__confirmed
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_id
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Coverage"
+msgstr "Dekking"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_amount
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_amount
+msgid "Coverage Amount"
+msgstr "Dekkingsbedrag"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__coverage_limit
+msgid "Coverage Limit"
+msgstr "Dekkingslimiet"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__coverage_line_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__coverage_line_ids
+msgid "Coverage Line"
+msgstr "Dekkingsregel"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__coverage_type
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__coverage_type
+msgid "Coverage Type"
+msgstr "Dekkingstype"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_coverage
+#: model:ir.ui.menu,name:cyllo_insurance.menu_coverage
+msgid "Coverages"
+msgstr "Dekkingen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan_coverage__coverage_type__covered
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy_coverage__coverage_type__covered
+msgid "Covered"
+msgstr "Gedekt"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Create Invoice"
+msgstr "Factuur aanmaken"
+
+#. module: cyllo_insurance
+#: model_terms:ir.actions.act_window,help:cyllo_insurance.action_underwriting_rules
+msgid ""
+"Create rules to automate risk assessment.\n"
+"                When a policy is confirmed and \"Assess Risk\" is clicked,\n"
+"                each rule is evaluated. Triggered rules send the policy\n"
+"                to <strong>Under Review</strong> for manual admin approval."
+msgstr ""
+"Maak regels om de risicobeoordeling te automatiseren.\n                Wanneer een polis wordt bevestigd en op \"Risico beoordelen\" wordt geklikt,\n                wordt elke regel geëvalueerd. Geactiveerde regels sturen de polis\n                naar <strong>In behandeling</strong> voor handmatige goedkeuring door een beheerder."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__create_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__create_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__currency_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__ncb_percentage
+msgid "Current No Claim Bonus percentage."
+msgstr "Huidig percentage no-claimkorting."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__partner_id
+msgid "Customer who owns this policy."
+msgstr "Klant die deze polis bezit."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__approved_date
+msgid "Date when the claim was approved."
+msgstr "Datum waarop de claim werd goedgekeurd."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__filing_date
+msgid "Date when the claim was filed."
+msgstr "Datum waarop de claim werd ingediend."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__incident_date
+msgid "Date when the incident happened."
+msgstr "Datum waarop het incident plaatsvond."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__days
+msgid "Days"
+msgstr "Dagen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__deductible
+msgid "Deductible"
+msgstr "Eigen risico"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__deductible_applied
+msgid "Deductible Applied"
+msgstr "Toegepast eigen risico"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__deductible_applied
+msgid "Deductible amount applied from the approved amount."
+msgstr "Bedrag van het eigen risico dat is toegepast op het goedgekeurde bedrag."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_coverage_limit
+msgid "Default Coverage Limit"
+msgstr "Standaard dekkingslimiet"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_deductible
+msgid "Default Deductible"
+msgstr "Standaard eigen risico"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_deductible
+msgid "Default deductible amount."
+msgstr "Standaardbedrag voor het eigen risico."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Describe the intent and impact of this rule..."
+msgstr "Beschrijf het doel en de impact van deze regel..."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__description
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__description
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Description"
+msgstr "Beschrijving"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__description
+msgid "Description of this policy type."
+msgstr "Beschrijving van dit polistype."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__description
+msgid "Description of what this coverage includes."
+msgstr "Beschrijving van wat deze dekking omvat."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__name
+msgid "Descriptive name for this underwriting rule."
+msgstr "Beschrijvende naam voor deze acceptatieregel."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__description
+msgid "Detailed description of this rule and its intent."
+msgstr "Gedetailleerde beschrijving van deze regel en het doel ervan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__sequence
+msgid "Determines the order in which rules are evaluated."
+msgstr "Bepaalt de volgorde waarin regels worden geëvalueerd."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__display_name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__display_name
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__draft
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__draft
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__draft
+msgid "Draft"
+msgstr "Concept"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__duration
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "Duration"
+msgstr "Looptijd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__duration_type
+msgid "Duration Type"
+msgstr "Type looptijd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__has_no_claim_bonus
+msgid "Enable No Claim Bonus"
+msgstr "No-claimkorting inschakelen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__end_date
+msgid "End Date"
+msgstr "Einddatum"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__excluded_incident_ids
+msgid "Excluded Incidents"
+msgstr "Uitgesloten incidenten"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Expire"
+msgstr "Laten verlopen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__state__expired
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__expired
+msgid "Expired"
+msgstr "Verlopen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__filing_date
+msgid "Filing Date"
+msgstr "Indieningsdatum"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__payout_amount
+msgid "Final amount paid after deducting deductible."
+msgstr "Definitief uitbetaald bedrag na aftrek van het eigen risico."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "Financial"
+msgstr "Financieel"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Partners)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_type_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-pictogram, bijv. fa-tasks"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__default_premium
+msgid "Full Premium"
+msgstr "Volledige premie"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__has_message
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: cyllo_insurance
+#: model:ir.module.category,description:cyllo_insurance.module_category_insurance_management
+msgid "Helps to manage various assets operations"
+msgstr "Helpt bij het beheren van diverse activabewerkingen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__claim_frequency
+msgid "High Claim Frequency"
+msgstr "Hoge claimfrequentie"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__high_risk_incident
+msgid "High-Risk Incident Type"
+msgstr "Hoogrisico-incidenttype"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__high_risk_incident_ids
+msgid "High-Risk Incident Types"
+msgstr "Hoogrisico-incidenttypes"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogram"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictogram om een uitzonderingsactiviteit aan te geven."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_needaction
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt, vereisen nieuwe berichten uw aandacht."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_error
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt, hebben sommige berichten een bezorgfout."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__is_active
+msgid "Inactive rules are skipped during risk assessment."
+msgstr "Inactieve regels worden overgeslagen tijdens de risicobeoordeling."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__incident_date
+msgid "Incident Date"
+msgstr "Datum incident"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_incident_type
+#: model:ir.model,name:cyllo_insurance.model_insurance_incident_type
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__incident_type_id
+#: model:ir.ui.menu,name:cyllo_insurance.menu_incident_type
+msgid "Incident Type"
+msgstr "Type incident"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_insurance_root
+msgid "Insurance"
+msgstr "Verzekering"
+
+#. module: cyllo_insurance
+#: model:res.groups,name:cyllo_insurance.group_insurance_admin
+msgid "Insurance Admin"
+msgstr "Verzekeringsbeheerder"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_claim
+msgid "Insurance Claim"
+msgstr "Verzekeringsclaim"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_claim
+msgid "Insurance Claims"
+msgstr "Verzekeringsclaims"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_coverage
+msgid "Insurance Coverage"
+msgstr "Verzekeringsdekking"
+
+#. module: cyllo_insurance
+#: model:ir.module.category,name:cyllo_insurance.module_category_insurance_management
+msgid "Insurance Management"
+msgstr "Verzekeringsbeheer"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_plan
+msgid "Insurance Plan"
+msgstr "Verzekeringsplan"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_plan_coverage
+msgid "Insurance Plan Coverage"
+msgstr "Dekking van verzekeringsplan"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_plan
+#: model:ir.ui.menu,name:cyllo_insurance.menu_plan
+msgid "Insurance Plans"
+msgstr "Verzekeringsplannen"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy
+msgid "Insurance Policies"
+msgstr "Verzekeringspolissen"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_bank_statement_line__insurance_policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_move__insurance_policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_account_payment__insurance_policy_id
+msgid "Insurance Policy"
+msgstr "Verzekeringspolis"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy_coverage
+msgid "Insurance Policy Coverage"
+msgstr "Dekking van verzekeringspolis"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_insurance_policy_type
+msgid "Insurance Policy Type"
+msgstr "Type verzekeringspolis"
+
+#. module: cyllo_insurance
+#: model:product.template,name:cyllo_insurance.product_product_insurance_premium_product_template
+msgid "Insurance Premium"
+msgstr "Verzekeringspremie"
+
+#. module: cyllo_insurance
+#: model:res.groups,name:cyllo_insurance.group_insurance_user
+msgid "Insurance User"
+msgstr "Verzekeringsgebruiker"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__plan_id
+msgid "Insurance plan selected for this policy."
+msgstr "Voor deze polis geselecteerd verzekeringsplan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__invoice_id
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Invoice"
+msgstr "Factuur"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__invoice
+msgid "Invoice (Activate on Invoice Post)"
+msgstr "Factuur (Activeren bij boeken van factuur)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__invoice_count
+msgid "Invoice Count"
+msgstr "Aantal facturen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__invoiced
+msgid "Invoiced"
+msgstr "Gefactureerd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_is_follower
+msgid "Is Follower"
+msgstr "Is volger"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__issue_date
+msgid "Issue Date"
+msgstr "Uitgiftedatum"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_account_move
+msgid "Journal Entry"
+msgstr "Dagboekboeking"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__write_uid
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__write_date
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__plan_ids
+msgid ""
+"Leave empty to apply this rule to ALL plans. Set plans to restrict the rule "
+"to specific plans only."
+msgstr ""
+"Laat dit veld leeg om deze regel op ALLE plannen toe te passen. Stel plannen in om de regel te beperken tot specifieke plannen."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Leave empty to apply to ALL plans"
+msgstr "Laat leeg om toe te passen op ALLE plannen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__claim_period_months
+msgid "Lookback Period (months)"
+msgstr "Terugkijkperiode (maanden)"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+msgid "Mark Paid"
+msgstr "Markeren als betaald"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_approved_claims
+msgid "Max Approved/Paid Claims"
+msgstr "Max. goedgekeurde/betaalde claims"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_claims_in_period
+msgid "Max Claims in Period"
+msgstr "Max. claims in periode"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_age
+msgid "Maximum Age (years)"
+msgstr "Maximale leeftijd (jaren)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__max_age
+msgid "Maximum Applicant Age"
+msgstr "Maximale leeftijd aanvrager"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_coverage_amount
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__max_coverage
+msgid "Maximum Coverage Limit"
+msgstr "Maximale dekkingslimiet"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__max_ncb_percentage
+msgid "Maximum NCB (%)"
+msgstr "Maximale no-claimkorting (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__coverage_limit
+msgid "Maximum amount that can be claimed."
+msgstr "Maximaal bedrag dat geclaimd kan worden."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_coverage_limit
+msgid "Maximum coverage amount allowed."
+msgstr "Maximaal toegestaan dekkingsbedrag."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Fout bij bezorgen van bericht"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__min_premium_amount
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__min_premium
+msgid "Minimum Premium Amount"
+msgstr "Minimaal premiebedrag"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__months
+msgid "Months"
+msgstr "Maanden"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mijn activiteitendeadline"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__ncb_percentage
+msgid "NCB (%)"
+msgstr "No-claimkorting (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__ncb_discount_amount
+msgid "NCB Discount"
+msgstr "No-claimkorting"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__ncb_step_percentage
+msgid "NCB Increment per Renewal (%)"
+msgstr "Toename no-claimkorting per verlenging (%)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__name
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__name
+msgid "Name"
+msgstr "Naam"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__name
+msgid "Name of the coverage."
+msgstr "Naam van de dekking."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__name
+msgid "Name of the insurance plan."
+msgstr "Naam van het verzekeringsplan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__name
+msgid "Name of the policy type."
+msgstr "Naam van het polistype."
+
+#. module: cyllo_insurance
+#. cyllo-python
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#: code:addons/cyllo_insurance/models/insurance_claim.py:0
+#, python-format
+msgid "New"
+msgstr "Nieuw"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_calendar_event_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Agenda-item volgende activiteit"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline volgende activiteit"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_summary
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Samenvatting volgende activiteit"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type volgende activiteit"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+msgid "No Claim Bonus (NCB)"
+msgstr "No-claimkorting (NCB)"
+
+#. module: cyllo_insurance
+#: model_terms:ir.actions.act_window,help:cyllo_insurance.action_underwriting_rules
+msgid "No underwriting rules defined yet."
+msgstr "Er zijn nog geen acceptatieregels gedefinieerd."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten die actie vereisen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met bezorgfout"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__claim_period_months
+msgid "Number of months to look back when checking claim frequency."
+msgstr "Aantal maanden om op terug te kijken bij het controleren van de claimfrequentie."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__sequence
+msgid "Order of display."
+msgstr "Weergavevolgorde."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__paid
+msgid "Paid"
+msgstr "Betaald"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__parent_policy_id
+msgid "Parent Policy"
+msgstr "Hoofdpolis"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__activation_policy__payment
+msgid "Payment (Activate on Full Payment)"
+msgstr "Betaling (Activeren bij volledige betaling)"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__payout_amount
+msgid "Payout Amount"
+msgstr "Uitkeringsbedrag"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__plan_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__plan_id
+msgid "Plan"
+msgstr "Plan"
+
+#. module: cyllo_insurance
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy
+msgid "Policies"
+msgstr "Polissen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__policy_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__policy_id
+msgid "Policy"
+msgstr "Polis"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__name
+msgid "Policy No"
+msgstr "Polisnummer"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__policy_type_id
+msgid "Policy Type"
+msgstr "Polistype"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_policy_type
+#: model:ir.ui.menu,name:cyllo_insurance.menu_policy_type
+msgid "Policy Types"
+msgstr "Polistypes"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__partner_id
+msgid "Policy holder who owns this claim."
+msgstr "Polishouder die deze claim bezit."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__policy_id
+msgid "Policy under which this claim is submitted."
+msgstr "Polis waaronder deze claim is ingediend."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__premium_amount
+msgid "Premium Amount"
+msgstr "Premiebedrag"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Premium and Coverage"
+msgstr "Premie en dekking"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__rating_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__rating_ids
+msgid "Ratings"
+msgstr "Beoordelingen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__is_recurring
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__is_recurring
+msgid "Recurring Plan"
+msgstr "Doorlopend plan"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Reject"
+msgstr "Afwijzen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__rejected
+msgid "Rejected"
+msgstr "Afgewezen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__remaining_coverage
+msgid "Remaining Coverage"
+msgstr "Resterende dekking"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__remaining_coverage
+msgid "Remaining coverage amount available."
+msgstr "Beschikbaar resterend dekkingsbedrag."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Renew Policy"
+msgstr "Polis verlengen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__renewal_history_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Renewal History"
+msgstr "Verlengingsgeschiedenis"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_plan_form
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Reset to draft"
+msgstr "Terugzetten naar concept"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__activity_partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__activity_partner_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_policy_form
+msgid "Risk Assessment"
+msgstr "Risicobeoordeling"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__risk_assessment_notes
+msgid "Risk Assessment Notes"
+msgstr "Notities risicobeoordeling"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__risk_triggered
+msgid "Risk Triggered"
+msgstr "Risico geactiveerd"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rule_type
+msgid "Rule Type"
+msgstr "Type regel"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Fout bij bezorgen van sms"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__sequence
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__sequence
+msgid "Sequence"
+msgstr "Volgorde"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__cyllo_insurance_underwriting_rule__rule_type__severe_accident_history
+msgid "Severe Accident / Claim History"
+msgstr "Geschiedenis van zware ongevallen/claims"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__code
+msgid "Short code for the policy type."
+msgstr "Korte code voor het polistype."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__code
+msgid "Short code to identify the coverage."
+msgstr "Korte code om de dekking te identificeren."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__start_date
+msgid "Start Date"
+msgstr "Startdatum"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__state
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__state
+msgid "State"
+msgstr "Status"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__status_badge
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_state
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status gebaseerd op activiteiten\nVerlopen: De vervaldatum is al verstreken\nVandaag: De activiteitsdatum is vandaag\nGepland: Toekomstige activiteiten."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_claim_form
+msgid "Submit"
+msgstr "Indienen"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_claim__state__submitted
+msgid "Submitted"
+msgstr "Ingediend"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__rule_type
+msgid "The type of risk criterion this rule checks."
+msgstr "Het type risicocriterium dat deze regel controleert."
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Threshold Parameters"
+msgstr "Drempelparameters"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__used_coverage
+msgid "Total approved claim amount used."
+msgstr "Totaal gebruikt goedgekeurd claimbedrag."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__default_premium
+msgid "Total premium amount for this plan duration."
+msgstr "Totaal premiebedrag voor deze looptijd van het plan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__premium_amount
+msgid "Total premium including addons."
+msgstr "Totale premie inclusief add-ons."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__high_risk_incident_ids
+msgid ""
+"Trigger review if any of these incident types appear in the insured's claim "
+"history. Used when rule_type = 'high_risk_incident'."
+msgstr ""
+"Activeert een beoordeling als een van deze incidenttypes voorkomt in de claimgeschiedenis van de verzekerde. Wordt gebruikt wanneer rule_type = 'high_risk_incident'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_claims_in_period
+msgid ""
+"Trigger review if the insured filed more than this many claims within the "
+"lookback period. Used when rule_type = 'claim_frequency'."
+msgstr ""
+"Activeert een beoordeling als de verzekerde meer dan dit aantal claims heeft ingediend binnen de terugkijkperiode. Wordt gebruikt wanneer rule_type = 'claim_frequency'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_approved_claims
+msgid ""
+"Trigger review if the insured has more than this many approved or paid "
+"claims across all policies. Used when rule_type = 'severe_accident_history'."
+msgstr ""
+"Activeert een beoordeling als de verzekerde meer dan dit aantal goedgekeurde of betaalde claims heeft over alle polissen. Wordt gebruikt wanneer rule_type = 'severe_accident_history'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_age
+msgid ""
+"Trigger review if the insured person's age exceeds this value. Used when "
+"rule_type = 'max_age'."
+msgstr ""
+"Activeert een beoordeling als de leeftijd van de verzekerde deze waarde overschrijdt. Wordt gebruikt wanneer rule_type = 'max_age'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__min_premium_amount
+msgid ""
+"Trigger review if the policy premium is below this threshold. Used when "
+"rule_type = 'min_premium'."
+msgstr ""
+"Activeert een beoordeling als de polispremie onder deze drempel ligt. Wordt gebruikt wanneer rule_type = 'min_premium'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__max_coverage_amount
+msgid ""
+"Trigger review if the requested coverage limit exceeds this value. Used when"
+" rule_type = 'max_coverage'."
+msgstr ""
+"Activeert een beoordeling als de aangevraagde dekkingslimiet deze waarde overschrijdt. Wordt gebruikt wanneer rule_type = 'max_coverage'."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__risk_triggered
+msgid "True if any underwriting rule was triggered during assessment."
+msgstr "Waar als er tijdens de beoordeling een acceptatieregel is geactiveerd."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__policy_type_id
+msgid "Type of policy this plan belongs to."
+msgstr "Type polis waartoe dit plan behoort."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type van de geregistreerde uitzonderingsactiviteit."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__active
+msgid "Uncheck to archive this plan."
+msgstr "Vink uit om dit plan te archiveren."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__active
+msgid "Uncheck to archive this policy type."
+msgstr "Vink uit om dit polistype te archiveren."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__active
+msgid "Uncheck to hide this coverage without deleting it."
+msgstr "Vink uit om deze dekking te verbergen zonder deze te verwijderen."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_policy__state__under_review
+msgid "Under Review"
+msgstr "In behandeling"
+
+#. module: cyllo_insurance
+#: model:ir.model,name:cyllo_insurance.model_cyllo_insurance_underwriting_rule
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "Underwriting Rule"
+msgstr "Acceptatieregel"
+
+#. module: cyllo_insurance
+#: model:ir.actions.act_window,name:cyllo_insurance.action_underwriting_rules
+#: model:ir.actions.act_window,name:cyllo_insurance.action_underwriting_rules_menu
+#: model:ir.ui.menu,name:cyllo_insurance.menu_underwriting_rules
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_tree
+msgid "Underwriting Rules"
+msgstr "Acceptatieregels"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__code
+msgid "Unique code for the plan."
+msgstr "Unieke code voor het plan."
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__used_coverage
+msgid "Used Coverage"
+msgstr "Gebruikte dekking"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__partner_id
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__partner_id
+msgid "User"
+msgstr "Gebruiker"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,field_description:cyllo_insurance.field_cyllo_insurance_underwriting_rule__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_claim__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_incident_type__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_plan_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_coverage__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_insurance.field_insurance_policy_type__website_message_ids
+msgid "Website Messages"
+msgstr "Websiteberichten"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields,help:cyllo_insurance.field_cyllo_insurance_underwriting_rule__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_claim__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_incident_type__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_plan_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_coverage__website_message_ids
+#: model:ir.model.fields,help:cyllo_insurance.field_insurance_policy_type__website_message_ids
+msgid "Website communication history"
+msgstr "Communicatiegeschiedenis website"
+
+#. module: cyllo_insurance
+#: model:ir.model.fields.selection,name:cyllo_insurance.selection__insurance_plan__duration_type__years
+msgid "Years"
+msgstr "Jaren"
+
+#. module: cyllo_insurance
+#: model_terms:ir.ui.view,arch_db:cyllo_insurance.view_underwriting_rule_form
+msgid "e.g. Maximum Applicant Age"
+msgstr "bijv. Maximale leeftijd aanvrager"
+

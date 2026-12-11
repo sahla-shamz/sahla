@@ -1,0 +1,1870 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_loan_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-02 05:56+0000\n"
+"PO-Revision-Date: 2026-11-02 05:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__percentage
+msgid "% of Due"
+msgstr "% dospjelog iznosa"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "% p.a."
+msgstr "% godišnje"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Installment #%s"
+msgstr "%s — Rata br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Installment #%s repayment"
+msgstr "%s — Otplata rate br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Penalty #%s (posted %.2f)"
+msgstr "%s — Kazna br. %s (knjiženo %.2f)"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/wizards/loan_close_wizard.py:0
+#, python-format
+msgid "%s — Waiving off pending amount as loss"
+msgstr "%s — Otpis preostalog iznosa kao gubitka"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "0 = no upper limit (infinity)"
+msgstr "0 = bez gornje granice (beskonačno)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_penalty__days_to
+msgid "0 means Infinity"
+msgstr "0 znači beskonačno"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "<span class=\"fw-bold\">Principal:</span>"
+msgstr "<span class=\"fw-bold\">Glavnica:</span>"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "<span class=\"fw-bold\">Remaining:</span>"
+msgstr "<span class=\"fw-bold\">Preostalo:</span>"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__interest_expense_account_id
+msgid "Account for interest expense (loan taking)."
+msgstr "Račun rashoda od kamata (uzimanje zajma)."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__interest_income_account_id
+msgid "Account for interest income (loan giving)."
+msgstr "Račun prihoda od kamata (davanje zajma)."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Accounting Configuration"
+msgstr "Konfiguracija računovodstva"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_needaction
+msgid "Action Needed"
+msgstr "Potrebna radnja"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__active
+msgid "Active"
+msgstr "Aktivno"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_ids
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Ukras iznimke aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_state
+msgid "Activity State"
+msgstr "Stanje aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikona vrste aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_all model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_all
+msgid "All Loans"
+msgstr "Svi zajmovi"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "All installments paid. Loan closed."
+msgstr "Sve rate su plaćene. Zajam je zatvoren."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__amount_paid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__amount_paid model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Amount Paid"
+msgstr "Plaćeni iznos"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__amount_remaining model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__amount_remaining model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__amount_remaining
+msgid "Amount Remaining"
+msgstr "Preostali iznos"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Amount paid (%s) cannot exceed total due (%s) for installment #%s."
+msgstr "Plaćeni iznos (%s) ne može premašiti ukupno dospjeli iznos (%s) za ratu br. %s."
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_amount_paid_non_negative
+msgid "Amount paid cannot be negative!"
+msgstr "Plaćeni iznos ne može biti negativan!"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__annual model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__annual
+msgid "Annual"
+msgstr "Godišnje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_rate
+msgid "Annual Interest Rate (%)"
+msgstr "Godišnja kamatna stopa (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Annual Rate (%)"
+msgstr "Godišnja stopa (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Approve"
+msgstr "Odobri"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__approved model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Approved"
+msgstr "Odobreno"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Archived"
+msgstr "Arhivirano"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Are you sure you want to cancel this loan?"
+msgstr "Jeste li sigurni da želite otkazati ovaj zajam?"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_attachment_count
+msgid "Attachment Count"
+msgstr "Broj privitaka"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_disburse_wizard__generate_schedule
+msgid "Automatically generate the repayment schedule upon disbursement."
+msgstr "Automatski generiraj plan otplate pri isplati."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__loan_given_account_id
+msgid "Balance sheet account for the loan principal when giving a loan."
+msgstr "Bilančni račun za glavnicu zajma pri davanju zajma."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__loan_taken_account_id
+msgid "Balance sheet account for the loan principal when taking a loan."
+msgstr "Bilančni račun za glavnicu zajma pri uzimanju zajma."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__loan_account_id
+msgid "Balance-sheet account that tracks the principal outstanding."
+msgstr "Bilančni račun koji prati neotplaćenu glavnicu."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Borrower"
+msgstr "Zajmoprimac"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_disburse_wizard__partner_id model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__partner_id model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__partner_id
+msgid "Borrower when giving a loan; Lender when taking a loan."
+msgstr "Zajmoprimac pri davanju zajma; zajmodavac pri uzimanju zajma."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Borrower:"
+msgstr "Zajmoprimac:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__both
+msgid "Both (Giving & Taking)"
+msgstr "Oboje (davanje i uzimanje)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__bullet model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__bullet
+msgid "Bullet (End of Term)"
+msgstr "Jednokratno (na kraju roka)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__penalty_type
+msgid "Calculation Type"
+msgstr "Vrsta izračuna"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Cancel"
+msgstr "Otkaži"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__waive_remaining
+msgid "Cancel remaining unpaid installments without creating accounting entries."
+msgstr "Otkaži preostale neplaćene rate bez stvaranja računovodstvenih knjiženja."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__cancelled
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot cancel a closed or already cancelled loan."
+msgstr "Nije moguće otkazati zatvoreni ili već otkazani zajam."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot cancel loan %s: disbursement journal entry exists. Please reverse the entry first."
+msgstr "Nije moguće otkazati zajam %s: postoji temeljnica isplate. Najprije stornirajte temeljnicu."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Cannot delete installment #%s: it is already posted or paid."
+msgstr "Nije moguće izbrisati ratu br. %s: već je knjižena ili plaćena."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot regenerate schedule: some installments are already paid or posted."
+msgstr "Nije moguće ponovno generirati plan: neke rate su već plaćene ili knjižene."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__close_date
+msgid "Close Date"
+msgstr "Datum zatvaranja"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Close Loan"
+msgstr "Zatvori zajam"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__closed model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Closed"
+msgstr "Zatvoreno"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Closure Details"
+msgstr "Detalji zatvaranja"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__notes
+msgid "Closure Notes"
+msgstr "Bilješke o zatvaranju"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__code
+msgid "Code"
+msgstr "Šifra"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__color
+msgid "Color Index"
+msgstr "Indeks boje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__company_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__company_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__company_id
+msgid "Company"
+msgstr "Tvrtka"
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_config
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__partner_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__partner_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__partner_id
+msgid "Counterpart"
+msgstr "Protustavka"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_type
+msgid "Create your first loan type!"
+msgstr "Stvorite svoju prvu vrstu zajma!"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_all
+msgid "Create your first loan!"
+msgstr "Stvorite svoj prvi zajam!"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_penalty
+msgid "Create your first penalty rule!"
+msgstr "Stvorite svoje prvo pravilo kazne!"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__create_uid
+msgid "Created by"
+msgstr "Stvorio"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__create_date
+msgid "Created on"
+msgstr "Stvoreno"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_loan_management
+#: model:ir.module.category,name:cyllo_loan_management.module_category_loan_loan
+msgid "Cyllo Loan Management"
+msgstr "Cyllo upravljanje zajmovima"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__days_overdue model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Days Overdue"
+msgstr "Dana kašnjenja"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Default Accounting"
+msgstr "Zadano računovodstvo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__default_duration
+msgid "Default Duration (Months)"
+msgstr "Zadano trajanje (mjeseci)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__default_interest_rate
+msgid "Default Interest Rate (%)"
+msgstr "Zadana kamatna stopa (%)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_type
+msgid "Default Interest Type"
+msgstr "Zadana vrsta kamate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__journal_id
+msgid "Default Journal"
+msgstr "Zadani dnevnik"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__repayment_frequency
+msgid "Default Repayment Frequency"
+msgstr "Zadana učestalost otplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Default Terms"
+msgstr "Zadani uvjeti"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_penalty
+msgid "Define day-based penalty rules to apply automatically when repayments are overdue."
+msgstr "Definirajte pravila kazni temeljena na danima koja se automatski primjenjuju kada otplate kasne."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_type
+msgid "Define loan categories like Personal, Business, Vehicle, Mortgage, etc."
+msgstr "Definirajte kategorije zajmova poput osobnog, poslovnog, vozila, hipotekarnog itd."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Disburse"
+msgstr "Isplati"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+#, python-format
+msgid "Disburse Loan"
+msgstr "Isplati zajam"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__disbursed
+msgid "Disbursed"
+msgstr "Isplaćeno"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__disbursement_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__date_start
+msgid "Disbursement Date"
+msgstr "Datum isplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Disbursement Date:"
+msgstr "Datum isplate:"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Disbursement Details"
+msgstr "Detalji isplate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__disburse_move_id
+msgid "Disbursement Entry"
+msgstr "Knjiženje isplate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__journal_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__journal_id
+msgid "Disbursement Journal"
+msgstr "Dnevnik isplate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__display_name
+msgid "Display Name"
+msgstr "Prikazani naziv"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__draft model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Draft"
+msgstr "Nacrt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__due_date model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Due Date"
+msgstr "Datum dospijeća"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_repayment_due model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayment_due
+msgid "Due Installments"
+msgstr "Dospjele rate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Due Month"
+msgstr "Mjesec dospijeća"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Due This Month"
+msgstr "Dospijeva ovaj mjesec"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Due Today"
+msgstr "Dospijeva danas"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Due:"
+msgstr "Dospijeće:"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Duration (M)"
+msgstr "Trajanje (mj.)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__duration model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Duration (Months)"
+msgstr "Trajanje (mjeseci)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_duration_positive
+msgid "Duration must be at least 1 month!"
+msgstr "Trajanje mora biti najmanje 1 mjesec!"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Duration:"
+msgstr "Trajanje:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__extra_amount
+msgid "Extra Principal Payment"
+msgstr "Dodatna uplata glavnice"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__extra_amount
+msgid "Extra amount paid towards principal. Will recalculate the remaining schedule."
+msgstr "Dodatni iznos uplaćen na glavnicu. Preostali plan bit će ponovno izračunat."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__both
+msgid "Fixed + % of Due"
+msgstr "Fiksno + % dospjelog iznosa"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__amount_fixed model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__fixed model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Fixed Amount"
+msgstr "Fiksni iznos"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__reducing_type__fixed_emi
+msgid "Fixed EMI"
+msgstr "Fiksna mjesečna rata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__reducing_type__fixed_tenure
+msgid "Fixed Tenure"
+msgstr "Fiksni rok"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__interest_type__flat model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__interest_type__flat
+msgid "Flat Rate"
+msgstr "Linearna kamata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_follower_ids
+msgid "Followers"
+msgstr "Pratitelji"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pratitelji (partneri)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome ikona npr. fa-tasks"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__days_from model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "From (Days)"
+msgstr "Od (dana)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "General"
+msgstr "Općenito"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__generate_schedule
+msgid "Generate Repayment Schedule"
+msgstr "Generiraj plan otplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Generate Schedule"
+msgstr "Generiraj plan"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Generated on:"
+msgstr "Generirano:"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Giving"
+msgstr "Davanje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__loan_direction model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__loan_direction
+msgid "Giving: we are the lender. Taking: we are the borrower."
+msgstr "Davanje: mi smo zajmodavac. Uzimanje: mi smo zajmoprimac."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Group By"
+msgstr "Grupiraj po"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__has_message
+msgid "Has Message"
+msgstr "Ima poruku"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Has Overdue"
+msgstr "Ima kašnjenja"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__reducing_type
+msgid "How to adjust schedule when extra principal is paid."
+msgstr "Kako prilagoditi plan kada se uplati dodatna glavnica."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona koja označava aktivnost iznimke."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ako je označeno, nove poruke zahtijevaju vašu pozornost."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_error model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ako je označeno, neke poruke imaju grešku pri isporuci."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__is_penalty_needed
+msgid "If enabled, penalty should be paid while closing loan."
+msgstr "Ako je omogućeno, kazna se mora platiti pri zatvaranju zajma."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__is_interest_needed
+msgid "If enabled, pending interest should be paid while closing loan."
+msgstr "Ako je omogućeno, nepodmirena kamata mora se platiti pri zatvaranju zajma."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__interest_account_id
+msgid "Income account (loan giving) or Expense account (loan taking)."
+msgstr "Račun prihoda (davanje zajma) ili račun rashoda (uzimanje zajma)."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__name
+msgid "Installment"
+msgstr "Rata"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Installment #%s — %s"
+msgstr "Rata br. %s — %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__installment_count
+msgid "Installment Count"
+msgstr "Broj rata"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest"
+msgstr "Kamata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_account_id
+msgid "Interest Account"
+msgstr "Račun kamata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__interest_amount
+msgid "Interest Amount"
+msgstr "Iznos kamate"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_interest_expense
+msgid "Interest Expense"
+msgstr "Rashod od kamata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_expense_account_id
+msgid "Interest Expense Account"
+msgstr "Račun rashoda od kamata"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_interest_income
+msgid "Interest Income"
+msgstr "Prihod od kamata"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_income_account_id
+msgid "Interest Income Account"
+msgstr "Račun prihoda od kamata"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest Rate:"
+msgstr "Kamatna stopa:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_type model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__interest_type
+msgid "Interest Type"
+msgstr "Vrsta kamate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest Type:"
+msgstr "Vrsta kamate:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_interest_non_negative
+msgid "Interest amount cannot be negative!"
+msgstr "Iznos kamate ne može biti negativan!"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Interest expense — %s #%s"
+msgstr "Rashod od kamata — %s br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Interest income — %s #%s"
+msgstr "Prihod od kamata — %s br. %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_interest_rate_positive
+msgid "Interest rate cannot be negative!"
+msgstr "Kamatna stopa ne može biti negativna!"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__notes
+msgid "Internal Notes"
+msgstr "Interne bilješke"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Internal notes..."
+msgstr "Interne bilješke..."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__invoice_id
+#, python-format
+msgid "Invoice / Bill"
+msgstr "Račun / Ulazni račun"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__invoice_ids
+msgid "Invoices / Bills"
+msgstr "Računi / Ulazni računi"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_is_follower
+msgid "Is Follower"
+msgstr "Je pratitelj"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account configured."
+msgstr "Dnevnik \"%s\" nema konfiguriran zadani račun."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account configured. Please configure it before disbursing."
+msgstr "Dnevnik \"%s\" nema konfiguriran zadani račun. Konfigurirajte ga prije isplate."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account. Please configure it."
+msgstr "Dnevnik \"%s\" nema zadani račun. Konfigurirajte ga."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__move_count model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Journal Entries"
+msgstr "Temeljnice"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model,name:cyllo_loan_management.model_account_move model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__move_id
+#, python-format
+msgid "Journal Entry"
+msgstr "Temeljnica"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__write_uid
+msgid "Last Updated by"
+msgstr "Zadnji ažurirao"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__write_date
+msgid "Last Updated on"
+msgstr "Zadnje ažurirano"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__penalty_amount
+msgid "Late payment penalty applied to this installment. Auto-calculated from loan type penalty rules."
+msgstr "Kazna za zakašnjelo plaćanje primijenjena na ovu ratu. Automatski se izračunava prema pravilima kazni vrste zajma."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Lender"
+msgstr "Zajmodavac"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Lender:"
+msgstr "Zajmodavac:"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Linked Repayments"
+msgstr "Povezane otplate"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_loan model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__loan_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__loan_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__loan_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan"
+msgstr "Zajam"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_account_id
+msgid "Loan Account"
+msgstr "Račun zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_close_wizard
+msgid "Loan Close / Settlement Wizard"
+msgstr "Čarobnjak za zatvaranje / podmirenje zajma"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Loan Details"
+msgstr "Detalji zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_direction model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__loan_direction model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_direction model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Loan Direction"
+msgstr "Smjer zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_disburse_wizard
+msgid "Loan Disbursement Wizard"
+msgstr "Čarobnjak za isplatu zajma"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan Disbursement — %s"
+msgstr "Isplata zajma — %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan Disbursement: %s"
+msgstr "Isplata zajma: %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_given_account_id
+msgid "Loan Given Account"
+msgstr "Račun danih zajmova"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan Giving"
+msgstr "Davanje zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__giving
+msgid "Loan Giving (Lending)"
+msgstr "Davanje zajma (kreditiranje)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__loan_direction__giving model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Giving (We Lend)"
+msgstr "Davanje zajma (mi posuđujemo)"
+
+#. module: cyllo_loan_management
+#: model:account.journal,name:cyllo_loan_management.loan_journal
+msgid "Loan Journal"
+msgstr "Dnevnik zajmova"
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_root
+msgid "Loan Management"
+msgstr "Upravljanje zajmovima"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_loan_payable
+msgid "Loan Payable"
+msgstr "Obveze po zajmovima"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_penalty model:ir.ui.menu,name:cyllo_loan_management.menu_loan_penalty model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree
+msgid "Loan Penalties"
+msgstr "Kazne za zajmove"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Loan Penalty"
+msgstr "Kazna za zajam"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_penalty
+msgid "Loan Penalty Configuration"
+msgstr "Konfiguracija kazni za zajmove"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_loan_receivable
+msgid "Loan Receivable"
+msgstr "Potraživanja po zajmovima"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__loan_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__loan_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__name
+msgid "Loan Reference"
+msgstr "Referenca zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_repayment
+msgid "Loan Repayment Installment"
+msgstr "Rata otplate zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.report,name:cyllo_loan_management.report_loan_loan_schedule_pdf model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Repayment Schedule"
+msgstr "Plan otplate zajma"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Loan Summary"
+msgstr "Sažetak zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_taken_account_id
+msgid "Loan Taken Account"
+msgstr "Račun uzetih zajmova"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan Taking"
+msgstr "Uzimanje zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__taking
+msgid "Loan Taking (Borrowing)"
+msgstr "Uzimanje zajma (zaduživanje)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__loan_direction__taking model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Taking (We Borrow)"
+msgstr "Uzimanje zajma (mi posuđujemo)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Loan Terms"
+msgstr "Uvjeti zajma"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_type model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_type_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Loan Type"
+msgstr "Vrsta zajma"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Type:"
+msgstr "Vrsta zajma:"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_type model:ir.ui.menu,name:cyllo_loan_management.menu_loan_type model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Loan Types"
+msgstr "Vrste zajmova"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan approved."
+msgstr "Zajam je odobren."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan cancelled."
+msgstr "Zajam je otkazan."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan disbursed. Journal entry: <a href=\"#\">%s</a>"
+msgstr "Zajam je isplaćen. Temeljnica: <a href=\"#\">%s</a>"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Loan must be disbursed before posting installments."
+msgstr "Zajam mora biti isplaćen prije knjiženja rata."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan reset to draft."
+msgstr "Zajam je vraćen u nacrt."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Loan terms and conditions..."
+msgstr "Uvjeti i odredbe zajma..."
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_type_code_company_uniq
+msgid "Loan type code must be unique per company!"
+msgstr "Šifra vrste zajma mora biti jedinstvena po tvrtki!"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.server,name:cyllo_loan_management.ir_cron_loan_loan_mark_overdue_ir_actions_server
+msgid "Loan: Mark Overdue Installments"
+msgstr "Zajam: Označi rate u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_count model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_main model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Loans"
+msgstr "Zajmovi"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_giving model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_giving
+msgid "Loans Given"
+msgstr "Dani zajmovi"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_taking model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_taking
+msgid "Loans Taken"
+msgstr "Uzeti zajmovi"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__account_id
+msgid "Loss account"
+msgstr "Račun gubitaka"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__account_id
+msgid "Loss account to record pending amount in principle amount."
+msgstr "Račun gubitaka za evidentiranje preostalog iznosa glavnice."
+
+#. module: cyllo_loan_management
+#: model:res.groups,name:cyllo_loan_management.group_loan_loan_manager
+msgid "Manager"
+msgstr "Voditelj"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__date_end
+msgid "Maturity Date"
+msgstr "Datum konačnog dospijeća"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Maturity Date:"
+msgstr "Datum konačnog dospijeća:"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Maturity date must be after disbursement date."
+msgstr "Datum konačnog dospijeća mora biti nakon datuma isplate."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_error
+msgid "Message Delivery error"
+msgstr "Greška pri isporuci poruke"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_ids
+msgid "Messages"
+msgstr "Poruke"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__monthly model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__monthly
+msgid "Monthly"
+msgstr "Mjesečno"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Rok moje aktivnosti"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "My Loans"
+msgstr "Moji zajmovi"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__name
+msgid "Name"
+msgstr "Naziv"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Rok sljedeće aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sažetak sljedeće aktivnosti"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_type_id
+msgid "Next Activity Type"
+msgstr "Vrsta sljedeće aktivnosti"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_giving
+msgid "No loans given yet."
+msgstr "Još nema danih zajmova."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_taking
+msgid "No loans taken yet."
+msgstr "Još nema uzetih zajmova."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "No outstanding lines found for posted installments."
+msgstr "Nisu pronađene otvorene stavke za knjižene rate."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "No pending penalty to post for installment #%s. The full penalty amount has already been posted."
+msgstr "Nema neknjižene kazne za ratu br. %s. Cijeli iznos kazne već je knjižen."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Note: This schedule uses the Flat Rate method. Interest is calculated on the original principal."
+msgstr "Napomena: Ovaj plan koristi metodu linearne kamate. Kamata se izračunava na izvornu glavnicu."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Note: This schedule uses the Reducing Balance method. Interest is calculated on the outstanding principal."
+msgstr "Napomena: Ovaj plan koristi metodu opadajućeg salda. Kamata se izračunava na neotplaćenu glavnicu."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__notes model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Notes"
+msgstr "Bilješke"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Broj radnji"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_error_counter
+msgid "Number of errors"
+msgstr "Broj grešaka"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Broj poruka koje zahtijevaju radnju"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Broj poruka s greškom pri isporuci"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only approved loans can be disbursed."
+msgstr "Mogu se isplatiti samo odobreni zajmovi."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only cancelled loans can be reset to draft."
+msgstr "Samo otkazani zajmovi mogu se vratiti u nacrt."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only draft loans can be approved."
+msgstr "Mogu se odobriti samo zajmovi u nacrtu."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only draft or cancelled loans can be deleted."
+msgstr "Mogu se izbrisati samo zajmovi u nacrtu ili otkazani zajmovi."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Only posted or overdue installments can be paid."
+msgstr "Mogu se platiti samo knjižene rate ili rate u kašnjenju."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only running loans can be closed."
+msgstr "Mogu se zatvoriti samo zajmovi u tijeku."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Only scheduled installments can be posted."
+msgstr "Mogu se knjižiti samo planirane rate."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Optional remarks for the chatter..."
+msgstr "Neobavezne napomene za chatter..."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Outstanding Balance"
+msgstr "Neotplaćeni saldo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__overdue model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Overdue"
+msgstr "U kašnjenju"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__overdue_amount
+msgid "Overdue Amount"
+msgstr "Iznos u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__overdue_installment_count
+msgid "Overdue Installment Count"
+msgstr "Broj rata u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_repayment_overdue model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayment_overdue
+msgid "Overdue Installments"
+msgstr "Rate u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_overdue
+msgid "Overdue Loans"
+msgstr "Zajmovi u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Overdue Range"
+msgstr "Raspon kašnjenja"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__paid model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Paid"
+msgstr "Plaćeno"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__paid_installment_count
+msgid "Paid Installment Count"
+msgstr "Broj plaćenih rata"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Partner"
+msgstr "Partner"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__partner_type_label
+msgid "Partner Label"
+msgstr "Oznaka partnera"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__partner_active_loans_warning
+msgid "Partner Loan Warning"
+msgstr "Upozorenje o zajmu partnera"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Partner must have receivable account."
+msgstr "Partner mora imati račun potraživanja."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Pay"
+msgstr "Plati"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Pay All Posted"
+msgstr "Plati sve knjižene"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Pay All Posted requires at least 1 posted installment. You can register payment individually for a single installment."
+msgstr "Opcija \"Plati sve knjižene\" zahtijeva barem 1 knjiženu ratu. Plaćanje možete registrirati pojedinačno za svaku ratu."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__is_interest_needed
+msgid "Pay Interest Amount"
+msgstr "Plati iznos kamate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__is_penalty_needed
+msgid "Pay Penalty Amount"
+msgstr "Plati iznos kazne"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__payment_ids
+msgid "Payment"
+msgstr "Plaćanje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__payment_date
+msgid "Payment Date"
+msgstr "Datum plaćanja"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__payment_count model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Payments"
+msgstr "Plaćanja"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Penalties"
+msgstr "Kazne"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Penalty"
+msgstr "Kazna"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty #%s"
+msgstr "Kazna br. %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__penalty_amount
+msgid "Penalty Amount"
+msgstr "Iznos kazne"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Penalty Calculation"
+msgstr "Izračun kazne"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty Journal Entry"
+msgstr "Temeljnica kazne"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__penalty_posted_amount
+msgid "Penalty Posted"
+msgstr "Knjižena kazna"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__penalty_ids model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Penalty Rules"
+msgstr "Pravila kazni"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty can only be posted for posted or overdue installments."
+msgstr "Kazna se može knjižiti samo za knjižene rate ili rate u kašnjenju."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty income — %s #%s"
+msgstr "Prihod od kazne — %s br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_type.py:0
+#, python-format
+msgid "Penalty rules \"%s\" (days %s–%s) and \"%s\" (days %s–%s) have overlapping day ranges. Please resolve the conflict."
+msgstr "Pravila kazni \"%s\" (dani %s–%s) i \"%s\" (dani %s–%s) imaju preklapajuće raspone dana. Riješite sukob."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__penalty_ids
+msgid "Penalty rules applied when repayments are overdue."
+msgstr "Pravila kazni koja se primjenjuju kada otplate kasne."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty — %s #%s"
+msgstr "Kazna — %s br. %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__amount_percentage
+msgid "Percentage (%)"
+msgstr "Postotak (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Post"
+msgstr "Knjiži"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Post Pending Penalty"
+msgstr "Knjiži neknjiženu kaznu"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__posted
+msgid "Posted"
+msgstr "Knjiženo"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Principal"
+msgstr "Glavnica"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__principal_amount model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__principal_amount model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__principal_amount
+msgid "Principal Amount"
+msgstr "Iznos glavnice"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Principal Amount:"
+msgstr "Iznos glavnice:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_principal_positive
+msgid "Principal amount cannot be negative!"
+msgstr "Iznos glavnice ne može biti negativan!"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_principal_positive
+msgid "Principal amount must be positive!"
+msgstr "Iznos glavnice mora biti pozitivan!"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Principal repayment — %s #%s"
+msgstr "Otplata glavnice — %s br. %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__quarterly model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__quarterly
+msgid "Quarterly"
+msgstr "Tromjesečno"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Rate (%)"
+msgstr "Stopa (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Reason for closure..."
+msgstr "Razlog zatvaranja..."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_taking
+msgid "Record loans borrowed from banks or other lenders."
+msgstr "Evidentirajte zajmove uzete od banaka ili drugih zajmodavaca."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_giving
+msgid "Record loans you have provided to partners or employees."
+msgstr "Evidentirajte zajmove koje ste dali partnerima ili zaposlenicima."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__interest_type__reducing model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__interest_type__reducing
+msgid "Reducing Balance"
+msgstr "Opadajući saldo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__reducing_type
+msgid "Reducing Term Adjust"
+msgstr "Prilagodba skraćivanjem roka"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Reference"
+msgstr "Referenca"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model,name:cyllo_loan_management.model_account_payment_register
+#, python-format
+msgid "Register Payment"
+msgstr "Registriraj plaćanje"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Register Payment for All Posted"
+msgstr "Registriraj plaćanje za sve knjižene"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Remaining"
+msgstr "Preostalo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__notes
+msgid "Remarks"
+msgstr "Napomene"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__repayment_frequency
+msgid "Repayment Frequency"
+msgstr "Učestalost otplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Repayment Installments"
+msgstr "Rate otplate"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__repayment_ids model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayment Schedule"
+msgstr "Plan otplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayment Summary"
+msgstr "Sažetak otplate"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Repayment paid — %s #%s"
+msgstr "Otplata plaćena — %s br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Repayment received — %s #%s"
+msgstr "Otplata primljena — %s br. %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Repayment schedule can only be generated for draft or approved loans."
+msgstr "Plan otplate može se generirati samo za zajmove u nacrtu ili odobrene zajmove."
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayments model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayments"
+msgstr "Otplate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Reset to Draft"
+msgstr "Vrati u nacrt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__user_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Responsible"
+msgstr "Odgovorna osoba"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_user_id
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Responsible:"
+msgstr "Odgovorna osoba:"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__reversed
+msgid "Reversed"
+msgstr "Stornirano"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__running model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Running"
+msgstr "U tijeku"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Greška pri isporuci SMS-a"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__draft
+msgid "Scheduled"
+msgstr "Planirano"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Search Installments"
+msgstr "Pretraži rate"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Search Loans"
+msgstr "Pretraži zajmove"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__semi_annual model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__semi_annual
+msgid "Semi-Annual"
+msgstr "Polugodišnje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__sequence model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__sequence
+msgid "Sequence"
+msgstr "Redoslijed"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Set to 0 for no upper limit (infinity)."
+msgstr "Postavite na 0 za bez gornje granice (beskonačno)."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Start Month"
+msgstr "Početni mjesec"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__state model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__state
+msgid "State"
+msgstr "Stanje"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status na temelju aktivnosti\n"
+"U kašnjenju: Rok je već prošao\n"
+"Danas: Datum aktivnosti je danas\n"
+"Planirano: Buduće aktivnosti."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Taking"
+msgstr "Uzimanje"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__notes model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Terms & Conditions"
+msgstr "Uvjeti i odredbe"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_penalty.py:0
+#, python-format
+msgid "The 'From (Days)' field must be greater than 0."
+msgstr "Polje 'Od (dana)' mora biti veće od 0."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_penalty.py:0
+#, python-format
+msgid "The 'To (Days)' field must be greater than or equal to 'From (Days)', or 0 for infinity."
+msgstr "Polje 'Do (dana)' mora biti veće ili jednako polju 'Od (dana)', ili 0 za beskonačno."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "This will delete and regenerate the repayment schedule. Continue?"
+msgstr "Ovo će izbrisati i ponovno generirati plan otplate. Nastaviti?"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__days_to model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "To (Days)"
+msgstr "Do (dana)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Total"
+msgstr "Ukupno"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Total (P+I)"
+msgstr "Ukupno (glavnica + kamata)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__total_amount model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Total Due"
+msgstr "Ukupno dospjelo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__total_interest
+msgid "Total Interest"
+msgstr "Ukupna kamata"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree
+msgid "Total Principal"
+msgstr "Ukupna glavnica"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree
+msgid "Total Remaining"
+msgstr "Ukupno preostalo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__total_repayment
+msgid "Total Repayment (P+I)"
+msgstr "Ukupna otplata (glavnica + kamata)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__penalty_posted_amount
+msgid "Total penalty amount already covered by posted journal entries."
+msgstr "Ukupni iznos kazne već pokriven knjiženim temeljnicama."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Vrsta aktivnosti iznimke na zapisu."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Unpaid"
+msgstr "Neplaćeno"
+
+#. module: cyllo_loan_management
+#: model:res.groups,name:cyllo_loan_management.group_loan_loan_user
+msgid "User"
+msgstr "Korisnik"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__waive_remaining
+msgid "Waive Remaining Amount"
+msgstr "Otpiši preostali iznos"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__website_message_ids
+msgid "Website Messages"
+msgstr "Poruke s web stranice"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__website_message_ids
+msgid "Website communication history"
+msgstr "Povijest komunikacije s web stranice"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__waive_off_move_id
+msgid "Write off Entry"
+msgstr "Knjiženje otpisa"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/wizards/loan_close_wizard.py:0
+#, python-format
+msgid "You have unpaid posted repayments, either reset those entries or complete the payments to close"
+msgstr "Imate neplaćene knjižene otplate; poništite ta knjiženja ili dovršite plaćanja kako biste zatvorili zajam"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "e.g. 1-5 Days Late Fixed Penalty"
+msgstr "npr. fiksna kazna za kašnjenje 1–5 dana"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "e.g. Personal Loan"
+msgstr "npr. osobni zajam"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "months"
+msgstr "mjeseci"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "overdue"
+msgstr "u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "overdue installment(s)"
+msgstr "rata u kašnjenju"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid ""
+"—\n"
+"                        Overdue:"
+msgstr ""
+"—\n"
+"                        U kašnjenju:"

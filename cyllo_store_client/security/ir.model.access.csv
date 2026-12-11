@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cyllo_store_app_system,cyllo.store.app.system,model_cyllo_store_app,base.group_system,1,1,1,1
+access_cyllo_store_category_system,cyllo.store.category.system,model_cyllo_store_category,base.group_system,1,1,1,1
+access_cyllo_store_token_system,cyllo.store.token.system,model_cyllo_store_token,base.group_system,1,0,0,1
+access_cyllo_store_install_log_system,cyllo.store.install.log.system,model_cyllo_store_install_log,base.group_system,1,0,0,0
+access_cyllo_store_consent_system,cyllo.store.consent.system,model_cyllo_store_consent,base.group_system,1,0,0,0
+access_cyllo_store_install_wizard_system,cyllo.store.install.wizard.system,model_cyllo_store_install_wizard,base.group_system,1,1,1,1
+access_cyllo_store_manual_result_system,cyllo.store.manual.result.system,model_cyllo_store_manual_result,base.group_system,1,1,1,1

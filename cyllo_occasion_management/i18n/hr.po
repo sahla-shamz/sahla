@@ -1,0 +1,2549 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_occasion_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-22 03:37+0000\n"
+"PO-Revision-Date: 2026-06-22 03:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Language: hr\n"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,body_html:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Dear customer <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                    We have received a booking for the venue\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong>. Please proceed\n"
+"                    with necessary actions.\n"
+"                    <br/><br/>\n"
+"                    Thank You\n"
+"                </p>\n"
+"                \n"
+"            "
+msgstr ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Poštovani <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                    Zaprimili smo rezervaciju za prostor\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong>. Molimo nastavite\n"
+"                    s potrebnim radnjama.\n"
+"                    <br/><br/>\n"
+"                    Hvala Vam\n"
+"                </p>\n"
+"                \n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:mail.template,body_html:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Dear customer <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                   Your booking for the venue\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong> on has been cancelled.\n"
+"                    <br/><br/>\n"
+"                    Thank You\n"
+"                </p>\n"
+"                \n"
+"            "
+msgstr ""
+"\n"
+"                \n"
+"                <p>\n"
+"                    Poštovani <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"                   Vaša rezervacija za prostor\n"
+"                    <strong><t t-out=\"object.venue_id.name\"/></strong> je otkazana.\n"
+"                    <br/><br/>\n"
+"                    Hvala Vam\n"
+"                </p>\n"
+"                \n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__additional_charge_hour
+msgid " Additional Charge Per Hour"
+msgstr " Dodatna naknada po satu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__closed_time
+msgid " Close Time"
+msgstr " Vrijeme zatvaranja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__open_time
+msgid " Open Time"
+msgstr " Vrijeme otvaranja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_count
+msgid "# of Events"
+msgstr "Broj događaja"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>Customer:</b>"
+msgstr "<b>Kupac:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>From:</b>"
+msgstr "<b>Od:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>To:</b>"
+msgstr "<b>Do:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<b>Venue Booking</b>"
+msgstr "<b>Rezervacija prostora</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<b>Venue:</b>"
+msgstr "<b>Prostor:</b>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "<i class=\"fa fa-cog\" title=\"setting\"/>"
+msgstr "<i class=\"fa fa-cog\" title=\"setting\"/>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-2 text-muted\" aria-label=\"Arrow "
+"icon\" title=\"Arrow\"/>"
+msgstr "<i class=\"fa fa-long-arrow-right mx-2 text-muted\" aria-label=\"Arrow icon\" title=\"Arrow\"/>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Select Country\n"
+"                                                            </option>"
+msgstr ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Odaberite državu\n"
+"                                                            </option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Select State\n"
+"                                                            </option>"
+msgstr ""
+"<option value=\"\" selected=\"selected\" disabled=\"disabled\">\n"
+"                                                                Odaberite županiju\n"
+"                                                            </option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<option value=\"\">Select Venue</option>"
+msgstr "<option value=\"\">Odaberite prostor</option>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<select name=\"booking_type\" id=\"booking_type\" class=\"form-control s_website_form_input\" required=\"true\">\n"
+"                                                            <option value=\"\">Choose Booking Type</option>\n"
+"                                                            <option value=\"day\">Day</option>\n"
+"                                                            <option value=\"hour\">Hour</option>\n"
+"                                                        </select>"
+msgstr ""
+"<select name=\"booking_type\" id=\"booking_type\" class=\"form-control s_website_form_input\" required=\"true\">\n"
+"                                                            <option value=\"\">Odaberite vrstu rezervacije</option>\n"
+"                                                            <option value=\"day\">Dan</option>\n"
+"                                                            <option value=\"hour\">Sat</option>\n"
+"                                                        </select>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid ""
+"<span class=\" o_primary\" style=\"float: left;margin-top:2px;\">\n"
+"                                            Total Booking :\n"
+"                                        </span>"
+msgstr ""
+"<span class=\" o_primary\" style=\"float: left;margin-top:2px;\">\n"
+"                                            Ukupno rezervacija :\n"
+"                                        </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Booking Type\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Vrsta rezervacije\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Ref No.\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Referentni broj\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">State\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Županija\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Prostor\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue Booking\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Rezervacija prostora\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"<span class=\"d-none d-md-inline\">Venue Type\n"
+"                                </span>"
+msgstr ""
+"<span class=\"d-none d-md-inline\">Vrsta prostora\n"
+"                                </span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                <span>Your venue booking has been created <b>successfully</b></span>"
+msgstr ""
+"<span class=\"fa fa-check-circle\"/>\n"
+"                                <span>Vaša rezervacija prostora je <b>uspješno</b> stvorena</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "<span class=\"o_stat_text\">Event</span>"
+msgstr "<span class=\"o_stat_text\">Događaj</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+msgid "<span class=\"o_stat_text\">Venue Booking</span>"
+msgstr "<span class=\"o_stat_text\">Rezervacija prostora</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Booking Type</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Vrsta rezervacije</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Country</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Država</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "<span class=\"s_website_form_label_content\">Enter Mobile No</span>"
+msgstr "<span class=\"s_website_form_label_content\">Unesite broj mobitela</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">From Date</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Datum početka</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Name</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Ime</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">State</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Županija</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">To Date</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Datum završetka</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid ""
+"<span class=\"s_website_form_label_content\">Venue</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Prostor</span>\n"
+"                                                        <span class=\"s_website_form_mark\"> *</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+msgid ""
+"<span data-oe-model=\"ir.ui.view\" data-oe-id=\"540\" data-oe-field=\"arch\" data-oe-xpath=\"/t[1]/div[1]/a[1]/div[2]/h5[1]/span[1]\" class=\"d-none\" data-placeholder_count=\"venue_booking_count\">0\n"
+"                            </span>\n"
+"                            <span>Venue Booking</span>"
+msgstr ""
+"<span data-oe-model=\"ir.ui.view\" data-oe-id=\"540\" data-oe-field=\"arch\" data-oe-xpath=\"/t[1]/div[1]/a[1]/div[2]/h5[1]/span[1]\" class=\"d-none\" data-placeholder_count=\"venue_booking_count\">0\n"
+"                            </span>\n"
+"                            <span>Rezervacija prostora</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<span>Date:</span>"
+msgstr "<span>Datum:</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "<span>Venue/Event Booking Report</span>"
+msgstr "<span>Izvještaj o rezervaciji prostora/događaja</span>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Booking Type:</strong>"
+msgstr "<strong>Vrsta rezervacije:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>Kupac:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>End Time:</strong>"
+msgstr "<strong>Vrijeme završetka:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>From Date:</strong>"
+msgstr "<strong>Datum početka:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>Telefon:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Venue Booking:</strong>"
+msgstr "<strong>Rezervacija prostora:</strong>"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "<strong>Venue:</strong>"
+msgstr "<strong>Prostor:</strong>"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.constraint,message:cyllo_occasion_management.constraint_platter_member_line_unique_category
+msgid "A category can only be added once per platter."
+msgstr "Kategorija se može dodati samo jednom po pladnju."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.constraint,message:cyllo_occasion_management.constraint_platter_food_line_unique_category
+msgid "A food category can only be added once per platter."
+msgstr "Kategorija hrane se može dodati samo jednom po pladnju."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_needaction
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_needaction
+msgid "Action Needed"
+msgstr "Potrebna radnja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_ids
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Oznaka iznimke aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_state
+msgid "Activity State"
+msgstr "Status aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikona vrste aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Add Extra Amount to Venue Booking."
+msgstr "Dodaj dodatni iznos rezervaciji prostora."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__is_additional_charge
+msgid "Add Extra Charge?"
+msgstr "Dodati dodatnu naknadu?"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__is_additional_charge
+msgid "Add additional charge for the booking"
+msgstr "Dodaj dodatnu naknadu za rezervaciju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__additional_charge_day
+msgid "Additional Charge Per Day"
+msgstr "Dodatna naknada po danu"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Additional Charges"
+msgstr "Dodatne naknade"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "All"
+msgstr "Sve"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "All Bookings"
+msgstr "Sve rezervacije"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "All Venues"
+msgstr "Svi prostori"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__allowed_amenity_ids
+msgid "Allowed Amenity"
+msgstr "Dopušteni sadržaj"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.amenities_action
+#: model:ir.model,name:cyllo_occasion_management.model_amenities
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_line_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__amenity_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__amenities_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.amenities_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Amenities"
+msgstr "Sadržaji"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_line_ids
+msgid "Amenities for the venue"
+msgstr "Sadržaji za prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__amount
+msgid "Amount"
+msgstr "Iznos"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__amount_per_person
+msgid "Amount Per Person"
+msgstr "Iznos po osobi"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__amount
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__amount
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__amount
+msgid "Amount of the Amenities"
+msgstr "Iznos sadržaja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__is_extra
+msgid "Apply Extra Amount"
+msgstr "Primijeni dodatni iznos"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Are you sure to confirm this Booking?"
+msgstr "Jeste li sigurni da želite potvrditi ovu rezervaciju?"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_attachment_count
+msgid "Attachment Count"
+msgstr "Broj privitaka"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__available_employee_ids
+msgid "Available Employee"
+msgstr "Dostupni zaposlenik"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "Back to Booking"
+msgstr "Povratak na rezervaciju"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.platter_type_action
+msgid "Banqueting Packages"
+msgstr "Paketi za banket"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__budget
+msgid "Booking Amount Budget"
+msgstr "Proračun iznosa rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Booking Charge Per Day"
+msgstr "Naknada rezervacije po danu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_hour
+msgid "Booking Charge Per Hour"
+msgstr "Naknada rezervacije po satu"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Booking Date"
+msgstr "Datum rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_booking_line_ids
+msgid "Booking Line for the given venue"
+msgstr "Stavka rezervacije za zadani prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_user_request
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_request
+msgid "Booking Requests"
+msgstr "Zahtjevi za rezervaciju"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Booking Status Distribution"
+msgstr "Distribucija statusa rezervacija"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__booking_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_type
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Booking Type"
+msgstr "Vrsta rezervacije"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Cancel"
+msgstr "Otkaži"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__cancel
+msgid "Canceled"
+msgstr "Otkazano"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,name:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid "Cancelled Venue Booking"
+msgstr "Otkazana rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__capacity
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__capacity
+msgid "Capacity"
+msgstr "Kapacitet"
+
+#. module: cyllo_occasion_management
+#: model:ir.module.category,description:cyllo_occasion_management.module_occasion_management
+msgid "Category for Venue Booking Management"
+msgstr "Kategorija za upravljanje rezervacijama prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Catering"
+msgstr "Catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_booking
+msgid "Catering Booking"
+msgstr "Rezervacija cateringa"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Catering Bookings"
+msgstr "Rezervacije cateringa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_category
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__category_id
+msgid "Catering Category"
+msgstr "Kategorija cateringa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__catering_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__catering_count
+msgid "Catering Count"
+msgstr "Broj cateringa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_product__catering_food_category_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_template__catering_food_category_ids
+msgid "Catering Food Categories"
+msgstr "Kategorije hrane za catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_catering_food_category
+msgid "Catering Food Category"
+msgstr "Kategorija hrane za catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__catering_member_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Catering Members"
+msgstr "Članovi cateringa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__catering_ids
+msgid "Catering Orders"
+msgstr "Narudžbe cateringa"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Catering charge with %s"
+msgstr "Naknada za catering s %s"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_charge_day
+msgid "Charge Per Day"
+msgstr "Naknada po danu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_charge_hour
+msgid "Charge Per Hour"
+msgstr "Naknada po satu"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.check_venue_availability_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.check_venue_availability_menu
+msgid "Check Venue Availability"
+msgstr "Provjeri dostupnost prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__need_catering
+msgid "Check if catering is needed for this event"
+msgstr "Označite ako je za ovaj događaj potreban catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__need_catering
+msgid "Check if catering is needed for this venue booking"
+msgstr "Označite ako je za ovu rezervaciju prostora potreban catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_product_product__is_catering_product
+#: model:ir.model.fields,help:cyllo_occasion_management.field_product_template__is_catering_product
+msgid "Check if this product is used for catering"
+msgstr "Označite ako se ovaj proizvod koristi za catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__need_venue
+msgid "Check if venue is needed for this event"
+msgstr "Označite ako je za ovaj događaj potreban prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__is_extra_check
+msgid "Checks Additional Charges"
+msgstr "Provjerava dodatne naknade"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__is_extra_check
+msgid "Checks additional charge is enabled on settings"
+msgstr "Provjerava je li dodatna naknada omogućena u postavkama"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_biryani_product_template
+msgid "Chicken Biryani"
+msgstr "Piletina Biryani"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.amenities_action
+msgid "Click to add Amenities."
+msgstr "Kliknite za dodavanje sadržaja."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_type_action
+msgid "Click to add Venue type."
+msgstr "Kliknite za dodavanje vrste prostora."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_action
+msgid "Click to add Venue."
+msgstr "Kliknite za dodavanje prostora."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_view_kanban
+msgid "Click to add an Venue Reservation."
+msgstr "Kliknite za dodavanje rezervacije prostora."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__close
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Close"
+msgstr "Zatvori"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__closed_time
+msgid "Close time of the venue"
+msgstr "Vrijeme zatvaranja prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Closed"
+msgstr "Zatvoreno"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_count
+msgid "Compute field for calculate the venue count"
+msgstr "Izračunato polje za broj prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_res_config_settings
+msgid "Config Settings"
+msgstr "Postavke konfiguracije"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_configuration_menu
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Confirm"
+msgstr "Potvrdi"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__catering_booking__state__confirm
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__confirm
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Confirmed"
+msgstr "Potvrđeno"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_confirmed
+#, python-format
+msgid "Confirmed Bookings"
+msgstr "Potvrđene rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,name:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid "Confirmed Venue Booking"
+msgstr "Potvrđena rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_confirmed
+msgid "Confirmed bookings"
+msgstr "Potvrđene rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__count
+msgid "Count"
+msgstr "Broj"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/event_event.py:0
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Create Catering Booking"
+msgstr "Stvori rezervaciju cateringa"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.event_event_view_form_inherit_venue
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Create Catering Order"
+msgstr "Stvori narudžbu cateringa"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Create Invoice"
+msgstr "Stvori račun"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.res_partner_action_booking_customer
+msgid "Create a new customer in your address book"
+msgstr "Stvorite novog kupca u svom adresaru"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_confirmed
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_user_request
+msgid "Create a new record!"
+msgstr "Stvorite novi zapis!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__create_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__create_uid
+msgid "Created by"
+msgstr "Stvorio"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__create_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__create_date
+msgid "Created on"
+msgstr "Datum stvaranja"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_menu_booking_child
+msgid "Culinary & Banqueting"
+msgstr "Kulinarstvo i banketi"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_food_category_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_food_category_menu
+msgid "Culinary Categories"
+msgstr "Kulinarske kategorije"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_booking_action
+msgid "Culinary Services"
+msgstr "Kulinarske usluge"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__currency_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_platter_type__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__currency_id
+msgid "Currency field for booking Venue"
+msgstr "Polje valute za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__partner_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__partner_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__partner_id
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Customer"
+msgstr "Kupac"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Customer Analysis By Invoice"
+msgstr "Analiza kupaca po računu"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Customer Name"
+msgstr "Ime kupca"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Customer:"
+msgstr "Kupac:"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.res_partner_action_booking_customer
+#: model:ir.ui.menu,name:cyllo_occasion_management.customer_menu
+msgid "Customers"
+msgstr "Kupci"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.client,name:cyllo_occasion_management.dashboard_view_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_dashboard_menu
+msgid "Dashboard"
+msgstr "Nadzorna ploča"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__date
+#, python-format
+msgid "Date"
+msgstr "Datum"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_booking_view_form
+msgid "Date Range"
+msgstr "Raspon datuma"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__date
+msgid "Date field for booking the Venue"
+msgstr "Polje datuma za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Date:"
+msgstr "Datum:"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__check_venue_availability__booking_type__day
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__booking_type__day
+msgid "Day"
+msgstr "Dan"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__days_difference
+msgid "Days Difference"
+msgstr "Razlika u danima"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Dear %s"
+msgstr "Poštovani %s"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Discard"
+msgstr "Odbaci"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__display_name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__display_name
+msgid "Display Name"
+msgstr "Naziv za prikaz"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking_line__state__done
+msgid "Done"
+msgstr "Završeno"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__catering_booking__state__draft
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__draft
+msgid "Draft"
+msgstr "Nacrt"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Dynamic"
+msgstr "Dinamično"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__employee_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.catering_category_view_form
+msgid "Employees"
+msgstr "Zaposlenici"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__employee_ids
+msgid "Employees Included"
+msgstr "Uključeni zaposlenici"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_category__employee_ids
+msgid "Employees included in this catering category"
+msgstr "Zaposlenici uključeni u ovu kategoriju cateringa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__is_extra
+msgid "Enable, if extra charge want to add"
+msgstr "Omogućite ako želite dodati dodatnu naknadu"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__end_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__end_date
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#, python-format
+msgid "End Date"
+msgstr "Datum završetka"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__end_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__end_date
+msgid "End date"
+msgstr "Datum završetka"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Enquiry"
+msgstr "Upit"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "Enter Name"
+msgstr "Unesite ime"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__extra_amount
+msgid "Enter extra amount"
+msgstr "Unesite dodatni iznos"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_event_event
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__event_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__event_id
+msgid "Event"
+msgstr "Događaj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__event_id
+msgid "Event associated with this venue booking"
+msgstr "Događaj povezan s ovom rezervacijom prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_1
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_2
+msgid ""
+"Every year we invite our community, partners and end-users to come and meet us! It's the ideal event to get together and present new features, roadmap of future versions, achievements of the software, workshops, training sessions, etc...\n"
+"            This event is also an opportunity to showcase our partners' case studies, methodology or developments. Be there and see directly from the source the features of the new version!"
+msgstr ""
+"Svake godine pozivamo svoju zajednicu, partnere i krajnje korisnike da nas posjete i upoznaju! To je idealan događaj za susret i predstavljanje novih funkcionalnosti, plana razvoja budućih verzija, dostignuća softvera, radionica, edukacija i sl...\n"
+"            Ovaj događaj je također priliku za predstavljanje studija slučaja, metodologije ili razvoja naših partnera. Budite tamo i izravno iz prve ruke upoznajte se s funkcionalnostima nove verzije!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__extra_amount
+msgid "Extra Amount"
+msgstr "Dodatni iznos"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Extra amount"
+msgstr "Dodatni iznos"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_charge_per_day
+msgid "Field for adding Booking Charge Per Day"
+msgstr "Polje za dodavanje naknade rezervacije po danu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_charge_per_hour
+msgid "Field for adding Booking Charge Per hour"
+msgstr "Polje za dodavanje naknade rezervacije po satu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__partner_id
+msgid "Field to choosing the customer"
+msgstr "Polje za odabir kupca"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Filters"
+msgstr "Filteri"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__pending_invoice
+msgid "Find out is there any pending invoice"
+msgstr "Provjeri postoji li račun na čekanju"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Fleet Integration"
+msgstr "Integracija vozila"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+msgid ""
+"Follow and View your Venue Booking\n"
+"                            Orders"
+msgstr ""
+"Pratite i pregledajte svoje narudžbe\n"
+"                            rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_follower_ids
+msgid "Followers"
+msgstr "Pratitelji"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pratitelji (Partneri)"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_type_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome ikona, npr. fa-tasks"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__category_id
+msgid "Food Category"
+msgstr "Kategorija hrane"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__food_ids
+msgid "Foods"
+msgstr "Hrana"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__platter_food_line_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Foods and Beverages"
+msgstr "Hrana i piće"
+
+#. module: cyllo_occasion_management
+#: model:event.event,name:cyllo_occasion_management.demo_event_1
+msgid "Global Tech Summit 2026"
+msgstr "Globalni tehnološki summit 2026"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Group By"
+msgstr "Grupiraj po"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__has_cancelled_invoice
+msgid "Has Cancelled Invoice"
+msgstr "Ima otkazani račun"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__has_message
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__has_message
+msgid "Has Message"
+msgstr "Ima poruku"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_booking_action_view_kanban
+msgid "Here you can create and manage your Venue ."
+msgstr "Ovdje možete stvarati i upravljati svojim prostorima."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_action
+msgid "Here you can create different Venue."
+msgstr "Ovdje možete stvarati različite prostore."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.amenities_action
+msgid "Here you can create different types of Amenities."
+msgstr "Ovdje možete stvarati različite vrste sadržaja."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.venue_type_action
+msgid "Here you can create different types of venue."
+msgstr "Ovdje možete stvarati različite vrste prostora."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "History"
+msgstr "Povijest"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_menu_booking
+msgid "Hospitality"
+msgstr "Ugostiteljstvo"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__hours_difference
+msgid "Hourly Difference"
+msgstr "Razlika u satima"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__check_venue_availability__booking_type__hour
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__booking_type__hour
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Hours"
+msgstr "Sati"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona za označavanje iznimne aktivnosti."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_needaction
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ako je označeno, nove poruke zahtijevaju vašu pažnju."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_error
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ako je označeno, neke poruke imaju pogrešku u dostavi."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__image
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__image
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__image
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "Image"
+msgstr "Slika"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__is_included
+msgid "Included Amenity in Venue"
+msgstr "Sadržaj uključen u prostoru"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__is_included
+msgid ""
+"Included amenities are excluded from the total. Additional amenities are "
+"charged and added to the total."
+msgstr "Uključeni sadržaji se isključuju iz ukupnog iznosa. Dodatni sadržaji se naplaćuju i dodaju ukupnom iznosu."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_res_config_settings__is_fleet_integrated
+msgid "Integrate Fleet"
+msgstr "Integriraj vozni park"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Integrate Fleet management with occasions"
+msgstr "Integriraj upravljanje voznim parkom s događajima"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Invoice"
+msgstr "Račun"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__invoice_count
+msgid "Invoice Count"
+msgstr "Broj računa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__pending_invoice
+msgid "Invoice Pending"
+msgstr "Račun na čekanju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__is_invoiced
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking__state__invoice
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Invoiced"
+msgstr "Naplaćeno"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Invoiced Amount"
+msgstr "Naplaćeni iznos"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/js/dashboard_action.js:0
+#, python-format
+msgid "Invoiced Bookings"
+msgstr "Naplaćene rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_product__is_catering_product
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_product_template__is_catering_product
+msgid "Is Catering Product"
+msgstr "Je proizvod za catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_is_follower
+msgid "Is Follower"
+msgstr "Je pratitelj"
+
+#. module: cyllo_occasion_management
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_1
+#: model_terms:event.event,description:cyllo_occasion_management.demo_event_2
+msgid "Join us for this 24 hours Event"
+msgstr "Pridružite nam se na ovom 24-satnom događaju"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Last Month"
+msgstr "Prošli mjesec"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__write_uid
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__write_uid
+msgid "Last Updated by"
+msgstr "Posljednje ažuriranje izvršio"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__write_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__write_date
+msgid "Last Updated on"
+msgstr "Datum posljednjeg ažuriranja"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Last Week"
+msgstr "Prošli tjedan"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Last Year"
+msgstr "Prošla godina"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_location
+msgid "Location"
+msgstr "Lokacija"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_res_config_settings__currency_id
+msgid "Main currency of the company."
+msgstr "Glavna valuta tvrtke."
+
+#. module: cyllo_occasion_management
+#: model:res.groups,name:cyllo_occasion_management.occasion_management_group_venue_manager
+msgid "Manager"
+msgstr "Voditelj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_error
+msgid "Message Delivery error"
+msgstr "Pogreška u dostavi poruke"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_ids
+msgid "Messages"
+msgstr "Poruke"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_page
+msgid "Mobile Number"
+msgstr "Broj mobitela"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Rok moje aktivnosti"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_category__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__name
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_type__name
+#, python-format
+msgid "Name"
+msgstr "Ime"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__name
+msgid "Name of the Amenities"
+msgstr "Naziv sadržaja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__ref
+msgid "Name of the venue that created as sequencing"
+msgstr "Naziv prostora stvoren kao sekvenciranje"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__name
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__name
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_type__name
+msgid "Name of the venue type"
+msgstr "Naziv vrste prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__need_catering
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__need_catering
+msgid "Need Catering"
+msgstr "Potreban catering"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__need_venue
+msgid "Need Venue"
+msgstr "Potreban prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Rok sljedeće aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_summary
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sažetak sljedeće aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_type_id
+msgid "Next Activity Type"
+msgstr "Vrsta sljedeće aktivnosti"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.action_venue_booking_analysis
+msgid "No Venue Booking analysis found."
+msgstr "Nije pronađena analiza rezervacija prostora."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Broj radnji"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__days_difference
+msgid "Number of Days to Booking the venue"
+msgstr "Broj dana za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__guest_count
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__guest_count
+msgid "Number of Guests"
+msgstr "Broj gostiju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__hours_difference
+msgid "Number of Hours to Booking the venue"
+msgstr "Broj sati za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_error_counter
+msgid "Number of errors"
+msgstr "Broj pogrešaka"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Broj poruka koje zahtijevaju radnju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Broj poruka s pogreškom u dostavi"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.occasion_management_menu_root
+msgid "Occasion Management"
+msgstr "Upravljanje događajima"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.actions.act_window,help:cyllo_occasion_management.res_partner_action_booking_customer
+msgid ""
+"Cyllo helps you easily track all activities related to a\n"
+"                customer."
+msgstr ""
+"Cyllo vam pomaže lako pratiti sve aktivnosti povezane s\n"
+"                kupcem."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__open_time
+msgid "Open time of the venue"
+msgstr "Vrijeme otvaranja prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Partner Details"
+msgstr "Podaci o partneru"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields.selection,name:cyllo_occasion_management.selection__venue_booking_line__state__pending
+msgid "Pending"
+msgstr "Na čekanju"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Period"
+msgstr "Razdoblje"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_food_line
+msgid "Platter Food Line"
+msgstr "Stavka hrane pladnja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_member_line
+msgid "Platter Member Line"
+msgstr "Stavka članova pladnja"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.platter_type_view_form
+msgid "Platter Name"
+msgstr "Naziv pladnja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_platter_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__platter_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_food_line__platter_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_member_line__platter_id
+msgid "Platter Type"
+msgstr "Vrsta pladnja"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+msgid "Pricing"
+msgstr "Određivanje cijena"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Print PDF"
+msgstr "Ispis PDF"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+msgid "Print XLSX"
+msgstr "Ispis XLSX"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_product_template
+msgid "Product"
+msgstr "Proizvod"
+
+#. module: cyllo_occasion_management
+#: model:event.event,name:cyllo_occasion_management.demo_event_2
+msgid "Product Launch 2026"
+msgstr "Lansiranje proizvoda 2026"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_food_category__product_ids
+msgid "Products"
+msgstr "Proizvodi"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__quantity
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__quantity
+msgid "Quantity"
+msgstr "Količina"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__quantity
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__quantity
+msgid "Quantity of the Amenities"
+msgstr "Količina sadržaja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__ref
+msgid "Ref"
+msgstr "Ref."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Ref.No"
+msgstr "Referentni broj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__name
+msgid "Reference"
+msgstr "Referenca"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__venue_type_id
+msgid "Related Venue Type"
+msgstr "Povezana vrsta prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_menu_report
+msgid "Reporting"
+msgstr "Izvještavanje"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Reset to Draft"
+msgstr "Vrati u nacrt"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__activity_user_id
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "S.NO"
+msgstr "Redni broj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Pogreška u dostavi SMS-a"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+msgid "Search"
+msgstr "Pretraži"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Search in All"
+msgstr "Pretraži sve"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "Search in Venue"
+msgstr "Pretraži prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__seating
+msgid "Seating"
+msgstr "Raspored sjedenja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_event_event__venue_id
+msgid "Select venue for the event"
+msgstr "Odaberite prostor za događaj"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Send Mail"
+msgstr "Pošalji e-poštu"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Seq.No"
+msgstr "Redni broj"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.platter_type_menu
+msgid "Service Packages"
+msgstr "Paketi usluga"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.catering_category_action
+msgid "Service Staff Categories"
+msgstr "Kategorije uslužnog osoblja"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.catering_category_menu
+msgid "Service Staff Roles"
+msgstr "Uloge uslužnog osoblja"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.res_config_settings_action
+#: model:ir.ui.menu,name:cyllo_occasion_management.res_config_settings_menu_action
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_kanban
+msgid "Settings"
+msgstr "Postavke"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Setup default terms and conditions in your company settings."
+msgstr "Postavite zadane uvjete poslovanja u postavkama svoje tvrtke."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Sl.no"
+msgstr "Redni broj"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "Space Reservation Management"
+msgstr "Upravljanje rezervacijom prostora"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_spring_rolls_product_template
+msgid "Spring Rolls"
+msgstr "Proljetne rolice"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__start_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__start_date
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#, python-format
+msgid "Start Date"
+msgstr "Datum početka"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.check_venue_availability_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_analysis_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_form
+msgid "Start and End Date"
+msgstr "Datum početka i završetka"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__start_date
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__start_date
+msgid "Start date"
+msgstr "Datum početka"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Start date must be less than End date"
+msgstr "Datum početka mora biti prije datuma završetka"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__state
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__state
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "State"
+msgstr "Županija"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__state
+msgid "State of venue booking"
+msgstr "Status rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__state
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_state
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status temeljen na aktivnostima\n"
+"Kasni: Datum dospijeća je već prošao\n"
+"Danas: Datum aktivnosti je danas\n"
+"Planirano: Buduće aktivnosti."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__sub_total
+msgid "Sub Total"
+msgstr "Podzbroj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__sub_total
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__sub_total
+msgid "Sub Total of the Values"
+msgstr "Podzbroj vrijednosti"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__sub_total
+msgid "Subtotal"
+msgstr "Podzbroj"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__allowed_amenity_ids
+msgid "Technical field to store allowed amenities for the selected venue"
+msgstr "Tehničko polje za pohranu dopuštenih sadržaja za odabrani prostor"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__note
+msgid "Terms and Conditions"
+msgstr "Uvjeti poslovanja"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "Thank You"
+msgstr "Hvala Vam"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "Thank You!"
+msgstr "Hvala Vam!"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__seating
+msgid "The Seating of the venue"
+msgstr "Raspored sjedenja prostora"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/catering_booking.py:0
+#, python-format
+msgid "The Start Date cannot be greater than the End Date."
+msgstr "Datum početka ne može biti veći od datuma završetka."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__is_invoiced
+msgid ""
+"The boolean value used for finding the venue booking is invoiced or not"
+msgstr "Logička vrijednost koja se koristi za utvrđivanje je li rezervacija prostora naplaćena ili nije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__capacity
+msgid "The capacity of the venue"
+msgstr "Kapacitet prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__additional_charge_day
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_charge_day
+msgid "The charge per day of the venue"
+msgstr "Naknada prostora po danu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__additional_charge_hour
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_charge_hour
+msgid "The charge per hour of the venue"
+msgstr "Naknada prostora po satu"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/platter_type.py:0
+#, python-format
+msgid ""
+"The count cannot be less than the number of selected employees for category "
+"%s."
+msgstr "Broj ne može biti manji od broja odabranih zaposlenika za kategoriju %s."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__currency_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__currency_id
+msgid "The currency of the booking line"
+msgstr "Valuta stavke rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__amenities_id
+msgid "The field used to link the amenities model"
+msgstr "Polje koje se koristi za povezivanje modela sadržaja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__note
+msgid "The note field for Venue Booking"
+msgstr "Polje napomene za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__venue_booking_id
+msgid "The relation added for the venue Booking "
+msgstr "Relacija dodana za rezervaciju prostora "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__amenity_id
+msgid "The relational field for the booking line with the amenities model"
+msgstr "Relacijsko polje za stavku rezervacije s modelom sadržaja"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_lines__venue_id
+msgid "The relational field for the venue model"
+msgstr "Relacijsko polje za model prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__booking_type
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__booking_type
+msgid "The selection field for Booking Type"
+msgstr "Polje odabira za vrstu rezervacije"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__state
+msgid "The state of the venue Booking line"
+msgstr "Status stavke rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_location
+msgid "The venue location for Booking"
+msgstr "Lokacija prostora za rezervaciju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_line__venue_type_id
+msgid "The venue type of the booking line"
+msgstr "Vrsta prostora stavke rezervacije"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid ""
+"There are currently no Venue Booking for your\n"
+"                    account."
+msgstr ""
+"Trenutno nema rezervacija prostora za vaš\n"
+"                    račun."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Month"
+msgstr "Ovaj mjesec"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#, python-format
+msgid "This Quarter"
+msgstr "Ovaj kvartal"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Week"
+msgstr "Ovaj tjedan"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "This Year"
+msgstr "Ova godina"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__image
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__image
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_type__image
+msgid ""
+"This field holds the image used as image for the event, limited to "
+"1080x720px."
+msgstr "Ovo polje sadrži slku koja se koristi kao slika za događaj, ograničeno na 1080x720px."
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Time of Booking"
+msgstr "Vrijeme rezervacije"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/controllers/portal.py:0
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Today"
+msgstr "Danas"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Top 10 Customers"
+msgstr "10 najboljih kupaca"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Top 10 Venues"
+msgstr "10 najboljih prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__price_subtotal
+msgid "Total"
+msgstr "Ukupno"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__total_amount
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__total
+#, python-format
+msgid "Total Amount"
+msgstr "Ukupni iznos"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Total Booking"
+msgstr "Ukupno rezervacija"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_platter_type__total_food_amount
+msgid "Total Food Amount"
+msgstr "Ukupni iznos hrane"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Total Venue"
+msgstr "Ukupno prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__total
+msgid "Total amount for the Venue Booking"
+msgstr "Ukupni iznos za rezervaciju prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__invoice_count
+msgid "Total invoice count"
+msgstr "Ukupni broj računa"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__price_subtotal
+msgid "Total price of the venue"
+msgstr "Ukupna cijena prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Vrsta iznimne aktivnosti u zapisu."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Upcoming"
+msgstr "Nadolazeće"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__partner_id
+msgid "Used to Choose the Booking Person"
+msgstr "Koristi se za odabir osobe zadužene za rezervaciju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__venue_type_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_type_id
+msgid "Used to choose the type of the particular venue"
+msgstr "Koristi se za odabir vrste određenog prostora"
+
+#. module: cyllo_occasion_management
+#: model:res.groups,name:cyllo_occasion_management.occasion_management_group_venue_user
+msgid "User"
+msgstr "Korisnik"
+
+#. module: cyllo_occasion_management
+#: model:product.template,name:cyllo_occasion_management.product_ice_cream_product_template
+msgid "Vanilla Ice Cream"
+msgstr "Sladoled od vanilije"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_action
+#: model:ir.model,name:cyllo_occasion_management.model_venue
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_check_venue_availability__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_analysis__venue_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_management_venue_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.report_venue_booking
+msgid "Venue"
+msgstr "Prostor"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Analysis By Invoice"
+msgstr "Analiza prostora po računu"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_check_venue_availability
+msgid "Venue Availability"
+msgstr "Dostupnost prostora"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/event_event.py:0
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_action_view_kanban
+#: model:ir.actions.report,name:cyllo_occasion_management.action_venue_booking_management_report
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__venue_booking_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_event_event__venue_booking_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking_line__venue_booking_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_menu_booking_2
+#: model:website.menu,name:cyllo_occasion_management.menu_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_home_menu_venue_booking
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_venue_booking_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_pivot
+#, python-format
+msgid "Venue Booking"
+msgstr "Rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.action_venue_booking_analysis
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_analysis_action
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking_analysis
+#: model:ir.ui.menu,name:cyllo_occasion_management.menu_venue_booking_analysis
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_analysis_search
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_graph
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.view_venue_booking_pivot
+msgid "Venue Booking Analysis"
+msgstr "Analiza rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_booking_analysis_menu
+msgid "Venue Booking Analysis Report"
+msgstr "Izvještaj analize rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Booking Dashboard"
+msgstr "Nadzorna ploča rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.booking_portal_form
+msgid "Venue Booking Details"
+msgstr "Detalji rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__end_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__end_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__end_date
+msgid "Venue Booking End Date"
+msgstr "Datum završetka rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_booking_type_action_view_kanban
+msgid "Venue Booking Kanban Board"
+msgstr "Kanban ploča rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_booking_line
+msgid "Venue Booking Lines"
+msgstr "Stavke rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.module.category,name:cyllo_occasion_management.module_occasion_management
+msgid "Venue Booking Management"
+msgstr "Upravljanje rezervacijama prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.portal_my_venue_booking_documents
+msgid "Venue Booking Records"
+msgstr "Zapisi rezervacija prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__start_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__start_date
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__start_date
+msgid "Venue Booking Start Date"
+msgstr "Datum početka rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_calender
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_graph
+msgid "Venue Bookings"
+msgstr "Rezervacije prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_view_form
+msgid "Venue Charges"
+msgstr "Naknade prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_lines
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_lines__venue_id
+msgid "Venue Lines"
+msgstr "Stavke prostora"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "Venue Name"
+msgstr "Naziv prostora"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_venue_type
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__venue_type_id
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_type_id
+#: model:ir.ui.menu,name:cyllo_occasion_management.venue_type_menu
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_search
+msgid "Venue Type"
+msgstr "Vrsta prostora"
+
+#. module: cyllo_occasion_management
+#: model:mail.template,subject:cyllo_occasion_management.mail_template_cancel_venue_booking
+msgid ""
+"Venue booking cancelled: The Venue Booking for\n"
+"                {{ object.venue_id.name }}\n"
+"            "
+msgstr ""
+"Rezervacija prostora otkazana: Rezervacija prostora za\n"
+"                {{ object.venue_id.name }}\n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:mail.template,subject:cyllo_occasion_management.mail_template_notify_venue_booking
+msgid ""
+"Venue booking: Received the Venue Booking for {{ object.venue_id.name }}\n"
+"            "
+msgstr ""
+"Rezervacija prostora: Zaprimljena rezervacija prostora za {{ object.venue_id.name }}\n"
+"            "
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__capacity
+msgid "Venue capacity for the Booking"
+msgstr "Kapacitet prostora za rezervaciju"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__venue_id
+msgid "Venue for the Event"
+msgstr "Prostor za događaj"
+
+#. module: cyllo_occasion_management
+#: model:ir.actions.act_window,name:cyllo_occasion_management.venue_type_action
+msgid "Venue type"
+msgstr "Vrsta prostora"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_view_kanban
+msgid "Venue:"
+msgstr "Prostor:"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__venue_booking_line_ids
+msgid "Venues"
+msgstr "Prostori"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__budget
+msgid "We can check the budget amount"
+msgstr "Možemo provjeriti iznos proračuna"
+
+#. module: cyllo_occasion_management
+#: model_terms:ir.ui.view,arch_db:cyllo_occasion_management.venue_booking_success_page
+msgid "We will get back to you shortly to confirm the details."
+msgstr "Javit ćemo vam se uskoro radi potvrde detalja."
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_amenities__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_catering_booking__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_occasion_management.field_venue_booking__website_message_ids
+msgid "Website Messages"
+msgstr "Poruke web stranice"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_amenities__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_catering_booking__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue__website_message_ids
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking__website_message_ids
+msgid "Website communication history"
+msgstr "Povijest komunikacije putem web stranice"
+
+#. module: cyllo_occasion_management
+#: model:ir.model.fields,help:cyllo_occasion_management.field_check_venue_availability__venue_id
+#: model:ir.model.fields,help:cyllo_occasion_management.field_venue_booking_analysis__venue_id
+msgid "You can choose the Venue"
+msgstr "Možete odabrati prostor"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid "You can close The Booking only when all Procedure is Done and Invoiced"
+msgstr "Rezervaciju možete zatvoriti samo kada je cijela procedura završena i naplaćena"
+
+#. module: cyllo_occasion_management
+#. cyllo-python
+#: code:addons/cyllo_occasion_management/models/venue_booking.py:0
+#, python-format
+msgid ""
+"Your booking for the venue %s has been cancelled. Please log in to your "
+"portal for further details."
+msgstr "Vaša rezervacija za prostor %s je otkazana. Prijavite se na svoj portal za dodatne pojedinosti."
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "count"
+msgstr "broj"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "day"
+msgstr "dan"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "dynamic"
+msgstr "dinamično"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "last_month"
+msgstr "prošli mjesec"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "last_year"
+msgstr "prošla godina"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "month"
+msgstr "mjesec"
+
+#. module: cyllo_occasion_management
+#: model:ir.model,name:cyllo_occasion_management.model_report_cyllo_occasion_management_report_venue_booking
+msgid "report.cyllo_occasion_management.report_venue_booking"
+msgstr "report.cyllo_occasion_management.report_venue_booking"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "week"
+msgstr "tjedan"
+
+#. module: cyllo_occasion_management
+#. cyllo-javascript
+#: code:addons/cyllo_occasion_management/static/src/xml/dashboard_templates.xml:0
+#, python-format
+msgid "year"
+msgstr "godina"

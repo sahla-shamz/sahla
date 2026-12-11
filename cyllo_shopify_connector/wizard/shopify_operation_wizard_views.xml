@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_shopify_operation_wizard_form" model="ir.ui.view">
+        <field name="name">shopify.operation.wizard.form</field>
+        <field name="model">shopify.operation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Shopify Operations">
+                <field name="is_import_operation" invisible="1"/>
+
+                <div style="padding: 4px 12px 8px 12px;">
+
+                    <div style="margin-bottom: 16px;">
+                        <h4 style="margin: 0 0 2px 0; font-size: 1rem; font-weight: 700; color: #1a1a2e;">
+                            Run Shopify Operation
+                        </h4>
+                        <p style="margin: 0; font-size: 0.82rem; color: #6c757d;">
+                            Choose a store, select an operation, then review only the options that apply before running.
+                        </p>
+                    </div>
+
+                    <div style="border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;">
+                        <div style="font-size: 0.7rem; font-weight: 700; color: #858796; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">
+                            Step 1 — Store &amp; Operation
+                        </div>
+
+                        <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="shopify_instance_id" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="shopify_instance_id"
+                                           options="{'no_create': True}"
+                                           help="Select the Shopify store you want to operate on."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="operation" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="operation"
+                                           widget="selection"
+                                           help="Choose the sync operation to perform."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div style="border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;">
+                        <div style="font-size: 0.7rem; font-weight: 700; color: #858796; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">
+                            Step 2 — Configure Options
+                        </div>
+
+
+                        <div invisible="operation">
+                            <p style="margin: 0; font-size: 0.85rem; color: #6c757d;">
+                                Select an operation above to see its configuration options.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation != 'import_products'">
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="import_based_on" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="import_based_on"
+                                           help="Filter records by creation or last-update date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="from_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="from_date"
+                                           help="Import records created/updated on or after this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="to_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="to_date"
+                                           help="Import records created/updated on or before this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                            </div>
+                            <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #6c757d;">
+                                Leave date fields blank to import all available products.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation != 'import_inventory'">
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="from_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="from_date"
+                                           help="Import inventory levels updated on or after this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="to_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="to_date"
+                                           help="Import inventory levels updated on or before this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                            </div>
+                            <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #6c757d;">
+                                Filtered by last updated date. Leave both blank to import all inventory levels.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation != 'import_locations'">
+                            <p style="margin: 0; font-size: 0.85rem; color: #495057;">
+                                Fetches all locations from Shopify and creates/updates Shopify
+                                Location records in Cyllo.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation not in ('import_customers', 'import_orders')">
+                            <p style="margin: 0; font-size: 0.85rem; color: #495057;">
+                                No additional filters required. All records will be fetched from Shopify.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation != 'import_specific_product'">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="shopify_product_id" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="shopify_product_id"
+                                       placeholder="e.g. 7821491896406"
+                                       help="Numeric Shopify product ID to import."
+                                       nolabel="1"
+                                       style="flex: 1;"/>
+                            </div>
+                        </div>
+
+
+                        <div invisible="operation != 'import_specific_customer'">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="shopify_customer_id" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="shopify_customer_id"
+                                       placeholder="e.g. 6743210987654"
+                                       help="Numeric Shopify customer ID to import."
+                                       nolabel="1"
+                                       style="flex: 1;"/>
+                            </div>
+                        </div>
+
+
+                        <div invisible="operation != 'import_specific_order'">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label for="shopify_order_id" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                <field name="shopify_order_id"
+                                       placeholder="e.g. 5234567890123"
+                                       help="Numeric Shopify order ID to import."
+                                       nolabel="1"
+                                       style="flex: 1;"/>
+                            </div>
+                        </div>
+
+
+                        <div invisible="operation != 'export_products'">
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="import_based_on" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="import_based_on"
+                                           help="Filter records by creation or last-update date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="from_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="from_date"
+                                           help="Export records created/updated on or after this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="to_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="to_date"
+                                           help="Export records created/updated on or before this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                            </div>
+                            <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #6c757d;">
+                                Leave date fields blank to export all available products to Shopify.
+                            </p>
+                        </div>
+
+
+                        <div invisible="operation != 'export_customers'">
+                            <p style="margin: 0; font-size: 0.85rem; color: #495057;">
+                                No additional filters required. All customer records will be pushed to Shopify.
+                            </p>
+                        </div>
+
+                        <div invisible="operation != 'export_inventory'">
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="import_based_on" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="import_based_on"
+                                           help="Filter products by creation or last-update date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="from_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="from_date"
+                                           help="Export stock levels for products created/updated on or after this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="to_date" style="min-width: 130px; font-size: 0.85rem; color: #495057; font-weight: 500;"/>
+                                    <field name="to_date"
+                                           help="Export stock levels for products created/updated on or before this date."
+                                           nolabel="1"
+                                           style="flex: 1;"/>
+                                </div>
+                            </div>
+                            <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #6c757d;">
+                                Leave date fields blank to export stock levels for all synced products.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div style="border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 14px;">
+                        <div style="font-size: 0.7rem; font-weight: 700; color: #858796; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px;">
+                            Step 3 — Run
+                        </div>
+                        <p style="margin: 0; font-size: 0.85rem; color: #495057;">
+                            Click <strong>Run Operation</strong> to create the job.
+                            Processing continues in background queues.
+                        </p>
+                    </div>
+
+                </div>
+
+                <footer>
+                    <button name="action_run_operation"
+                            string="Run Operation"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Close"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_operation_wizard" model="ir.actions.act_window">
+        <field name="name">Shopify Operations</field>
+        <field name="res_model">shopify.operation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_shopify_operation_wizard_form"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_shopify_configuration"/>
+    </record>
+
+</odoo>

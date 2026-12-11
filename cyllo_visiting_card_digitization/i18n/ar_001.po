@@ -1,0 +1,204 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_visiting_card_digitization
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-01 11:07+0000\n"
+"PO-Revision-Date: 2026-07-01 11:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model,name:cyllo_visiting_card_digitization.model_cyllo_visiting_card
+msgid "AI Visiting Card Digitization"
+msgstr "رقمنة بطاقات الزيارة بالذكاء الاصطناعي"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.crm_lead_opportunity_add_button_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.crm_lead_opportunity_add_button_list
+msgid "Business Card"
+msgstr "بطاقة زيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__attachment_ids
+msgid "Business Cards"
+msgstr "بطاقات الزيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_visiting_card_upload_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.ui.menu,name:cyllo_visiting_card_digitization.menu_cyllo_visiting_card
+msgid "Cards"
+msgstr "البطاقات"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,help:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__type_of_digitization
+msgid "Choose whether to process the visiting cards manually (OCR) or via AI."
+msgstr "اختر معالجة بطاقات الزيارة يدويًا (بالتعرف الضوئي على الحروف) أو عبر الذكاء الاصطناعي."
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model,name:cyllo_visiting_card_digitization.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__create_uid
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__create_date
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__type_of_digitization
+msgid "Digitization Type"
+msgstr "نوع الرقمنة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__display_name
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__state__done
+msgid "Done"
+msgstr "تم"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__extracted_text
+msgid "Extracted Data"
+msgstr "البيانات المستخرجة"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_cyllo_visiting_card_form
+msgid "Extracted Text"
+msgstr "النص المستخرج"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__state__failed
+msgid "Failed"
+msgstr "فشل"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__visiting_card_filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__id
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_res_partner__is_from_visiting_card
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_res_users__is_from_visiting_card
+msgid "Is From Visiting Card"
+msgstr "من بطاقة زيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__write_uid
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__write_date
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model,name:cyllo_visiting_card_digitization.model_crm_lead
+msgid "Lead/Opportunity"
+msgstr "عميل مهتم/فرصة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__type_of_digitization__manually
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__visiting_card_upload_wizard__type_of_digitization__manually
+msgid "Manually"
+msgstr "يدويًا"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__state__processing
+msgid "Processing"
+msgstr "قيد المعالجة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__type_of_digitization
+msgid "Type Of Digitization"
+msgstr "نوع الرقمنة"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_visiting_card_upload_wizard_form
+msgid "Upload"
+msgstr "تحميل"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_visiting_card_upload_wizard_form
+msgid "Upload Business Card"
+msgstr "تحميل بطاقة زيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model,name:cyllo_visiting_card_digitization.model_visiting_card_upload_wizard
+msgid "Upload Visiting Cards Wizard"
+msgstr "معالج تحميل بطاقات الزيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_cyllo_visiting_card_form
+msgid "Upload a visiting card to extract text..."
+msgstr "قم بتحميل بطاقة زيارة لاستخراج النص..."
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,help:cyllo_visiting_card_digitization.field_visiting_card_upload_wizard__attachment_ids
+msgid "Upload one or more business card images or PDFs"
+msgstr "قم بتحميل صورة واحدة أو أكثر أو ملفات PDF لبطاقات الزيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__cyllo_visiting_card__type_of_digitization__use_ai
+#: model:ir.model.fields.selection,name:cyllo_visiting_card_digitization.selection__visiting_card_upload_wizard__type_of_digitization__use_ai
+msgid "Use AI"
+msgstr "استخدام الذكاء الاصطناعي"
+
+#. module: cyllo_visiting_card_digitization
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_cyllo_visiting_card_form
+msgid "Visiting Card"
+msgstr "بطاقة زيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.model.fields,field_description:cyllo_visiting_card_digitization.field_cyllo_visiting_card__visiting_card_file
+msgid "Visiting Card File"
+msgstr "ملف بطاقة الزيارة"
+
+#. module: cyllo_visiting_card_digitization
+#: model:ir.actions.act_window,name:cyllo_visiting_card_digitization.action_cyllo_visiting_card
+#: model:ir.ui.menu,name:cyllo_visiting_card_digitization.menu_cyllo_visiting_card_root
+#: model_terms:ir.ui.view,arch_db:cyllo_visiting_card_digitization.view_cyllo_visiting_card_tree
+msgid "Visiting Cards"
+msgstr "بطاقات الزيارة"

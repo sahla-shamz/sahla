@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_tree" model="ir.ui.view">
+        <field name="name">insurance.policy.tree</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="plan_id"/>
+                <field name="partner_id"/>
+                <field name="parent_policy_id"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-info="state in ['draft', 'confirmed', 'under_review']"
+                       decoration-success="state in ['approved', 'invoiced']"
+                       decoration-warning="state in ['cancel', 'expired']"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">insurance.policy.form</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_assess_risk" string="Assess Risk" type="object" class="btn-primary"
+                            invisible="state != 'confirmed'"
+                            groups="cyllo_insurance.group_insurance_user"/>
+                    <button name="action_approve_policy" string="Approve" type="object" class="btn-primary"
+                            invisible="state != 'under_review'"
+                            groups="cyllo_insurance.group_insurance_admin"/>
+                    <button name="action_reject_underwriting" string="Reject" type="object" class="btn-primary"
+                            invisible="state != 'under_review'"
+                            groups="cyllo_insurance.group_insurance_admin"/>
+                    <button name="action_renew_policy" string="Renew Policy" type="object" class="btn-primary"
+                            invisible="not is_active and state != 'expired' or child_policy_ids"/>
+                    <button name="action_create_invoice" string="Create Invoice" type="object" class="btn-primary"
+                            invisible="state not in ('confirmed', 'approved')"/>
+                    <button name="action_expired" string="Expire" type="object" class="btn-secondary"
+                            invisible="not is_active"/>
+                    <button name="action_reset_to_draft" string="Reset to draft" type="object" class="btn-secondary"
+                            invisible="state not in ('expired', 'cancel') or invoice_count"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-secondary"
+                            invisible="state in ('expired', 'cancel')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,approved,invoiced"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-pencil-square-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoice"/>
+                        </button>
+                    </div>
+                    <field name="is_active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                            <field name="status_badge" class="d-block text-end me-5" widget="badge"
+                           decoration-success="is_active" decoration-warning="not is_active"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="currency_id" invisible="True"/>
+                            <field name="plan_id" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="partner_id" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="age" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="parent_policy_id" readonly="1"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="excluded_incident_ids" widget="many2many_tags"
+                                   readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="company_id"/>
+                        </group>
+
+                        <group>
+                            <field name="issue_date" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="start_date" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="end_date" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            <field name="is_recurring" invisible="1"/>
+                            <field name="child_policy_ids" invisible="1"/>
+                        </group>
+
+                        <group string="Premium and Coverage">
+                            <group>
+                                <field name="premium_amount"/>
+                                <field name="coverage_limit" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                                <field name="deductible" readonly="state not in ['draft', 'confirmed', 'under_review']"/>
+                            </group>
+                            <group>
+                                <field name="used_coverage" readonly="1"/>
+                                <field name="remaining_coverage" readonly="1"/>
+                                <field name="ncb_percentage" readonly="state != 'draft'"/>
+                                <field name="ncb_discount_amount" readonly="1" invisible="ncb_discount_amount == 0"/>
+                            </group>
+
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Claims">
+                            <field name="claim_ids" readonly="1"/>
+                        </page>
+                        <page string="Coverage">
+                            <field name="coverage_line_ids">
+                                <tree editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="policy_id" column_invisible="1"/>
+                                    <field name="addon_added" column_invisible="1"/>
+                                    <field name="coverage_id"/>
+                                    <field name="coverage_type"/>
+                                    <field name="coverage_amount"/>
+                                    <button name="action_add_addons" string="Add" type="object" class="btn-primary"
+                                            invisible="coverage_type != 'addons' or addon_added"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Renewal History">
+                            <field name="renewal_history_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Risk Assessment"
+                              invisible="not risk_assessment_notes">
+                            <group>
+                                <field name="risk_triggered" readonly="1"/>
+                                <field name="risk_assessment_notes" readonly="1" nolabel="1" colspan="2"/>
+                            </group>
+                        </page>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- Search View -->
+    <record id="view_policy_search" model="ir.ui.view">
+        <field name="name">insurance.policy.search</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <filter string="Active" name="active" domain="[('is_active', '=', True)]"/>
+                <filter string="Near Expiry/Renew (Next 30 Days)" name="near_expiry"
+                        domain="[('end_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d')), ('end_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Expired" name="expired" domain="[('state', '=', 'expired')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Plan" name="group_by_plan" context="{'group_by':'plan_id'}"/>
+                    <filter string="Customer" name="group_by_user" context="{'group_by':'partner_id'}"/>
+                    <filter string="State" name="group_by_state" context="{'group_by':'state'}"/>
+                    <filter string="Expiration Date" name="group_by_end_date" context="{'group_by':'end_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_policy_graph" model="ir.ui.view">
+        <field name="name">insurance.policy.graph</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <graph string="Policy Analysis" type="bar" sample="1">
+                <field name="plan_id"/>
+                <field name="state"/>
+                <field name="premium_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_policy_pivot" model="ir.ui.view">
+        <field name="name">insurance.policy.pivot</field>
+        <field name="model">insurance.policy</field>
+        <field name="arch" type="xml">
+            <pivot string="Policy Analysis" sample="1">
+                <field name="plan_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="premium_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

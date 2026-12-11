@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IoT Display</title>
+<style>
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#1a1a2e; color:#fff;
+  font-family:'Segoe UI',Arial,sans-serif;
+  height:100vh; display:flex; flex-direction:column; overflow:hidden;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.header {
+  background:#16213e; padding:16px 40px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:2px solid #0f3460; flex-shrink:0;
+}
+.shop-name { font-size:26px; font-weight:700; color:#e94560; }
+.header-right { display:flex; align-items:center; gap:24px; }
+.mode-badge {
+  font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+  padding:4px 12px; border-radius:20px; font-weight:600;
+}
+.mode-pos  { background:#0f3460; color:#68d391; }
+.mode-mrp  { background:#2d1b69; color:#9f7aea; }
+.clock { font-size:20px; color:#a8b2d8; font-variant-numeric:tabular-nums; }
+
+/* ── Shared screen base ────────────────────────────────────────────────────── */
+.screen {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:20px;
+  padding:30px 40px;
+}
+.hidden { display:none !important; }
+
+/* ── Welcome ───────────────────────────────────────────────────────────────── */
+.welcome-text { font-size:52px; font-weight:300; color:#a8b2d8; }
+.welcome-sub  { font-size:22px; color:#4a5568; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   POS LAYOUT
+══════════════════════════════════════════════════════════════════════════════ */
+.order-screen {
+  flex:1; display:flex; flex-direction:column; padding:24px 40px;
+}
+.customer-name { font-size:18px; color:#a8b2d8; margin-bottom:14px; }
+.order-header {
+  display:grid; grid-template-columns:1fr auto auto; gap:20px;
+  padding:0 0 8px; font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:#4a5568;
+  border-bottom:1px solid #0f3460; margin-bottom:6px;
+}
+.order-lines { flex:1; overflow:hidden; }
+.order-line {
+  display:grid; grid-template-columns:1fr auto auto;
+  gap:20px; padding:12px 0;
+  border-bottom:1px solid #0f3460; font-size:19px;
+  animation:slide-in .2s ease;
+}
+@keyframes slide-in {
+  from { opacity:0; transform:translateX(-8px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+.line-name  { color:#e2e8f0; }
+.line-qty   { color:#a8b2d8; text-align:right; }
+.line-price { color:#68d391; text-align:right; font-variant-numeric:tabular-nums; }
+.total-bar {
+  background:#0f3460; border-radius:12px;
+  padding:20px 40px; display:flex;
+  align-items:center; justify-content:space-between; margin-top:16px;
+}
+.total-label  { font-size:22px; color:#a8b2d8; text-transform:uppercase; letter-spacing:.1em; }
+.total-amount { font-size:48px; font-weight:700; color:#68d391; font-variant-numeric:tabular-nums; }
+
+/* Payment */
+.pay-amount { font-size:72px; font-weight:700; color:#f6e05e; font-variant-numeric:tabular-nums; }
+.pay-label  { font-size:28px; color:#a8b2d8; }
+.pay-sub    { font-size:20px; color:#4a5568; }
+
+/* Thank you */
+.ty-icon { font-size:80px; }
+.ty-text { font-size:52px; font-weight:700; color:#68d391; }
+.ty-sub  { font-size:22px; color:#a8b2d8; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   MANUFACTURING LAYOUT
+══════════════════════════════════════════════════════════════════════════════ */
+.mrp-screen {
+  flex:1; display:flex; flex-direction:column; padding:20px 32px; gap:16px;
+}
+
+/* Top row: product info + progress */
+.mrp-top {
+  display:grid; grid-template-columns:1fr auto;
+  gap:24px; align-items:start;
+}
+.mrp-product-name {
+  font-size:36px; font-weight:700; color:#e2e8f0; line-height:1.2;
+}
+.mrp-ref {
+  font-size:14px; color:#4a5568; margin-top:4px;
+}
+.mrp-qty-block {
+  text-align:right;
+}
+.mrp-qty-label { font-size:13px; color:#4a5568; text-transform:uppercase; letter-spacing:.08em; }
+.mrp-qty-value { font-size:40px; font-weight:700; color:#9f7aea; font-variant-numeric:tabular-nums; }
+
+/* Progress bar */
+.mrp-progress-wrap {
+  background:#0f1627; border-radius:12px; padding:16px 24px;
+}
+.mrp-progress-header {
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+}
+.mrp-progress-label { font-size:13px; color:#4a5568; text-transform:uppercase; letter-spacing:.08em; }
+.mrp-progress-pct   { font-size:22px; font-weight:700; color:#9f7aea; }
+.mrp-bar-bg {
+  background:#1a1a2e; border-radius:6px; height:14px; overflow:hidden;
+}
+.mrp-bar-fill {
+  height:100%; border-radius:6px;
+  background:linear-gradient(90deg, #553c9a, #9f7aea);
+  transition:width .6s ease;
+}
+
+/* Middle row: work order + work center */
+.mrp-mid {
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+}
+.mrp-card {
+  background:#0f1627; border-radius:12px; padding:16px 20px;
+}
+.mrp-card-label {
+  font-size:12px; color:#4a5568; text-transform:uppercase;
+  letter-spacing:.1em; margin-bottom:8px;
+}
+.mrp-card-value { font-size:22px; font-weight:600; color:#e2e8f0; }
+.mrp-card-sub   { font-size:14px; color:#a8b2d8; margin-top:4px; }
+
+/* State badge */
+.mrp-state {
+  display:inline-block; padding:4px 14px; border-radius:20px;
+  font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+}
+.state-progress  { background:#1a3a2e; color:#68d391; }
+.state-ready     { background:#1a2a3a; color:#63b3ed; }
+.state-pending   { background:#2d2318; color:#f6ad55; }
+.state-done      { background:#1a3a1a; color:#68d391; }
+.state-blocked   { background:#3a1a1a; color:#fc8181; }
+
+/* Components table */
+.mrp-components { background:#0f1627; border-radius:12px; padding:16px 20px; flex:1; }
+.mrp-comp-title {
+  font-size:12px; color:#4a5568; text-transform:uppercase;
+  letter-spacing:.1em; margin-bottom:10px;
+}
+.mrp-comp-header {
+  display:grid; grid-template-columns:1fr auto auto auto;
+  gap:12px; font-size:11px; color:#4a5568; text-transform:uppercase;
+  letter-spacing:.08em; padding-bottom:8px;
+  border-bottom:1px solid #1a1a2e; margin-bottom:6px;
+}
+.mrp-comp-row {
+  display:grid; grid-template-columns:1fr auto auto auto;
+  gap:12px; padding:8px 0; border-bottom:1px solid #1a1a2e;
+  font-size:16px; animation:slide-in .2s ease;
+}
+.mrp-comp-row:last-child { border-bottom:none; }
+.comp-name { color:#e2e8f0; }
+.comp-need { color:#a8b2d8; text-align:right; }
+.comp-have { text-align:right; }
+.comp-have.ok       { color:#68d391; }
+.comp-have.low      { color:#f6ad55; }
+.comp-have.missing  { color:#fc8181; }
+.comp-status { text-align:right; font-size:13px; }
+
+/* Operator row */
+.comp-done { opacity: 0.45; text-decoration: line-through; }
+.comp-done .comp-status { text-decoration: none; }
+
+/* Work order progress bar */
+.mrp-wo-progress-wrap {
+  background:#0f1627; border-radius:8px; padding:10px 24px; margin-top:-8px;
+}
+.mrp-wo-progress-header {
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;
+}
+.mrp-wo-progress-label { font-size:12px; color:#4a5568; text-transform:uppercase; letter-spacing:.08em; }
+.mrp-wo-progress-pct   { font-size:16px; font-weight:700; color:#63b3ed; }
+.mrp-wo-bar-bg {
+  background:#1a1a2e; border-radius:4px; height:8px; overflow:hidden;
+}
+.mrp-wo-bar-fill {
+  height:100%; border-radius:4px;
+  background:linear-gradient(90deg,#2b6cb0,#63b3ed);
+  transition:width .6s ease;
+}
+
+.mrp-operator {
+  background:#0f1627; border-radius:12px; padding:14px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mrp-op-left  { display:flex; align-items:center; gap:14px; }
+.mrp-op-icon  { font-size:32px; }
+.mrp-op-name  { font-size:20px; font-weight:600; color:#e2e8f0; }
+.mrp-op-since { font-size:13px; color:#4a5568; }
+.mrp-elapsed  { font-size:28px; font-weight:700; color:#f6ad55; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="shop-name" id="shop-name">IoT Display</div>
+  <div class="header-right">
+    <div class="mode-badge mode-pos hidden" id="badge-pos">POS</div>
+    <div class="mode-badge mode-mrp hidden" id="badge-mrp">Manufacturing</div>
+    <div class="clock" id="clock"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     POS SCREENS
+══════════════════════════════════════════════════════════════════════════════ -->
+
+<!-- Welcome / idle -->
+<div class="screen" id="screen-welcome">
+  <div class="welcome-text">Welcome!</div>
+  <div class="welcome-sub">Please wait while we prepare your order</div>
+</div>
+
+<!-- Active order -->
+<div class="order-screen hidden" id="screen-order">
+  <div class="customer-name" id="customer-name"></div>
+  <div class="order-header">
+    <span>Item</span><span>Qty</span><span>Price</span>
+  </div>
+  <div class="order-lines" id="order-lines"></div>
+  <div class="total-bar">
+    <div class="total-label">Total</div>
+    <div class="total-amount" id="total-amount">0.00</div>
+  </div>
+</div>
+
+<!-- Awaiting payment -->
+<div class="screen hidden" id="screen-payment">
+  <div class="pay-label">Amount Due</div>
+  <div class="pay-amount" id="pay-amount">0.00</div>
+  <div class="pay-sub">Please present payment</div>
+</div>
+
+<!-- Thank you -->
+<div class="screen hidden" id="screen-thankyou">
+  <div class="ty-icon">✓</div>
+  <div class="ty-text">Thank You!</div>
+  <div class="ty-sub" id="thankyou-sub">Please come again</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     MANUFACTURING SCREEN
+     Shows: production order info, active work order, work center,
+            component availability, operator, elapsed time, progress
+══════════════════════════════════════════════════════════════════════════════ -->
+<div class="mrp-screen hidden" id="screen-mrp">
+
+  <!-- Product + qty -->
+  <div class="mrp-top">
+    <div>
+      <div class="mrp-product-name" id="mrp-product">Product Name</div>
+      <div class="mrp-ref" id="mrp-ref">MO/00001</div>
+    </div>
+    <div class="mrp-qty-block">
+      <div class="mrp-qty-label">Qty to Produce</div>
+      <div class="mrp-qty-value" id="mrp-qty">0</div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="mrp-progress-wrap">
+    <div class="mrp-progress-header">
+      <span class="mrp-progress-label">Overall Progress</span>
+      <span class="mrp-progress-pct" id="mrp-pct">0%</span>
+    </div>
+    <div class="mrp-bar-bg">
+      <div class="mrp-bar-fill" id="mrp-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Work order progress (time-based) -->
+  <div class="mrp-wo-progress-wrap">
+    <div class="mrp-wo-progress-header">
+      <span class="mrp-wo-progress-label">Operation Progress</span>
+      <span class="mrp-wo-progress-pct" id="mrp-wo-pct">0%</span>
+    </div>
+    <div class="mrp-wo-bar-bg">
+      <div class="mrp-wo-bar-fill" id="mrp-wo-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Work order + work center -->
+  <div class="mrp-mid">
+    <div class="mrp-card">
+      <div class="mrp-card-label">Current Operation</div>
+      <div class="mrp-card-value" id="mrp-operation">—</div>
+      <div class="mrp-card-sub">
+        <span class="mrp-state state-pending" id="mrp-wo-state">Pending</span>
+      </div>
+    </div>
+    <div class="mrp-card">
+      <div class="mrp-card-label">Work Center</div>
+      <div class="mrp-card-value" id="mrp-workcenter">—</div>
+      <div class="mrp-card-sub" id="mrp-workcenter-sub"></div>
+    </div>
+  </div>
+
+  <!-- Components -->
+  <div class="mrp-components">
+    <div class="mrp-comp-title">Components</div>
+    <div class="mrp-comp-header">
+      <span>Component</span>
+      <span>Required</span>
+      <span>Available</span>
+      <span>Status</span>
+    </div>
+    <div id="mrp-components"></div>
+  </div>
+
+  <!-- Operator + elapsed time -->
+  <div class="mrp-operator">
+    <div class="mrp-op-left">
+      <div class="mrp-op-icon"></div>
+      <div>
+        <div class="mrp-op-name" id="mrp-operator">—</div>
+        <div class="mrp-op-since" id="mrp-op-since"></div>
+      </div>
+    </div>
+    <div class="mrp-elapsed" id="mrp-elapsed">00:00:00</div>
+  </div>
+
+</div>
+
+<script>
+// ── Clock ─────────────────────────────────────────────────────────────────────
+function tick() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+tick(); setInterval(tick, 1000);
+
+// ── Screen manager ────────────────────────────────────────────────────────────
+const ALL_SCREENS = [
+  'screen-welcome','screen-order','screen-payment',
+  'screen-thankyou','screen-mrp'
+];
+function show(id) {
+  ALL_SCREENS.forEach(s =>
+    document.getElementById(s).classList.toggle('hidden', s !== id));
+}
+
+// Badge manager
+function setBadge(mode) {
+  document.getElementById('badge-pos').classList.toggle('hidden', mode !== 'pos');
+  document.getElementById('badge-mrp').classList.toggle('hidden', mode !== 'mrp');
+}
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── POS renderers ─────────────────────────────────────────────────────────────
+function renderOrder(d) {
+  const lines = d.lines || [];
+  if (!lines.length) { show('screen-welcome'); return; }
+  setBadge('pos');
+  document.getElementById('customer-name').textContent =
+    d.customer ? 'Customer: ' + d.customer : '';
+  document.getElementById('order-lines').innerHTML = lines.map(l => `
+    <div class="order-line">
+      <span class="line-name">${esc(l.name)}</span>
+      <span class="line-qty">x${l.qty}</span>
+      <span class="line-price">${esc(d.currency||'')} ${parseFloat(l.price||0).toFixed(2)}</span>
+    </div>`).join('');
+  document.getElementById('total-amount').textContent =
+    (d.currency||'') + ' ' + parseFloat(d.total||0).toFixed(2);
+  show('screen-order');
+}
+
+// ── Manufacturing renderer ────────────────────────────────────────────────────
+function renderMrp(d) {
+  setBadge('mrp');
+
+  document.getElementById('mrp-product').textContent    = d.product    || '—';
+  document.getElementById('mrp-ref').textContent        = d.ref        || '';
+  document.getElementById('mrp-qty').textContent        = d.qty        || '0';
+  document.getElementById('mrp-operation').textContent  = d.operation  || '—';
+  document.getElementById('mrp-workcenter').textContent = d.workcenter || '—';
+  document.getElementById('mrp-workcenter-sub').textContent = d.workcenter_note || '';
+  document.getElementById('mrp-operator').textContent   = d.operator   || 'Unassigned';
+
+  // Started at + planned duration
+  const durExp = parseFloat(d.duration_expected || 0);
+  const durAct = parseFloat(d.duration_minutes  || 0);
+  let sinceText = '';
+  if (d.started_at) {
+    sinceText = 'Started ' + fmtTime(d.started_at);
+    if (durExp > 0) sinceText += ' · Planned: ' + fmtMinutes(durExp);
+  }
+  document.getElementById('mrp-op-since').textContent = sinceText;
+
+  // Overall MO progress bar (work order count based)
+  const pct = Math.min(100, Math.max(0, parseInt(d.progress) || 0));
+  document.getElementById('mrp-pct').textContent = pct + '%';
+  document.getElementById('mrp-bar').style.width = pct + '%';
+
+  // Work order progress bar (time based) — separate smaller bar
+  const woPct = Math.min(100, Math.max(0, parseInt(d.wo_progress) || 0));
+  const woPctEl = document.getElementById('mrp-wo-pct');
+  const woBarEl = document.getElementById('mrp-wo-bar');
+  if (woPctEl) { woPctEl.textContent = woPct + '%'; }
+  if (woBarEl) { woBarEl.style.width = woPct + '%'; }
+
+  // Work order state badge
+  const woState = document.getElementById('mrp-wo-state');
+  const stateMap = {
+    ready:     ['Ready',       'state-ready'],
+    progress:  ['In Progress', 'state-progress'],
+    pending:   ['Pending',     'state-pending'],
+    done:      ['Done',        'state-done'],
+    blocked:   ['Blocked',     'state-blocked'],
+    confirmed: ['Confirmed',   'state-ready'],
+  };
+  const [label, cls] = stateMap[d.wo_state] || ['Unknown', 'state-pending'];
+  woState.textContent = label;
+  woState.className   = 'mrp-state ' + cls;
+
+  // Components
+  const comps = d.components || [];
+  document.getElementById('mrp-components').innerHTML = comps.length
+    ? comps.map(c => {
+        const have  = parseFloat(c.available || 0);
+        const need  = parseFloat(c.required  || 0);
+        const ratio = need > 0 ? have / need : 1;
+        const avCls = c.done ? 'ok' : (ratio >= 1 ? 'ok' : ratio >= 0.5 ? 'low' : 'missing');
+        const icon  = c.done ? '✓' : (ratio >= 1 ? '✓' : ratio >= 0.5 ? '' : '✗');
+        return `<div class="mrp-comp-row${c.done ? ' comp-done' : ''}">
+          <span class="comp-name">${esc(c.name)}</span>
+          <span class="comp-need">${need} ${esc(c.uom || '')}</span>
+          <span class="comp-have ${avCls}">${have}</span>
+          <span class="comp-status ${avCls}">${icon}</span>
+        </div>`;
+      }).join('')
+    : '<div style="color:#4a5568;padding:8px 0">No components listed</div>';
+
+  // Elapsed timer
+  if (d.wo_state === 'done' && d.finished_at && d.started_at) {
+    stopElapsed();
+    const diff = Math.round((new Date(d.finished_at) - new Date(d.started_at)) / 1000);
+    document.getElementById('mrp-elapsed').textContent = fmtSecs(Math.max(0, diff));
+    document.getElementById('mrp-elapsed').style.color = '#68d391';
+  } else if (d.started_at && d.wo_state === 'progress') {
+    startElapsed(d.started_at);
+    document.getElementById('mrp-elapsed').style.color = '#f6ad55';
+  } else if (durAct > 0) {
+    stopElapsed();
+    document.getElementById('mrp-elapsed').textContent = fmtMinutes(durAct);
+    document.getElementById('mrp-elapsed').style.color = '#a8b2d8';
+  } else {
+    stopElapsed();
+    document.getElementById('mrp-elapsed').textContent = '—';
+    document.getElementById('mrp-elapsed').style.color = '#4a5568';
+  }
+
+  show('screen-mrp');
+}
+
+// ── Elapsed timer helpers ──────────────────────────────────────────────────────
+let _elapsedInterval = null;
+
+function startElapsed(isoStr) {
+  stopElapsed();
+  if (!isoStr) return;
+  const startMs = new Date(isoStr).getTime();
+  function update() {
+    const diff = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+    document.getElementById('mrp-elapsed').textContent = fmtSecs(diff);
+  }
+  update();
+  _elapsedInterval = setInterval(update, 1000);
+}
+
+function stopElapsed() {
+  if (_elapsedInterval) { clearInterval(_elapsedInterval); _elapsedInterval = null; }
+}
+
+function fmtSecs(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${h}:${m}:${sec}`;
+}
+
+function fmtMinutes(mins) {
+  const h = Math.floor(mins / 60);
+  const m = Math.round(mins % 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+function fmtTime(isoStr) {
+  try { return new Date(isoStr).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
+  catch { return isoStr; }
+}
+
+// ── WebSocket ─────────────────────────────────────────────────────────────────
+let ws, delay = 3000;
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/websocket`);
+  ws.onopen  = () => { delay = 3000; };
+  ws.onclose = () => { setTimeout(connect, delay); delay = Math.min(delay*1.5, 30000); };
+  ws.onmessage = ({data}) => { try { handle(JSON.parse(data)); } catch {} };
+}
+
+function handle(msg) {
+  const d = msg.data || msg;
+  switch(msg.type) {
+
+    case 'connection_success':
+      document.getElementById('shop-name').textContent = msg.box_name || 'IoT Display';
+      break;
+
+    // ── POS events ───────────────────────────────────────────────────────────
+    case 'display_update':
+      renderOrder(d); break;
+
+    case 'display_payment':
+      setBadge('pos');
+      document.getElementById('pay-amount').textContent =
+        (d.currency||'') + ' ' + parseFloat(d.amount||0).toFixed(2);
+      show('screen-payment'); break;
+
+    case 'display_thankyou':
+      setBadge('pos');
+      document.getElementById('thankyou-sub').textContent =
+        d.message || 'Please come again';
+      show('screen-thankyou');
+      setTimeout(() => show('screen-welcome'), 5000); break;
+
+    case 'display_clear':
+    case 'display_welcome':
+      setBadge(null);
+      show('screen-welcome'); break;
+
+    // ── Manufacturing event ───────────────────────────────────────────────────
+    case 'display_manufacturing':
+      renderMrp(d); break;
+
+    // ── Legacy hw_proxy/customer_facing_display (raw HTML from older POS) ────
+    case 'display_html':
+      if (d.html) {
+        // Render raw HTML in the welcome screen area as a fallback
+        document.getElementById('screen-welcome').innerHTML =
+          '<div style="width:100%;height:100%;overflow:auto">' + d.html + '</div>';
+        show('screen-welcome');
+      }
+      break;
+  }
+}
+
+connect();
+</script>
+</body>
+</html>

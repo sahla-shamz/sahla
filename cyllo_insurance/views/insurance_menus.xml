@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_policy_type" model="ir.actions.act_window">
+        <field name="name">Policy Types</field>
+        <field name="res_model">insurance.policy.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_coverage" model="ir.actions.act_window">
+        <field name="name">Coverages</field>
+        <field name="res_model">insurance.coverage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_incident_type" model="ir.actions.act_window">
+        <field name="name">Incident Type</field>
+        <field name="res_model">insurance.incident.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Insurance Plans</field>
+        <field name="res_model">insurance.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_policy" model="ir.actions.act_window">
+        <field name="name">Insurance Policies</field>
+        <field name="res_model">insurance.policy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_claim" model="ir.actions.act_window">
+        <field name="name">Insurance Claims</field>
+        <field name="res_model">insurance.claim</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_policy_report" model="ir.actions.act_window">
+        <field name="name">Policies Analysis</field>
+        <field name="res_model">insurance.policy</field>
+        <field name="view_mode">graph,pivot,tree,form</field>
+    </record>
+
+    <!-- Underwriting Rules Action -->
+    <record id="action_underwriting_rules_menu" model="ir.actions.act_window">
+        <field name="name">Underwriting Rules</field>
+        <field name="res_model">cyllo.insurance.underwriting.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_insurance_root"
+              name="Insurance"
+              web_icon="cyllo_insurance,static/description/cyllo_insurance.svg"
+              sequence="10"/>
+
+
+    <menuitem id="menu_plan"
+              parent="menu_insurance_root"
+              name="Insurance Plans"
+              action="action_plan"/>
+
+    <menuitem id="menu_policy"
+              parent="menu_insurance_root"
+              name="Policies"
+              action="action_policy"/>
+
+    <menuitem id="menu_claim"
+              parent="menu_insurance_root"
+              name="Claims"
+              action="action_claim"/>
+
+    <!-- Configuration sub-menu (admin only) -->
+    <menuitem id="menu_insurance_config"
+              parent="menu_insurance_root"
+              name="Configuration"
+              sequence="100"
+              groups="cyllo_insurance.group_insurance_admin"/>
+
+    <menuitem id="menu_underwriting_rules"
+              parent="menu_insurance_config"
+              name="Underwriting Rules"
+              action="action_underwriting_rules_menu"
+              groups="cyllo_insurance.group_insurance_admin"/>
+
+    <menuitem id="menu_policy_type"
+              parent="menu_insurance_config"
+              name="Policy Types"
+              action="action_policy_type"/>
+
+    <menuitem id="menu_coverage"
+              parent="menu_insurance_config"
+              name="Coverages"
+              action="action_coverage"/>
+
+    <menuitem id="menu_incident_type"
+              parent="menu_insurance_config"
+              name="Incident Type"
+              action="action_incident_type"/>
+
+    <menuitem id="menu_insurance_reporting"
+              parent="menu_insurance_root"
+              name="Reporting"
+              sequence="50"
+              groups="cyllo_insurance.group_insurance_user"/>
+
+    <menuitem id="menu_policy_report"
+              parent="menu_insurance_reporting"
+              name="Policies Analysis"
+              action="action_policy_report"/>
+</odoo>

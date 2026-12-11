@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_shopify" model="ir.ui.view">
+        <field name="name">res.config.settings.view.shopify</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Shopify"
+                     name="cyllo_shopify_connector"
+                     id="shopify_settings_block">
+                    <block title="Shopify Settings">
+                        <setting
+                            string="Shopify Token Generation"
+                            col="2"
+                            help="Generate a non-expiring Shopify access token by authorizing
+                                  a custom app with your Client ID and Secret.">
+                            <button name="%(cyllo_shopify_connector.action_shopify_token_wizard)d"
+                                    string="Generate Token"
+                                    type="action"
+                                    class="btn-primary"/>
+                        </setting>
+                        <setting
+                            string="Shopify Instance"
+                            col="2"
+                            help="Choose the Shopify instance you want to configure.
+                                  All settings below apply to the selected store.">
+                            <field name="shopify_instance_id"
+
+                                   placeholder="Select a Shopify instance..."
+                                   options="{'no_create': True}"/>
+                            <div class="content-group mt16" invisible="not shopify_instance_id">
+                                <div class="fw-bold mb-1" style="font-size: inherit;">Sync Direction</div>
+                                <div class="text-muted mt-0 mb8" style="font-size: inherit;">
+                                    Configure which direction records should synchronise between Cyllo and Shopify.
+                                </div>
+                                <div class="d-flex align-items-center mt8" style="gap: 6px;">
+                                    <div style="flex: 0 0 auto;">
+                                        <field name="shopify_shopify_to_cyllo"
+                                               nolabel="1"/>
+                                    </div>
+                                    <div>
+                                        <label for="shopify_shopify_to_cyllo"
+                                               string="Shopify to Cyllo"
+                                               class="fw-bold d-block mb-0"
+                                               style="font-size: inherit;"/>
+                                        <span class="text-muted" style="font-size: inherit;">Import records from Shopify to Cyllo.</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mt8" style="gap: 6px;">
+                                    <div style="flex: 0 0 auto;">
+                                        <field name="shopify_cyllo_to_shopify"
+                                               nolabel="1"/>
+                                    </div>
+                                    <div>
+                                        <label for="shopify_cyllo_to_shopify"
+                                               string="Cyllo to Shopify"
+                                               class="fw-bold d-block mb-0"
+                                               style="font-size: inherit;"/>
+                                        <span class="text-muted" style="font-size: inherit;">Export records from Cyllo to Shopify.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_shopify_settings" model="ir.actions.act_window">
+        <field name="name">Shopify Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'cyllo_shopify_connector'}</field>
+    </record>
+
+</odoo>

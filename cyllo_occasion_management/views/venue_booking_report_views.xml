@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_venue_booking_graph" model="ir.ui.view">
+            <field name="name">venue.booking.graph</field>
+            <field name="model">venue.booking</field>
+            <field name="arch" type="xml">
+                <graph string="Venue Booking Analysis" type="bar">
+                    <field name="date" interval="month" type="row"/>
+                    <field name="total" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_venue_booking_pivot" model="ir.ui.view">
+            <field name="name">venue.booking.pivot</field>
+            <field name="model">venue.booking</field>
+            <field name="arch" type="xml">
+                <pivot string="Venue Booking Analysis">
+                    <field name="partner_id" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="total" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_venue_booking_analysis_search" model="ir.ui.view">
+            <field name="name">venue.booking.analysis.search</field>
+            <field name="model">venue.booking</field>
+            <field name="arch" type="xml">
+                <search string="Venue Booking Analysis">
+
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="date"/>
+
+                    <filter string="Enquiry"
+                            name="enquiry"
+                            domain="[('state','=','draft')]"/>
+
+                    <filter string="Confirmed"
+                            name="confirmed"
+                            domain="[('state','=','confirm')]"/>
+
+                    <filter string="Invoiced"
+                            name="invoiced"
+                            domain="[('state','=','invoice')]"/>
+
+                    <filter string="Closed"
+                            name="closed"
+                            domain="[('state','=','close')]"/>
+
+                    <filter string="Cancelled"
+                            name="cancelled"
+                            domain="[('state','=','cancel')]"/>
+
+                    <group expand="0" string="Group By">
+
+                        <filter string="Customer"
+                                name="group_customer"
+                                context="{'group_by':'partner_id'}"/>
+
+                        <filter string="Status"
+                                name="group_status"
+                                context="{'group_by':'state'}"/>
+
+                        <filter string="Booking Date"
+                                name="group_date"
+                                context="{'group_by':'date:month'}"/>
+
+                    </group>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="action_venue_booking_analysis" model="ir.actions.act_window">
+            <field name="name">Venue Booking Analysis</field>
+            <field name="res_model">venue.booking</field>
+            <field name="view_mode">graph,pivot,tree,form</field>
+            <field name="search_view_id"
+                   ref="view_venue_booking_analysis_search"/>
+            <field name="context">
+                {'search_default_group_date': 1}
+            </field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Venue Booking analysis found.
+                </p>
+            </field>
+        </record>
+
+    <menuitem id="venue_booking_menu_report"
+              name="Reporting"
+              parent="occasion_management_menu_root"
+              sequence="40"/>
+
+        <menuitem id="menu_venue_booking_analysis"
+          name="Venue Booking Analysis"
+          parent="venue_booking_menu_report"
+          action="action_venue_booking_analysis"
+          sequence="10"/>
+
+</odoo>

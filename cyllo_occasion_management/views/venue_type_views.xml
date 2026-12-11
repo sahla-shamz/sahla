@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--    Record for creating the venue type form, tree and actions-->
+    <record id="venue_type_view_tree" model="ir.ui.view">
+        <field name="name">venue.type.view.tree</field>
+        <field name="model">venue.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Form view to manage venue types with image and name -->
+    <record id="venue_type_view_form" model="ir.ui.view">
+        <field name="name">venue.type.view.form</field>
+        <field name="model">venue.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div style="text-align:center;padding-top:20px;">
+                        <field name="image" widget='image'
+                               style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);"/>
+                    </div>
+                    <h1 style="text-align: center;margin-top: 20px;">
+                        <field name="name" required="1"/>
+                    </h1>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Action to open venue type records -->
+    <record id="venue_type_action" model="ir.actions.act_window">
+        <field name="name">Venue type</field>
+        <field name="res_model">venue.type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to add Venue type.
+            </p>
+            <p>
+                Here you can create different types of venue.
+            </p>
+        </field>
+    </record>
+    <!-- Configuration menu for venue booking management -->
+    <menuitem id="venue_booking_management_configuration_menu"
+              name="Configuration"
+              parent="occasion_management_menu_root" sequence="80"/>
+    <!-- Menu to access venue type configuration -->
+    <menuitem id="venue_type_menu" name="Venue Type"
+              parent="venue_booking_management_configuration_menu"
+              action="venue_type_action"/>
+</odoo>

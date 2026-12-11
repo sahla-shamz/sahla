@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_insurance_claim" model="ir.sequence">
+        <field name="name">Insurance Claim</field>
+        <field name="code">insurance.claim</field>
+        <field name="prefix">CLM/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

@@ -1,0 +1,1870 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_loan_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-02 06:07+0000\n"
+"PO-Revision-Date: 2026-11-02 06:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__percentage
+msgid "% of Due"
+msgstr "% du montant dû"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "% p.a."
+msgstr "% par an"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Installment #%s"
+msgstr "%s — Échéance n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Installment #%s repayment"
+msgstr "%s — Remboursement de l'échéance n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "%s — Penalty #%s (posted %.2f)"
+msgstr "%s — Pénalité n° %s (comptabilisée %.2f)"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/wizards/loan_close_wizard.py:0
+#, python-format
+msgid "%s — Waiving off pending amount as loss"
+msgstr "%s — Abandon du montant en attente en perte"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "0 = no upper limit (infinity)"
+msgstr "0 = aucune limite supérieure (infini)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_penalty__days_to
+msgid "0 means Infinity"
+msgstr "0 signifie infini"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "<span class=\"fw-bold\">Principal:</span>"
+msgstr "<span class=\"fw-bold\">Capital :</span>"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "<span class=\"fw-bold\">Remaining:</span>"
+msgstr "<span class=\"fw-bold\">Restant :</span>"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__interest_expense_account_id
+msgid "Account for interest expense (loan taking)."
+msgstr "Compte des charges d'intérêts (emprunt contracté)."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__interest_income_account_id
+msgid "Account for interest income (loan giving)."
+msgstr "Compte des produits d'intérêts (prêt accordé)."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Accounting Configuration"
+msgstr "Configuration comptable"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Décoration d'exception d'activité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_state
+msgid "Activity State"
+msgstr "État de l'activité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône du type d'activité"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_all model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_all
+msgid "All Loans"
+msgstr "Tous les prêts"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "All installments paid. Loan closed."
+msgstr "Toutes les échéances sont payées. Prêt clôturé."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__amount_paid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__amount_paid model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Amount Paid"
+msgstr "Montant payé"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__amount_remaining model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__amount_remaining model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__amount_remaining
+msgid "Amount Remaining"
+msgstr "Montant restant"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Amount paid (%s) cannot exceed total due (%s) for installment #%s."
+msgstr "Le montant payé (%s) ne peut pas dépasser le total dû (%s) pour l'échéance n° %s."
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_amount_paid_non_negative
+msgid "Amount paid cannot be negative!"
+msgstr "Le montant payé ne peut pas être négatif !"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__annual model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__annual
+msgid "Annual"
+msgstr "Annuel"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_rate
+msgid "Annual Interest Rate (%)"
+msgstr "Taux d'intérêt annuel (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Annual Rate (%)"
+msgstr "Taux annuel (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__approved model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Approved"
+msgstr "Approuvé"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Are you sure you want to cancel this loan?"
+msgstr "Voulez-vous vraiment annuler ce prêt ?"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_disburse_wizard__generate_schedule
+msgid "Automatically generate the repayment schedule upon disbursement."
+msgstr "Générer automatiquement le tableau de remboursement lors du décaissement."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Balance"
+msgstr "Solde"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__loan_given_account_id
+msgid "Balance sheet account for the loan principal when giving a loan."
+msgstr "Compte de bilan pour le capital du prêt lors de l'octroi d'un prêt."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__loan_taken_account_id
+msgid "Balance sheet account for the loan principal when taking a loan."
+msgstr "Compte de bilan pour le capital du prêt lors de la souscription d'un emprunt."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__loan_account_id
+msgid "Balance-sheet account that tracks the principal outstanding."
+msgstr "Compte de bilan qui suit le capital restant dû."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Borrower"
+msgstr "Emprunteur"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_disburse_wizard__partner_id model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__partner_id model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__partner_id
+msgid "Borrower when giving a loan; Lender when taking a loan."
+msgstr "Emprunteur lors de l'octroi d'un prêt ; prêteur lors de la souscription d'un emprunt."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Borrower:"
+msgstr "Emprunteur :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__both
+msgid "Both (Giving & Taking)"
+msgstr "Les deux (octroi et emprunt)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__bullet model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__bullet
+msgid "Bullet (End of Term)"
+msgstr "In fine (à l'échéance)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__penalty_type
+msgid "Calculation Type"
+msgstr "Type de calcul"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__waive_remaining
+msgid "Cancel remaining unpaid installments without creating accounting entries."
+msgstr "Annuler les échéances impayées restantes sans créer de pièces comptables."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__cancelled
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot cancel a closed or already cancelled loan."
+msgstr "Impossible d'annuler un prêt clôturé ou déjà annulé."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot cancel loan %s: disbursement journal entry exists. Please reverse the entry first."
+msgstr "Impossible d'annuler le prêt %s : une pièce comptable de décaissement existe. Veuillez d'abord extourner la pièce."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Cannot delete installment #%s: it is already posted or paid."
+msgstr "Impossible de supprimer l'échéance n° %s : elle est déjà comptabilisée ou payée."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Cannot regenerate schedule: some installments are already paid or posted."
+msgstr "Impossible de régénérer le tableau : certaines échéances sont déjà payées ou comptabilisées."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__close_date
+msgid "Close Date"
+msgstr "Date de clôture"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Close Loan"
+msgstr "Clôturer le prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__closed model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Closed"
+msgstr "Clôturé"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Closure Details"
+msgstr "Détails de la clôture"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__notes
+msgid "Closure Notes"
+msgstr "Notes de clôture"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__code
+msgid "Code"
+msgstr "Code"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__color
+msgid "Color Index"
+msgstr "Index de couleur"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__company_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__company_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__partner_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__partner_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__partner_id
+msgid "Counterpart"
+msgstr "Contrepartie"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_type
+msgid "Create your first loan type!"
+msgstr "Créez votre premier type de prêt !"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_all
+msgid "Create your first loan!"
+msgstr "Créez votre premier prêt !"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_penalty
+msgid "Create your first penalty rule!"
+msgstr "Créez votre première règle de pénalité !"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__create_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__create_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__currency_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: cyllo_loan_management
+#: model:ir.module.category,name:cyllo_loan_management.module_category_loan_loan
+msgid "Cyllo Loan Management"
+msgstr "Gestion des prêts Cyllo"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__days_overdue model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Days Overdue"
+msgstr "Jours de retard"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Default Accounting"
+msgstr "Comptabilité par défaut"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__default_duration
+msgid "Default Duration (Months)"
+msgstr "Durée par défaut (mois)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__default_interest_rate
+msgid "Default Interest Rate (%)"
+msgstr "Taux d'intérêt par défaut (%)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_type
+msgid "Default Interest Type"
+msgstr "Type d'intérêt par défaut"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__journal_id
+msgid "Default Journal"
+msgstr "Journal par défaut"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__repayment_frequency
+msgid "Default Repayment Frequency"
+msgstr "Fréquence de remboursement par défaut"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Default Terms"
+msgstr "Conditions par défaut"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_penalty
+msgid "Define day-based penalty rules to apply automatically when repayments are overdue."
+msgstr "Définissez des règles de pénalité basées sur le nombre de jours, appliquées automatiquement en cas de retard de remboursement."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_type
+msgid "Define loan categories like Personal, Business, Vehicle, Mortgage, etc."
+msgstr "Définissez des catégories de prêts telles que personnel, professionnel, véhicule, hypothécaire, etc."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Disburse"
+msgstr "Décaisser"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+#, python-format
+msgid "Disburse Loan"
+msgstr "Décaisser le prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__disbursed
+msgid "Disbursed"
+msgstr "Décaissé"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__disbursement_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__date_start
+msgid "Disbursement Date"
+msgstr "Date de décaissement"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Disbursement Date:"
+msgstr "Date de décaissement :"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Disbursement Details"
+msgstr "Détails du décaissement"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__disburse_move_id
+msgid "Disbursement Entry"
+msgstr "Pièce de décaissement"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__journal_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__journal_id
+msgid "Disbursement Journal"
+msgstr "Journal de décaissement"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__display_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__draft model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__due_date model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Due Date"
+msgstr "Date d'échéance"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_repayment_due model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayment_due
+msgid "Due Installments"
+msgstr "Échéances dues"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Due Month"
+msgstr "Mois d'échéance"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Due This Month"
+msgstr "Dû ce mois-ci"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Due Today"
+msgstr "Dû aujourd'hui"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Due:"
+msgstr "Dû :"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Duration (M)"
+msgstr "Durée (mois)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__duration model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Duration (Months)"
+msgstr "Durée (mois)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_duration_positive
+msgid "Duration must be at least 1 month!"
+msgstr "La durée doit être d'au moins 1 mois !"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Duration:"
+msgstr "Durée :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__extra_amount
+msgid "Extra Principal Payment"
+msgstr "Versement supplémentaire sur le capital"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__extra_amount
+msgid "Extra amount paid towards principal. Will recalculate the remaining schedule."
+msgstr "Montant supplémentaire versé sur le capital. Le tableau restant sera recalculé."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__both
+msgid "Fixed + % of Due"
+msgstr "Fixe + % du montant dû"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__amount_fixed model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_penalty__penalty_type__fixed model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Fixed Amount"
+msgstr "Montant fixe"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__reducing_type__fixed_emi
+msgid "Fixed EMI"
+msgstr "Mensualité fixe"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__reducing_type__fixed_tenure
+msgid "Fixed Tenure"
+msgstr "Durée fixe"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__interest_type__flat model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__interest_type__flat
+msgid "Flat Rate"
+msgstr "Taux forfaitaire"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome, par ex. fa-tasks"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__days_from model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "From (Days)"
+msgstr "De (jours)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "General"
+msgstr "Général"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__generate_schedule
+msgid "Generate Repayment Schedule"
+msgstr "Générer le tableau de remboursement"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Generate Schedule"
+msgstr "Générer le tableau"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Generated on:"
+msgstr "Généré le :"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Giving"
+msgstr "Octroi"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__loan_direction model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__loan_direction
+msgid "Giving: we are the lender. Taking: we are the borrower."
+msgstr "Octroi : nous sommes le prêteur. Emprunt : nous sommes l'emprunteur."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Has Overdue"
+msgstr "A des retards"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__reducing_type
+msgid "How to adjust schedule when extra principal is paid."
+msgstr "Comment ajuster le tableau lorsqu'un versement supplémentaire sur le capital est effectué."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône indiquant une activité d'exception."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages requièrent votre attention."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_error model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__is_penalty_needed
+msgid "If enabled, penalty should be paid while closing loan."
+msgstr "Si activé, la pénalité doit être payée lors de la clôture du prêt."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__is_interest_needed
+msgid "If enabled, pending interest should be paid while closing loan."
+msgstr "Si activé, les intérêts en attente doivent être payés lors de la clôture du prêt."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__interest_account_id
+msgid "Income account (loan giving) or Expense account (loan taking)."
+msgstr "Compte de produits (prêt accordé) ou compte de charges (emprunt contracté)."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__name
+msgid "Installment"
+msgstr "Échéance"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Installment #%s — %s"
+msgstr "Échéance n° %s — %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__installment_count
+msgid "Installment Count"
+msgstr "Nombre d'échéances"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest"
+msgstr "Intérêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_account_id
+msgid "Interest Account"
+msgstr "Compte d'intérêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__interest_amount
+msgid "Interest Amount"
+msgstr "Montant des intérêts"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_interest_expense
+msgid "Interest Expense"
+msgstr "Charges d'intérêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_expense_account_id
+msgid "Interest Expense Account"
+msgstr "Compte de charges d'intérêts"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_interest_income
+msgid "Interest Income"
+msgstr "Produits d'intérêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__interest_income_account_id
+msgid "Interest Income Account"
+msgstr "Compte de produits d'intérêts"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest Rate:"
+msgstr "Taux d'intérêt :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__interest_type model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__interest_type
+msgid "Interest Type"
+msgstr "Type d'intérêt"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Interest Type:"
+msgstr "Type d'intérêt :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_interest_non_negative
+msgid "Interest amount cannot be negative!"
+msgstr "Le montant des intérêts ne peut pas être négatif !"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Interest expense — %s #%s"
+msgstr "Charges d'intérêts — %s n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Interest income — %s #%s"
+msgstr "Produits d'intérêts — %s n° %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_interest_rate_positive
+msgid "Interest rate cannot be negative!"
+msgstr "Le taux d'intérêt ne peut pas être négatif !"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__notes
+msgid "Internal Notes"
+msgstr "Notes internes"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Internal notes..."
+msgstr "Notes internes..."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__invoice_id
+#, python-format
+msgid "Invoice / Bill"
+msgstr "Facture / Facture fournisseur"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__invoice_ids
+msgid "Invoices / Bills"
+msgstr "Factures / Factures fournisseur"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account configured."
+msgstr "Aucun compte par défaut n'est configuré pour le journal \"%s\"."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account configured. Please configure it before disbursing."
+msgstr "Aucun compte par défaut n'est configuré pour le journal \"%s\". Veuillez le configurer avant le décaissement."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Journal \"%s\" does not have a default account. Please configure it."
+msgstr "Le journal \"%s\" n'a pas de compte par défaut. Veuillez le configurer."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__move_count model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Journal Entries"
+msgstr "Pièces comptables"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model,name:cyllo_loan_management.model_account_move model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__move_id
+#, python-format
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__write_uid model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__write_date model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__penalty_amount
+msgid "Late payment penalty applied to this installment. Auto-calculated from loan type penalty rules."
+msgstr "Pénalité de retard de paiement appliquée à cette échéance. Calculée automatiquement à partir des règles de pénalité du type de prêt."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Lender"
+msgstr "Prêteur"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Lender:"
+msgstr "Prêteur :"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Linked Repayments"
+msgstr "Remboursements liés"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_loan model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__loan_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__loan_id model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__loan_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan"
+msgstr "Prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_account_id
+msgid "Loan Account"
+msgstr "Compte de prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_close_wizard
+msgid "Loan Close / Settlement Wizard"
+msgstr "Assistant de clôture / règlement du prêt"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Loan Details"
+msgstr "Détails du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_direction model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__loan_direction model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_direction model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Loan Direction"
+msgstr "Sens du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_disburse_wizard
+msgid "Loan Disbursement Wizard"
+msgstr "Assistant de décaissement du prêt"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan Disbursement — %s"
+msgstr "Décaissement du prêt — %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan Disbursement: %s"
+msgstr "Décaissement du prêt : %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_given_account_id
+msgid "Loan Given Account"
+msgstr "Compte des prêts accordés"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan Giving"
+msgstr "Octroi de prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__giving
+msgid "Loan Giving (Lending)"
+msgstr "Octroi de prêt (prêteur)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__loan_direction__giving model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Giving (We Lend)"
+msgstr "Octroi de prêt (nous prêtons)"
+
+#. module: cyllo_loan_management
+#: model:account.journal,name:cyllo_loan_management.loan_journal
+msgid "Loan Journal"
+msgstr "Journal des prêts"
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_root
+msgid "Loan Management"
+msgstr "Gestion des prêts"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_loan_payable
+msgid "Loan Payable"
+msgstr "Emprunts à payer"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_penalty model:ir.ui.menu,name:cyllo_loan_management.menu_loan_penalty model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree
+msgid "Loan Penalties"
+msgstr "Pénalités de prêt"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Loan Penalty"
+msgstr "Pénalité de prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_penalty
+msgid "Loan Penalty Configuration"
+msgstr "Configuration des pénalités de prêt"
+
+#. module: cyllo_loan_management
+#: model:account.account,name:cyllo_loan_management.account_loan_receivable
+msgid "Loan Receivable"
+msgstr "Prêts à recevoir"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__loan_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__loan_name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__name
+msgid "Loan Reference"
+msgstr "Référence du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_repayment
+msgid "Loan Repayment Installment"
+msgstr "Échéance de remboursement du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.report,name:cyllo_loan_management.report_loan_loan_schedule_pdf model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Repayment Schedule"
+msgstr "Tableau de remboursement du prêt"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Loan Summary"
+msgstr "Résumé du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_taken_account_id
+msgid "Loan Taken Account"
+msgstr "Compte des emprunts contractés"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Loan Taking"
+msgstr "Souscription d'emprunt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__loan_direction__taking
+msgid "Loan Taking (Borrowing)"
+msgstr "Souscription d'emprunt (emprunteur)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__loan_direction__taking model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Taking (We Borrow)"
+msgstr "Souscription d'emprunt (nous empruntons)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Loan Terms"
+msgstr "Conditions du prêt"
+
+#. module: cyllo_loan_management
+#: model:ir.model,name:cyllo_loan_management.model_loan_type model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__loan_type_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Loan Type"
+msgstr "Type de prêt"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Loan Type:"
+msgstr "Type de prêt :"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_type model:ir.ui.menu,name:cyllo_loan_management.menu_loan_type model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Loan Types"
+msgstr "Types de prêt"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan approved."
+msgstr "Prêt approuvé."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan cancelled."
+msgstr "Prêt annulé."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan disbursed. Journal entry: <a href=\"#\">%s</a>"
+msgstr "Prêt décaissé. Pièce comptable : <a href=\"#\">%s</a>"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Loan must be disbursed before posting installments."
+msgstr "Le prêt doit être décaissé avant de comptabiliser les échéances."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Loan reset to draft."
+msgstr "Prêt remis en brouillon."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Loan terms and conditions..."
+msgstr "Conditions générales du prêt..."
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_type_code_company_uniq
+msgid "Loan type code must be unique per company!"
+msgstr "Le code du type de prêt doit être unique par société !"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.server,name:cyllo_loan_management.ir_cron_loan_loan_mark_overdue_ir_actions_server
+msgid "Loan: Mark Overdue Installments"
+msgstr "Prêt : marquer les échéances en retard"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__loan_count model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_main model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Loans"
+msgstr "Prêts"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_giving model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_giving
+msgid "Loans Given"
+msgstr "Prêts accordés"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_taking model:ir.ui.menu,name:cyllo_loan_management.menu_loan_loan_taking
+msgid "Loans Taken"
+msgstr "Emprunts contractés"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__account_id
+msgid "Loss account"
+msgstr "Compte de pertes"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_close_wizard__account_id
+msgid "Loss account to record pending amount in principle amount."
+msgstr "Compte de pertes pour enregistrer le montant en attente du capital."
+
+#. module: cyllo_loan_management
+#: model:res.groups,name:cyllo_loan_management.group_loan_loan_manager
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__date_end
+msgid "Maturity Date"
+msgstr "Date d'échéance finale"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Maturity Date:"
+msgstr "Date d'échéance finale :"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Maturity date must be after disbursement date."
+msgstr "La date d'échéance finale doit être postérieure à la date de décaissement."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur de livraison du message"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__monthly model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__monthly
+msgid "Monthly"
+msgstr "Mensuel"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "My Loans"
+msgstr "Mes prêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__name model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Échéance de la prochaine activité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de la prochaine activité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type de la prochaine activité"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_giving
+msgid "No loans given yet."
+msgstr "Aucun prêt accordé pour le moment."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_taking
+msgid "No loans taken yet."
+msgstr "Aucun emprunt contracté pour le moment."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "No outstanding lines found for posted installments."
+msgstr "Aucune ligne en suspens trouvée pour les échéances comptabilisées."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "No pending penalty to post for installment #%s. The full penalty amount has already been posted."
+msgstr "Aucune pénalité en attente à comptabiliser pour l'échéance n° %s. Le montant total de la pénalité a déjà été comptabilisé."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Note: This schedule uses the Flat Rate method. Interest is calculated on the original principal."
+msgstr "Remarque : ce tableau utilise la méthode du taux forfaitaire. Les intérêts sont calculés sur le capital initial."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Note: This schedule uses the Reducing Balance method. Interest is calculated on the outstanding principal."
+msgstr "Remarque : ce tableau utilise la méthode du solde dégressif. Les intérêts sont calculés sur le capital restant dû."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__notes model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Notes"
+msgstr "Notes"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de livraison"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only approved loans can be disbursed."
+msgstr "Seuls les prêts approuvés peuvent être décaissés."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only cancelled loans can be reset to draft."
+msgstr "Seuls les prêts annulés peuvent être remis en brouillon."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only draft loans can be approved."
+msgstr "Seuls les prêts en brouillon peuvent être approuvés."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only draft or cancelled loans can be deleted."
+msgstr "Seuls les prêts en brouillon ou annulés peuvent être supprimés."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Only posted or overdue installments can be paid."
+msgstr "Seules les échéances comptabilisées ou en retard peuvent être payées."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Only running loans can be closed."
+msgstr "Seuls les prêts en cours peuvent être clôturés."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Only scheduled installments can be posted."
+msgstr "Seules les échéances planifiées peuvent être comptabilisées."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_disburse_wizard_form
+msgid "Optional remarks for the chatter..."
+msgstr "Remarques facultatives pour le chatter..."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Outstanding Balance"
+msgstr "Solde restant dû"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__overdue model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Overdue"
+msgstr "En retard"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__overdue_amount
+msgid "Overdue Amount"
+msgstr "Montant en retard"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__overdue_installment_count
+msgid "Overdue Installment Count"
+msgstr "Nombre d'échéances en retard"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_repayment_overdue model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayment_overdue
+msgid "Overdue Installments"
+msgstr "Échéances en retard"
+
+#. module: cyllo_loan_management
+#: model:ir.actions.act_window,name:cyllo_loan_management.action_loan_loan_overdue
+msgid "Overdue Loans"
+msgstr "Prêts en retard"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Overdue Range"
+msgstr "Tranche de retard"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__paid model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Paid"
+msgstr "Payé"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__paid_installment_count
+msgid "Paid Installment Count"
+msgstr "Nombre d'échéances payées"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__partner_type_label
+msgid "Partner Label"
+msgstr "Libellé du partenaire"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__partner_active_loans_warning
+msgid "Partner Loan Warning"
+msgstr "Avertissement sur les prêts du partenaire"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Partner must have receivable account."
+msgstr "Le partenaire doit avoir un compte de créances."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Pay"
+msgstr "Payer"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Pay All Posted"
+msgstr "Payer toutes les échéances comptabilisées"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Pay All Posted requires at least 1 posted installment. You can register payment individually for a single installment."
+msgstr "« Payer toutes les échéances comptabilisées » nécessite au moins 1 échéance comptabilisée. Vous pouvez enregistrer le paiement individuellement pour chaque échéance."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__is_interest_needed
+msgid "Pay Interest Amount"
+msgstr "Payer le montant des intérêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__is_penalty_needed
+msgid "Pay Penalty Amount"
+msgstr "Payer le montant de la pénalité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__payment_ids
+msgid "Payment"
+msgstr "Paiement"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__payment_date
+msgid "Payment Date"
+msgstr "Date de paiement"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0 model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__payment_count model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+#, python-format
+msgid "Payments"
+msgstr "Paiements"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Penalties"
+msgstr "Pénalités"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Penalty"
+msgstr "Pénalité"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty #%s"
+msgstr "Pénalité n° %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__penalty_amount
+msgid "Penalty Amount"
+msgstr "Montant de la pénalité"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Penalty Calculation"
+msgstr "Calcul de la pénalité"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty Journal Entry"
+msgstr "Pièce comptable de pénalité"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__penalty_posted_amount
+msgid "Penalty Posted"
+msgstr "Pénalité comptabilisée"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__penalty_ids model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Penalty Rules"
+msgstr "Règles de pénalité"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty can only be posted for posted or overdue installments."
+msgstr "Une pénalité ne peut être comptabilisée que pour des échéances comptabilisées ou en retard."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty income — %s #%s"
+msgstr "Produit de pénalité — %s n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_type.py:0
+#, python-format
+msgid "Penalty rules \"%s\" (days %s–%s) and \"%s\" (days %s–%s) have overlapping day ranges. Please resolve the conflict."
+msgstr "Les règles de pénalité \"%s\" (jours %s–%s) et \"%s\" (jours %s–%s) ont des plages de jours qui se chevauchent. Veuillez résoudre le conflit."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_type__penalty_ids
+msgid "Penalty rules applied when repayments are overdue."
+msgstr "Règles de pénalité appliquées en cas de retard de remboursement."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Penalty — %s #%s"
+msgstr "Pénalité — %s n° %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__amount_percentage
+msgid "Percentage (%)"
+msgstr "Pourcentage (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Post"
+msgstr "Comptabiliser"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Post Pending Penalty"
+msgstr "Comptabiliser la pénalité en attente"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__posted
+msgid "Posted"
+msgstr "Comptabilisé"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Principal"
+msgstr "Capital"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__principal_amount model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__principal_amount model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__principal_amount
+msgid "Principal Amount"
+msgstr "Montant du capital"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Principal Amount:"
+msgstr "Montant du capital :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_repayment_principal_positive
+msgid "Principal amount cannot be negative!"
+msgstr "Le montant du capital ne peut pas être négatif !"
+
+#. module: cyllo_loan_management
+#: model:ir.model.constraint,message:cyllo_loan_management.constraint_loan_loan_principal_positive
+msgid "Principal amount must be positive!"
+msgstr "Le montant du capital doit être positif !"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Principal repayment — %s #%s"
+msgstr "Remboursement du capital — %s n° %s"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__quarterly model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__quarterly
+msgid "Quarterly"
+msgstr "Trimestriel"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_tree
+msgid "Rate (%)"
+msgstr "Taux (%)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_close_wizard_form
+msgid "Reason for closure..."
+msgstr "Motif de la clôture..."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_taking
+msgid "Record loans borrowed from banks or other lenders."
+msgstr "Enregistrez les emprunts contractés auprès de banques ou d'autres prêteurs."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.actions.act_window,help:cyllo_loan_management.action_loan_loan_giving
+msgid "Record loans you have provided to partners or employees."
+msgstr "Enregistrez les prêts que vous avez accordés à des partenaires ou à des employés."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__interest_type__reducing model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__interest_type__reducing
+msgid "Reducing Balance"
+msgstr "Solde dégressif"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__reducing_type
+msgid "Reducing Term Adjust"
+msgstr "Ajustement par réduction de durée"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Reference"
+msgstr "Référence"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0 model:ir.model,name:cyllo_loan_management.model_account_payment_register
+#, python-format
+msgid "Register Payment"
+msgstr "Enregistrer un paiement"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Register Payment for All Posted"
+msgstr "Enregistrer le paiement de toutes les échéances comptabilisées"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Remaining"
+msgstr "Restant"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_disburse_wizard__notes
+msgid "Remarks"
+msgstr "Remarques"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__repayment_frequency
+msgid "Repayment Frequency"
+msgstr "Fréquence de remboursement"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Repayment Installments"
+msgstr "Échéances de remboursement"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__repayment_ids model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayment Schedule"
+msgstr "Tableau de remboursement"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayment Summary"
+msgstr "Résumé des remboursements"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Repayment paid — %s #%s"
+msgstr "Remboursement payé — %s n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_repayment.py:0
+#, python-format
+msgid "Repayment received — %s #%s"
+msgstr "Remboursement reçu — %s n° %s"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan.py:0
+#, python-format
+msgid "Repayment schedule can only be generated for draft or approved loans."
+msgstr "Le tableau de remboursement ne peut être généré que pour les prêts en brouillon ou approuvés."
+
+#. module: cyllo_loan_management
+#: model:ir.ui.menu,name:cyllo_loan_management.menu_loan_repayments model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Repayments"
+msgstr "Remboursements"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Reset to Draft"
+msgstr "Remettre en brouillon"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__user_id model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Responsible:"
+msgstr "Responsable :"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__reversed
+msgid "Reversed"
+msgstr "Extourné"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__state__running model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Running"
+msgstr "En cours"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur de livraison du SMS"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_repayment__state__draft
+msgid "Scheduled"
+msgstr "Planifié"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Search Installments"
+msgstr "Rechercher des échéances"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Search Loans"
+msgstr "Rechercher des prêts"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_loan__repayment_frequency__semi_annual model:ir.model.fields.selection,name:cyllo_loan_management.selection__loan_type__repayment_frequency__semi_annual
+msgid "Semi-Annual"
+msgstr "Semestriel"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__sequence model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "Set to 0 for no upper limit (infinity)."
+msgstr "Définir à 0 pour aucune limite supérieure (infini)."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search
+msgid "Start Month"
+msgstr "Mois de début"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__state model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__state
+msgid "State"
+msgstr "État"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_search model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est dépassée\n"
+"Aujourd'hui : la date de l'activité est aujourd'hui\n"
+"Planifié : activités futures."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "Taking"
+msgstr "Emprunt"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_type__notes model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "Terms & Conditions"
+msgstr "Conditions générales"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_penalty.py:0
+#, python-format
+msgid "The 'From (Days)' field must be greater than 0."
+msgstr "Le champ « De (jours) » doit être supérieur à 0."
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/models/loan_penalty.py:0
+#, python-format
+msgid "The 'To (Days)' field must be greater than or equal to 'From (Days)', or 0 for infinity."
+msgstr "Le champ « À (jours) » doit être supérieur ou égal à « De (jours) », ou 0 pour l'infini."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "This will delete and regenerate the repayment schedule. Continue?"
+msgstr "Cette action supprimera et régénérera le tableau de remboursement. Continuer ?"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_penalty__days_to model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_tree model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "To (Days)"
+msgstr "À (jours)"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_tree
+msgid "Total"
+msgstr "Total"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "Total (P+I)"
+msgstr "Total (capital + intérêts)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_repayment__total_amount model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "Total Due"
+msgstr "Total dû"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__total_interest
+msgid "Total Interest"
+msgstr "Total des intérêts"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree
+msgid "Total Principal"
+msgstr "Total du capital"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_tree
+msgid "Total Remaining"
+msgstr "Total restant"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__total_repayment
+msgid "Total Repayment (P+I)"
+msgstr "Total du remboursement (capital + intérêts)"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_repayment__penalty_posted_amount
+msgid "Total penalty amount already covered by posted journal entries."
+msgstr "Montant total de la pénalité déjà couvert par des pièces comptables comptabilisées."
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type de l'activité d'exception sur l'enregistrement."
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_repayment_search
+msgid "Unpaid"
+msgstr "Impayé"
+
+#. module: cyllo_loan_management
+#: model:res.groups,name:cyllo_loan_management.group_loan_loan_user
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_close_wizard__waive_remaining
+msgid "Waive Remaining Amount"
+msgstr "Abandonner le montant restant"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,help:cyllo_loan_management.field_loan_loan__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des communications du site web"
+
+#. module: cyllo_loan_management
+#: model:ir.model.fields,field_description:cyllo_loan_management.field_loan_loan__waive_off_move_id
+msgid "Write off Entry"
+msgstr "Pièce de passage en perte"
+
+#. module: cyllo_loan_management
+#. cyllo-python
+#: code:addons/cyllo_loan_management/wizards/loan_close_wizard.py:0
+#, python-format
+msgid "You have unpaid posted repayments, either reset those entries or complete the payments to close"
+msgstr "Vous avez des remboursements comptabilisés impayés : remettez ces pièces en brouillon ou terminez les paiements pour clôturer"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_penalty_form
+msgid "e.g. 1-5 Days Late Fixed Penalty"
+msgstr "par ex. pénalité fixe pour 1 à 5 jours de retard"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_type_form
+msgid "e.g. Personal Loan"
+msgstr "par ex. prêt personnel"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.report_loan_loan_schedule_doc
+msgid "months"
+msgstr "mois"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_kanban
+msgid "overdue"
+msgstr "en retard"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid "overdue installment(s)"
+msgstr "échéance(s) en retard"
+
+#. module: cyllo_loan_management
+#: model_terms:ir.ui.view,arch_db:cyllo_loan_management.view_loan_loan_form
+msgid ""
+"—\n"
+"                        Overdue:"
+msgstr ""
+"—\n"
+"                        En retard :"

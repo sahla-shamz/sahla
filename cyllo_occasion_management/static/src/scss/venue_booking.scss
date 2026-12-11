@@ -1,0 +1,141 @@
+:root {
+    /* Primary */
+    --mauve: #7D7EAF;
+    --pink-dark: #BD85BA;
+    --pink: #F78EAD;
+    --peach: #FFA48E;
+    --orange: #FFCA71;
+    --gold: #CEA716;
+    --green: #1EC198;
+    --grey: #a0a0a0;
+    /* Light */
+    --mauve-light: #e5e5ef;
+    --pink-dark-light: #f2e7f1;
+    --pink-light: #fde8ef;
+    --peach-light: #ffede8;
+    --orange-light: #fff4e3;
+    --gold-light: #faf6e8;
+    --green-light: #e9f9f5;
+    --grey-light: #e0e0e0;
+
+    /*Lighter*/
+    --grey-lighter: #fafafa;
+    --grey-dark-lighter: #f3f3f3;
+}
+
+.bg-pink-dark-light {
+    background-color: var(--pink-dark-light);
+}
+.text-mauve {
+    color: var(--mauve);
+}
+.text-pink-dark {
+    color: var(--pink-dark);
+}
+
+.dashboard-card {
+    border-radius: 0.3rem;
+    display: flex;
+    justify-content: center;
+    padding: 1.7rem 1.5rem 1.5rem 1.5rem;
+    margin: 1rem auto;
+    height: 90px;
+}
+
+.dashboard-card__icon-container {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+
+.dashboard-card__icon-container i {
+	font-size: 20px;
+}
+
+.dashboard-card__details {
+    margin-left: 1rem;
+    max-width: 120px;
+}
+
+.dashboard-card__details h3 {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.dashboard-card__details h4 {
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: var(--grey);
+    margin-top: -5px;
+}
+
+h2.section-header {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.filter-popup {
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    min-width: 300px;
+    transition: all 0.3s ease;
+}
+
+.filter-popup .form-label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.filter-popup .form-select, .filter-popup .form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.filter-popup .btn-close:focus {
+    box-shadow: none;
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+.oh-card {
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.oh-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1) !important;
+}
+
+.clickable-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.clickable-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background-color: #f8f9fa;
+}
+
+.chart-container.card-shadow {
+    height: 100%;
+}
+
+.half_chart.chart-container.card-shadow {
+	height: 49%;
+}
+
+.chart-container h2 {
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+/* Misc */
+.card-shadow {
+    -webkit-box-shadow: 1px 3px 5px 0px rgba(222, 222, 222, 1);
+    -moz-box-shadow: 1px 3px 5px 0px rgba(222, 222, 222, 1);
+    box-shadow: 1px 3px 5px 0px rgba(222, 222, 222, 1);
+}

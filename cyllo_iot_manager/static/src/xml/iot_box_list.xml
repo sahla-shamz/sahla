@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_iot_manager.IotBoxListButtons"
+       t-inherit="web.ListView.Buttons"
+       t-inherit-mode="primary"
+       owl="1">
+        <xpath expr="//div[@t-if='props.showButtons']" position="after">
+            <button type="button" class="btn btn-secondary"
+                    t-on-click="iotScanForBoxes">
+                <i class="fa fa-wifi me-1" title="Scan"/>
+                Scan for IoT Boxes
+            </button>
+        </xpath>
+    </t>
+
+</templates>

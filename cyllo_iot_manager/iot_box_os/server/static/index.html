@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community IoT Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0c0f;
+    --bg2:       #0f1318;
+    --bg3:       #151a21;
+    --border:    #243040;
+    --border2:   #344858;
+    --accent:    #00d4ff;
+    --accent2:   #00ff88;
+    --accent3:   #ff6b35;
+    --warn:      #ffb700;
+    --danger:    #ff3b5c;
+    --text:      #e8f2ff;
+    --text2:     #9ab4cc;
+    --text3:     #5a7a94;
+    --mono:      'IBM Plex Mono', monospace;
+    --sans:      'IBM Plex Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- Scanline overlay ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ---- Top bar ---- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 56px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), transparent);
+  }
+
+  .logo-icon svg { position: relative; z-index: 1; }
+
+  .logo-text {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .logo-text span { color: var(--accent); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text2);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text3);
+    transition: background 0.3s;
+  }
+
+  .dot.online  { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); animation: pulse-dot 2s infinite; }
+  .dot.warning { background: var(--warn);    box-shadow: 0 0 8px var(--warn); }
+  .dot.offline { background: var(--danger);  box-shadow: 0 0 8px var(--danger); }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .version-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+    letter-spacing: 0.1em;
+    border: 1px solid var(--border2);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  /* ---- Layout ---- */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* ---- Sidebar ---- */
+  nav {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+
+  .nav-section {
+    margin-bottom: 24px;
+  }
+
+  .nav-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--text2);
+    text-transform: uppercase;
+    padding: 0 20px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    color: var(--text2);
+    font-size: 13px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover  { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(0,212,255,0.05); }
+
+  .nav-item svg { flex-shrink: 0; opacity: 0.7; }
+  .nav-item.active svg { opacity: 1; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .nav-badge.warn   { background: var(--warn); }
+  .nav-badge.danger { background: var(--danger); }
+
+  /* ---- Main content ---- */
+  main {
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  /* ---- Page title ---- */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .page-name {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+  }
+
+  .card-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-body { padding: 18px; }
+
+  /* ---- Stats grid ---- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .stat-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-card.blue::before   { background: var(--accent); }
+  .stat-card.green::before  { background: var(--accent2); }
+  .stat-card.orange::before { background: var(--accent3); }
+  .stat-card.yellow::before { background: var(--warn); }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-card.blue   .stat-value { color: var(--accent); }
+  .stat-card.green  .stat-value { color: var(--accent2); }
+  .stat-card.orange .stat-value { color: var(--accent3); }
+  .stat-card.yellow .stat-value { color: var(--warn); }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  /* ---- Device grid ---- */
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .device-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: slide-in 0.3s ease;
+    transition: border-color 0.2s;
+  }
+
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .device-card:hover { border-color: var(--border2); }
+
+  .device-card.connected    { border-left: 3px solid var(--accent2); }
+  .device-card.disconnected { border-left: 3px solid var(--text3); opacity: 0.6; }
+  .device-card.error        { border-left: 3px solid var(--danger); }
+
+  .device-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .device-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .device-icon.printer  { background: rgba(0,212,255,0.1);  color: var(--accent); }
+  .device-icon.scale    { background: rgba(0,255,136,0.1);  color: var(--accent2); }
+  .device-icon.scanner  { background: rgba(255,107,53,0.1); color: var(--accent3); }
+  .device-icon.display  { background: rgba(255,183,0,0.1);  color: var(--warn); }
+  .device-icon.payment  { background: rgba(255,59,92,0.1);  color: var(--danger); }
+  .device-icon.unknown  { background: rgba(107,130,153,0.1); color: var(--text2); }
+
+  .device-info { flex: 1; min-width: 0; }
+
+  .device-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+
+  .device-driver {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text2);
+    letter-spacing: 0.05em;
+  }
+
+  .device-state {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .device-state.connected    { background: rgba(0,255,136,0.12); color: var(--accent2); }
+  .device-state.disconnected { background: rgba(107,130,153,0.12); color: var(--text3); }
+  .device-state.error        { background: rgba(255,59,92,0.12); color: var(--danger); }
+
+  .device-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .meta-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 8px;
+  }
+
+  .meta-key {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .meta-val {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .last-value {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .last-value-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .last-value-data {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .last-value-data.flash {
+    animation: flash-green 0.6s ease;
+  }
+
+  @keyframes flash-green {
+    0%   { color: #fff; text-shadow: 0 0 12px var(--accent2); }
+    100% { color: var(--accent2); text-shadow: none; }
+  }
+
+  .device-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn.primary {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+  }
+
+  .btn.danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(255,59,92,0.05);
+  }
+
+  .btn.success {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(0,255,136,0.05);
+  }
+
+  /* ---- Cyllo connection panel ---- */
+  .connect-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .connect-panel h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 160px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+
+  .form-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--text2);
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--text3); }
+
+  .connect-actions { display: flex; gap: 8px; align-items: center; }
+
+  .btn-lg {
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .cyllo-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 12px;
+  }
+
+  /* ---- Log terminal ---- */
+  .terminal {
+    background: #060809;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--mono);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .terminal-dot:nth-child(1) { background: #ff5f57; }
+  .terminal-dot:nth-child(2) { background: #febc2e; }
+  .terminal-dot:nth-child(3) { background: #28c840; }
+
+  .terminal-title {
+    font-size: 10px;
+    color: var(--text2);
+    letter-spacing: 0.1em;
+    margin-left: 4px;
+  }
+
+  .terminal-body {
+    padding: 14px;
+    height: 280px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .terminal-body::-webkit-scrollbar { width: 4px; }
+  .terminal-body::-webkit-scrollbar-track { background: transparent; }
+  .terminal-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .log-line { display: flex; gap: 10px; }
+
+  .log-time { color: var(--text2); flex-shrink: 0; }
+  .log-level { flex-shrink: 0; width: 50px; }
+  .log-level.INFO  { color: var(--accent); }
+  .log-level.WARN  { color: var(--warn); }
+  .log-level.ERROR { color: var(--danger); }
+  .log-level.DEBUG { color: var(--text3); }
+  .log-msg { color: var(--text); flex: 1; word-break: break-all; }
+  .log-msg.scan { color: var(--accent2); font-weight: 500; }
+
+  /* ---- Network panel ---- */
+  .network-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .iface-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .iface-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .iface-ip {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ---- WiFi panel ---- */
+  .wifi-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  /* ---- Tabs ---- */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    padding: 10px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .tab:hover { color: var(--text2); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ---- Toasts ---- */
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 9999;
+  }
+
+  .toast {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: toast-in 0.2s ease;
+    min-width: 240px;
+    max-width: 380px;
+  }
+
+  .toast.success { border-left: 3px solid var(--accent2); }
+  .toast.error   { border-left: 3px solid var(--danger); }
+  .toast.info    { border-left: 3px solid var(--accent); }
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .wifi-form { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Utility ---- */
+  .mt-4  { margin-top: 16px; }
+  .mb-4  { margin-bottom: 16px; }
+  .flex  { display: flex; }
+  .gap-2 { gap: 8px; }
+  .ml-auto { margin-left: auto; }
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .blink { animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect x="2" y="2" width="6" height="6" rx="1" fill="#00d4ff" opacity="0.8"/>
+        <rect x="10" y="2" width="6" height="6" rx="1" fill="#00d4ff" opacity="0.4"/>
+        <rect x="2" y="10" width="6" height="6" rx="1" fill="#00d4ff" opacity="0.4"/>
+        <rect x="10" y="10" width="6" height="6" rx="1" fill="#00d4ff" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="logo-text">COMMUNITY <span>IOT</span> BOX</div>
+  </div>
+  <div class="header-right">
+    <div class="status-pill">
+      <div class="dot" id="ws-dot"></div>
+      <span id="ws-status">CONNECTING</span>
+    </div>
+    <div class="version-tag">v18.0</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <div class="nav-section">
+      <div class="nav-label">Monitor</div>
+      <div class="nav-item active" onclick="showTab('dashboard')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+        <span class="nav-badge" id="nav-device-count">0</span>
+      </div>
+      <div class="nav-item" onclick="showTab('devices')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+        Devices
+      </div>
+      <div class="nav-item" onclick="showTab('logs')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Live Logs
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Configure</div>
+      <div class="nav-item" onclick="showTab('cyllo')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Cyllo Connect
+        <span class="dot" id="cyllo-nav-dot" style="margin-left:auto;flex-shrink:0"></span>
+      </div>
+      <div class="nav-item" onclick="showTab('printer')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Printer</span>
+      </div>
+      <div class="nav-item" onclick="showTab('network')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><circle cx="5" cy="19" r="3"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="12" y1="14" x2="5" y2="19"/><line x1="12" y1="14" x2="19" y2="19"/></svg>
+        Network
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">System</div>
+      <div class="nav-item" onclick="doRestart()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        Restart Server
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD TAB -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Overview</div>
+          <div class="page-name" id="box-name">IoT Box</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn" onclick="refreshAll()">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-label">Devices</div>
+          <div class="stat-value" id="stat-devices">0</div>
+          <div class="stat-sub">connected</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Last Scan</div>
+          <div class="stat-value" id="stat-scan" style="font-size:16px;padding-top:6px">—</div>
+          <div class="stat-sub" id="stat-scan-time">no scans yet</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-label">Cyllo</div>
+          <div class="stat-value" id="stat-cyllo" style="font-size:14px;padding-top:6px">—</div>
+          <div class="stat-sub" id="stat-cyllo-db">not connected</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-label">Uptime</div>
+          <div class="stat-value" id="stat-uptime">—</div>
+          <div class="stat-sub">server uptime</div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            Connected Devices
+          </div>
+          <button class="btn" onclick="scanDevices()">Scan</button>
+        </div>
+        <div class="card-body">
+          <div class="device-grid" id="device-grid">
+            <div class="empty-state">No devices detected<br><span style="color:var(--text3);font-size:10px">Plug in USB devices and click Scan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVICES TAB -->
+    <div class="tab-content" id="tab-devices">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Hardware</div>
+          <div class="page-name">Devices</div>
+        </div>
+        <button class="btn primary" onclick="scanDevices()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Scan Devices
+        </button>
+      </div>
+      <div class="device-grid" id="device-grid-2">
+        <div class="empty-state">Loading devices...</div>
+      </div>
+    </div>
+
+    <!-- LOGS TAB -->
+    <div class="tab-content" id="tab-logs">
+      <div class="page-header">
+        <div>
+          <div class="page-title">System</div>
+          <div class="page-name">Live Logs</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn" onclick="clearLogs()">Clear</button>
+          <button class="btn" onclick="fetchLogs()">Fetch from server</button>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-title">iot-server — /tmp/iot_server.log</div>
+          <div class="ml-auto flex gap-2" style="align-items:center">
+            <div class="dot online blink" style="width:6px;height:6px"></div>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--text3)">LIVE</span>
+          </div>
+        </div>
+        <div class="terminal-body" id="log-body">
+          <div class="log-line"><span class="log-time">--:--:--</span><span class="log-level INFO">INFO</span><span class="log-msg">Connecting to IoT server...</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cyllo TAB -->
+    <div class="tab-content" id="tab-cyllo">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Integration</div>
+          <div class="page-name">Cyllo Connection</div>
+        </div>
+      </div>
+      <div class="connect-panel">
+        <h3>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          Connect to Cyllo Server
+        </h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Cyllo URL</label>
+            <input class="form-input" id="cyllo-url" placeholder="http://192.168.1.100:8018" type="url">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Database</label>
+            <input class="form-input" id="cyllo-db" placeholder="your_database">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Token</label>
+            <input class="form-input" id="cyllo-token" placeholder="paste token from Cyllo" type="password">
+          </div>
+        </div>
+        <div class="connect-actions">
+          <button id="cyllo-connect-btn" class="btn primary btn-lg" onclick="connectCyllo()">Connect</button>
+          <button class="btn danger btn-lg" onclick="disconnectCyllo()">Disconnect</button>
+        </div>
+        <div class="cyllo-status-bar" id="cyllo-status-bar">
+          <div class="dot" id="cyllo-dot"></div>
+          <span id="cyllo-status-text">Checking status...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETWORK TAB -->
+    <!-- PRINTER TAB -->
+    <div class="tab-content" id="tab-printer">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Printer</div>
+          <div class="page-name">ESC/POS Printer Connection</div>
+        </div>
+        <button class="btn" onclick="fetchPrinterConfig()">Refresh</button>
+      </div>
+
+      <!-- Current status -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Current Mode</div>
+        </div>
+        <div class="card-body">
+          <div id="printer-status" style="display:flex;align-items:center;gap:12px;padding:8px 0">
+            <div class="empty-state">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Network printer config -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Network Printer (Ethernet)</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--text3);font-size:13px;margin-bottom:16px">
+            Enter the printer's IP address to connect over Ethernet. 
+            Print a self-test page on the printer to find its IP address.
+            Leave IP empty to use USB mode.
+          </p>
+          <div class="wifi-form">
+            <div class="form-group">
+              <label class="form-label">Printer IP Address</label>
+              <input class="form-input" id="printer-ip" placeholder="e.g. 192.168.1.100">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Port</label>
+              <input class="form-input" id="printer-port" placeholder="9100" value="9100" style="width:100px">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Printer Name</label>
+              <input class="form-input" id="printer-name" placeholder="e.g. Xprinter XP-Q600">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn primary" onclick="savePrinterConfig()">
+               Save & Apply
+            </button>
+            <button class="btn" onclick="testPrinterConnection()">
+               Test Connection
+            </button>
+            <button class="btn" onclick="clearPrinterConfig()" style="color:#ff6b6b;border-color:#ff6b6b44">
+              ✕ Clear (revert to USB)
+            </button>
+          </div>
+          <div id="printer-test-result" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <!-- Test print -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Test Print</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--text3);font-size:13px;margin-bottom:12px">
+            Send a test page to confirm the printer is printing correctly.
+          </p>
+          <button class="btn primary" onclick="sendTestPrint()"> Print Test Page</button>
+          <div id="printer-print-result" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-network">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Network</div>
+          <div class="page-name">Interfaces & Wi-Fi</div>
+        </div>
+        <button class="btn" onclick="fetchNetwork()">Refresh</button>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Network Interfaces</div>
+        </div>
+        <div class="card-body">
+          <div class="network-grid" id="network-grid">
+            <div class="empty-state">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Wi-Fi Configuration</div>
+        </div>
+        <div class="card-body">
+          <div class="wifi-form">
+            <div class="form-group">
+              <label class="form-label">SSID</label>
+              <input class="form-input" id="wifi-ssid" placeholder="Network name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input class="form-input" id="wifi-pass" type="password" placeholder="Password">
+            </div>
+            <div class="form-group">
+              <label class="form-label">&nbsp;</label>
+              <button class="btn primary" onclick="connectWifi()" style="height:36px">Connect</button>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button class="btn" onclick="scanWifi()">Scan Networks</button>
+            <div id="wifi-scan-result" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+// ---- State ----
+let ws = null;
+let devices = {};
+let logs = [];
+let startTime = Date.now();
+let lastScan = null;
+
+// ---- WebSocket ----
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/websocket`);
+
+  ws.onopen = () => {
+    setWsStatus('online', 'ONLINE');
+    addLog('INFO', 'WebSocket connected to IoT server');
+    fetchStatus();
+    fetchDevices();
+    fetchCylloStatus();
+    fetchNetwork();
+  };
+
+  ws.onmessage = (e) => {
+    try {
+      const msg = JSON.parse(e.data);
+      handleWsMessage(msg);
+    } catch {}
+  };
+
+  ws.onclose = () => {
+    setWsStatus('offline', 'OFFLINE');
+    addLog('WARN', 'WebSocket disconnected — reconnecting in 3s...');
+    setTimeout(connectWS, 3000);
+  };
+
+  ws.onerror = () => {
+    setWsStatus('warning', 'ERROR');
+  };
+}
+
+function handleWsMessage(msg) {
+  if (msg.type === 'connection_success') {
+    const devList = msg.devices || [];
+    devices = {};
+    devList.forEach(d => { devices[d.identifier] = d; });
+    renderDevices();
+    document.getElementById('nav-device-count').textContent = devList.filter(d => d.connected).length;
+  } else if (msg.type === 'device_connected') {
+    devices[msg.device.identifier] = msg.device;
+    renderDevices();
+    toast('info', `Device connected: ${msg.device.name}`);
+    document.getElementById('nav-device-count').textContent =
+      Object.values(devices).filter(d => d.connected).length;
+  } else if (msg.type === 'device_disconnected') {
+    if (devices[msg.identifier]) {
+      devices[msg.identifier].connected = false;
+      renderDevices();
+      toast('error', `Device disconnected: ${msg.identifier}`);
+    }
+  } else if (msg.type === 'action_executed' && msg.action === 'barcode_scanned') {
+    const val = msg.result?.value || msg.result?.barcode || '';
+    if (val) {
+      lastScan = { value: val, time: new Date() };
+      document.getElementById('stat-scan').textContent = val;
+      document.getElementById('stat-scan-time').textContent = 'just now';
+      addLog('INFO', `BARCODE SCANNED: ${val}`, 'scan');
+      toast('success', `Barcode: ${val}`);
+    }
+  }
+}
+
+function setWsStatus(state, label) {
+  const dot = document.getElementById('ws-dot');
+  const txt = document.getElementById('ws-status');
+  dot.className = `dot ${state}`;
+  txt.textContent = label;
+}
+
+// ---- API calls ----
+async function api(method, path, body) {
+  const opts = {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const r = await fetch(path, opts);
+    return await r.json();
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+async function fetchStatus() {
+  const data = await api('GET', '/');
+  if (data.name) {
+    document.getElementById('box-name').textContent = data.name;
+    document.title = `${data.name} — IoT Box`;
+  }
+}
+
+async function fetchDevices() {
+  const data = await api('GET', '/hw_drivers/list_devices');
+  if (data && typeof data === 'object') {
+    devices = {};
+    const list = Array.isArray(data) ? data : Object.values(data);
+    list.forEach(d => { devices[d.identifier] = d; });
+    renderDevices();
+    const connected = list.filter(d => d.connected).length;
+    document.getElementById('stat-devices').textContent = connected;
+    document.getElementById('nav-device-count').textContent = connected;
+  }
+}
+
+async function scanDevices() {
+  toast('info', 'Scanning for devices...');
+  await fetchDevices();
+  toast('success', `Found ${Object.keys(devices).length} device(s)`);
+}
+
+async function fetchCylloStatus() {
+  const data = await api('GET', '/cyllo/status');
+  const dot    = document.getElementById('cyllo-dot');
+  const txt    = document.getElementById('cyllo-status-text');
+  const navDot = document.getElementById('cyllo-nav-dot');
+  const statEl = document.getElementById('stat-cyllo');
+  const dbEl   = document.getElementById('stat-cyllo-db');
+  const btn    = document.getElementById('cyllo-connect-btn');
+
+  if (data.connected) {
+    dot.className    = 'dot online';
+    navDot.className = 'dot online';
+    txt.textContent  = `Connected to ${data.url}`;
+    statEl.textContent = 'LIVE';
+    dbEl.textContent   = data.db || 'connected';
+    if (btn) { btn.textContent = 'Reconnect'; btn.disabled = false; }
+    // Fill in form fields so user can see current config
+    if (data.url) document.getElementById('cyllo-url').value = data.url;
+    if (data.db)  document.getElementById('cyllo-db').value  = data.db;
+  } else {
+    dot.className    = 'dot offline';
+    navDot.className = 'dot offline';
+    txt.textContent  = data.url ? `Disconnected (was: ${data.url})` : 'Not connected to Cyllo';
+    statEl.textContent = 'OFF';
+    dbEl.textContent   = 'not connected';
+    if (btn) { btn.textContent = 'Connect'; btn.disabled = false; }
+    if (data.url) document.getElementById('cyllo-url').value = data.url;
+    if (data.db)  document.getElementById('cyllo-db').value  = data.db;
+  }
+}
+
+async function connectCyllo() {
+  const url   = document.getElementById('cyllo-url').value.trim();
+  const db    = document.getElementById('cyllo-db').value.trim();
+  const token = document.getElementById('cyllo-token').value.trim();
+  if (!url || !token) { toast('error', 'URL and token are required'); return; }
+
+  const btn = document.getElementById('cyllo-connect-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Connecting...'; }
+
+  // Set the dot to warning (connecting) immediately
+  document.getElementById('cyllo-dot').className    = 'dot warning';
+  document.getElementById('cyllo-nav-dot').className = 'dot warning';
+  document.getElementById('cyllo-status-text').textContent = 'Connecting...';
+
+  // /cyllo/connect saves credentials and fires handshake in background
+  const r = await api('POST', '/cyllo/connect', { url, db, token });
+  if (r.status !== 'ok') {
+    toast('error', r.message || 'Request failed');
+    if (btn) { btn.disabled = false; btn.textContent = 'Connect'; }
+    return;
+  }
+
+  // Poll status every 1.5s for up to 12s waiting for handshake to complete
+  let attempts = 0;
+  const poll = setInterval(async () => {
+    attempts++;
+    const status = await api('GET', '/cyllo/status');
+    if (status.connected) {
+      clearInterval(poll);
+      toast('success', `Connected to Cyllo at ${status.url}`);
+      fetchCylloStatus();
+    } else if (attempts >= 8) {
+      clearInterval(poll);
+      toast('error', 'Could not connect to Cyllo — check URL, DB name and token');
+      fetchCylloStatus();
+    }
+  }, 1500);
+}
+
+async function disconnectCyllo() {
+  await api('POST', '/cyllo/disconnect');
+  toast('info', 'Disconnected from Cyllo');
+  fetchCylloStatus();
+}
+
+// ── Printer config ────────────────────────────────────────────────────────────
+async function fetchPrinterConfig() {
+  const data = await api('GET', '/printer/config');
+  const el   = document.getElementById('printer-status');
+  if (!el) return;
+  if (data.mode === 'network') {
+    el.innerHTML = `
+      <span style="width:10px;height:10px;border-radius:50%;background:#00d4ff;display:inline-block"></span>
+      <span style="color:var(--text)"><strong>Network Mode</strong> — ${data.host}:${data.port}</span>
+      <span style="color:var(--text3);font-size:12px">${data.name || ''}</span>`;
+    document.getElementById('printer-ip').value   = data.host  || '';
+    document.getElementById('printer-port').value = data.port  || 9100;
+    document.getElementById('printer-name').value = data.name  || '';
+  } else {
+    el.innerHTML = `
+      <span style="width:10px;height:10px;border-radius:50%;background:#888;display:inline-block"></span>
+      <span style="color:var(--text)"><strong>USB Mode</strong> — printer connected via USB cable</span>`;
+    document.getElementById('printer-ip').value   = '';
+    document.getElementById('printer-port').value = 9100;
+    document.getElementById('printer-name').value = '';
+  }
+}
+
+async function savePrinterConfig() {
+  const host = document.getElementById('printer-ip').value.trim();
+  const port = parseInt(document.getElementById('printer-port').value) || 9100;
+  const name = document.getElementById('printer-name').value.trim() || 'Network Printer';
+  const res  = document.getElementById('printer-test-result');
+
+  if (!host) { toast('error', 'Enter a printer IP address'); return; }
+
+  res.innerHTML = '<span style="color:var(--text3)">Saving...</span>';
+  const r = await api('POST', '/printer/config', { host, port, name });
+  if (r.status === 'ok') {
+    toast('success', `Printer config saved — ${host}:${port}`);
+    res.innerHTML = `<span style="color:#00d4ff">✓ Saved. Restart the IoT server to apply.</span>
+      <button class="btn primary" style="margin-left:12px;padding:4px 12px;font-size:12px"
+        onclick="doRestart()">Restart Now</button>`;
+    fetchPrinterConfig();
+  } else {
+    toast('error', r.error || 'Save failed');
+    res.innerHTML = `<span style="color:#ff6b6b">✗ ${r.error || 'Save failed'}</span>`;
+  }
+}
+
+async function testPrinterConnection() {
+  const host = document.getElementById('printer-ip').value.trim();
+  const port = parseInt(document.getElementById('printer-port').value) || 9100;
+  const res  = document.getElementById('printer-test-result');
+  if (!host) { toast('error', 'Enter a printer IP address first'); return; }
+  res.innerHTML = '<span style="color:var(--text3)">Testing connection to ' + host + ':' + port + '...</span>';
+  // Save temporarily and test
+  const r = await api('POST', '/printer/config', { host, port, name: document.getElementById('printer-name').value || 'Test' });
+  if (r.status === 'ok') {
+    // Try a status check
+    const devs = await api('GET', '/hw_drivers/list_devices');
+    const netPrinter = Object.values(devs || {}).find(d => d.connection_type === 'network' && d.device_type === 'printer');
+    if (netPrinter) {
+      res.innerHTML = `<span style="color:#00ff88">✓ Printer found at ${host}:${port} — ready to print</span>`;
+      toast('success', 'Printer reachable');
+    } else {
+      res.innerHTML = `<span style="color:#ffaa00"> Config saved but printer not detected yet — try restarting the IoT server</span>`;
+    }
+  } else {
+    res.innerHTML = `<span style="color:#ff6b6b">✗ Could not reach printer at ${host}:${port}</span>`;
+  }
+}
+
+async function clearPrinterConfig() {
+  if (!confirm('Revert to USB mode? This clears the network printer config.')) return;
+  const r = await api('POST', '/printer/config', {});
+  if (r.status === 'ok') {
+    toast('success', 'Reverted to USB mode');
+    document.getElementById('printer-ip').value   = '';
+    document.getElementById('printer-name').value = '';
+    document.getElementById('printer-test-result').innerHTML = '';
+    fetchPrinterConfig();
+  }
+}
+
+async function sendTestPrint() {
+  const res  = document.getElementById('printer-print-result');
+  const devs = await api('GET', '/hw_drivers/list_devices');
+  const printer = Object.entries(devs || {}).find(([, d]) => d.device_type === 'printer');
+  if (!printer) {
+    res.innerHTML = '<span style="color:#ff6b6b">✗ No printer connected</span>';
+    toast('error', 'No printer found'); return;
+  }
+  res.innerHTML = '<span style="color:var(--text3)">Sending test page...</span>';
+  const r = await api('POST', '/hw_drivers/action', {
+    device_identifier: printer[0], action: 'test_print', data: {}
+  });
+  if (r.status === 'ok') {
+    res.innerHTML = '<span style="color:#00ff88">✓ Test page sent — check the printer</span>';
+    toast('success', 'Test print sent');
+  } else {
+    res.innerHTML = `<span style="color:#ff6b6b">✗ ${r.message || 'Print failed'}</span>`;
+    toast('error', r.message || 'Print failed');
+  }
+}
+
+async function fetchNetwork() {
+  const data = await api('GET', '/network/info');
+  const grid = document.getElementById('network-grid');
+  if (!data.interfaces) { grid.innerHTML = '<div class="empty-state">No network data</div>'; return; }
+  grid.innerHTML = '';
+  Object.entries(data.interfaces).forEach(([iface, ip]) => {
+    grid.innerHTML += `
+      <div class="iface-card">
+        <div class="iface-name">${iface}</div>
+        <div class="iface-ip">${ip}</div>
+      </div>`;
+  });
+  if (!Object.keys(data.interfaces).length) {
+    grid.innerHTML = '<div class="empty-state">No active interfaces</div>';
+  }
+}
+
+async function connectWifi() {
+  const ssid = document.getElementById('wifi-ssid').value.trim();
+  const pass  = document.getElementById('wifi-pass').value;
+  if (!ssid) { toast('error', 'SSID required'); return; }
+  toast('info', `Connecting to ${ssid}...`);
+  const r = await api('POST', '/network/wifi', { ssid, password: pass });
+  if (r.status === 'ok') {
+    toast('success', `Connected to ${ssid}`);
+    setTimeout(fetchNetwork, 2000);
+  } else {
+    toast('error', r.message || 'Wi-Fi connection failed');
+  }
+}
+
+async function scanWifi() {
+  toast('info', 'Scanning Wi-Fi networks...');
+  const networks = await api('GET', '/network/wifi_scan');
+  const el = document.getElementById('wifi-scan-result');
+  if (!Array.isArray(networks) || !networks.length) {
+    el.innerHTML = '<div style="font-family:var(--mono);font-size:11px;color:var(--text3)">No networks found</div>';
+    return;
+  }
+  el.innerHTML = networks.map(n => `
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);cursor:pointer"
+         onclick="document.getElementById('wifi-ssid').value='${n.ssid}'">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--text);flex:1">${n.ssid}</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${n.signal}%</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--accent3)">${n.security || 'open'}</span>
+    </div>`).join('');
+}
+
+async function fetchLogs() {
+  const text = await fetch('/logs?lines=200').then(r => r.text()).catch(() => '');
+  const body = document.getElementById('log-body');
+  const lines = text.split('\n').filter(Boolean);
+  body.innerHTML = '';
+  lines.forEach(line => {
+    const level = line.includes('[ERROR]') ? 'ERROR'
+                : line.includes('[WARNING]') || line.includes('[WARN]') ? 'WARN'
+                : line.includes('[DEBUG]') ? 'DEBUG' : 'INFO';
+    const isScan = line.includes('BARCODE') || line.includes('scanned');
+    const time = line.match(/\d{2}:\d{2}:\d{2}/)?.[0] || '--:--:--';
+    body.innerHTML += `<div class="log-line">
+      <span class="log-time">${time}</span>
+      <span class="log-level ${level}">${level}</span>
+      <span class="log-msg${isScan ? ' scan' : ''}">${escHtml(line.substring(24))}</span>
+    </div>`;
+  });
+  body.scrollTop = body.scrollHeight;
+}
+
+async function doRestart() {
+  if (!confirm('Restart the IoT server process?')) return;
+  toast('info', 'Restarting server...');
+  await api('POST', '/system/restart');
+  setTimeout(() => { location.reload(); }, 3000);
+}
+
+function clearLogs() {
+  document.getElementById('log-body').innerHTML = '';
+  logs = [];
+}
+
+// ---- Render devices ----
+const ICONS = {
+  printer: '', scale: '', scanner: '', display: '',
+  payment: '', unknown: '',
+};
+
+function renderDevices() {
+  const list = Object.values(devices);
+  ['device-grid', 'device-grid-2'].forEach(id => {
+    const grid = document.getElementById(id);
+    if (!grid) return;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">No devices detected<br><span style="font-size:10px;color:var(--text3)">Plug in USB devices and click Scan</span></div>';
+      return;
+    }
+    grid.innerHTML = list.map(d => deviceCard(d)).join('');
+  });
+  const connected = list.filter(d => d.connected).length;
+  document.getElementById('stat-devices').textContent = connected;
+  document.getElementById('nav-device-count').textContent = connected;
+}
+
+function deviceCard(d) {
+  const icon = ICONS[d.type] || ICONS.unknown;
+  const state = d.connected ? 'connected' : 'disconnected';
+  const actions = (d.supported_actions || []);
+  const lastVal = d.last_value || '';
+
+  const actionBtns = actions.map(a => {
+    const label = a.replace(/_/g,' ').replace(/\b\w/g, c=>c.toUpperCase());
+    return `<button class="btn" onclick="execAction('${d.identifier}','${a}')">${label}</button>`;
+  }).join('');
+
+  return `
+  <div class="device-card ${state}" id="dev-${d.identifier.replace(/[^a-z0-9]/gi,'_')}">
+    <div class="device-header">
+      <div class="device-icon ${d.type}">${icon}</div>
+      <div class="device-info">
+        <div class="device-name">${escHtml(d.name)}</div>
+        <div class="device-driver">${d.driver || d.type}</div>
+      </div>
+      <div class="device-state ${state}">${state.toUpperCase()}</div>
+    </div>
+    <div class="device-meta">
+      <div class="meta-item">
+        <div class="meta-key">Type</div>
+        <div class="meta-val">${d.type}</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-key">Connection</div>
+        <div class="meta-val">${d.connection_type || '—'}</div>
+      </div>
+    </div>
+    ${lastVal ? `
+    <div class="last-value" id="lv-${d.identifier.replace(/[^a-z0-9]/gi,'_')}">
+      <span class="last-value-label">Last</span>
+      <span class="last-value-data">${escHtml(lastVal)}</span>
+    </div>` : ''}
+    <div class="device-actions">${actionBtns}</div>
+  </div>`;
+}
+
+async function execAction(deviceId, action) {
+  const r = await api('POST', '/hw_drivers/action', {
+    device_identifier: deviceId,
+    action: action,
+    data: {},
+  });
+  if (r.status === 'ok') {
+    toast('success', `${action}: ${JSON.stringify(r.value || r.display || r.message || 'ok')}`);
+    // Update last value if applicable
+    const val = r.value || r.display;
+    if (val) {
+      const safeId = deviceId.replace(/[^a-z0-9]/gi,'_');
+      const el = document.getElementById(`lv-${safeId}`);
+      if (el) {
+        const span = el.querySelector('.last-value-data');
+        span.textContent = val;
+        span.classList.remove('flash');
+        void span.offsetWidth;
+        span.classList.add('flash');
+      }
+    }
+  } else {
+    toast('error', r.message || 'Action failed');
+  }
+  addLog('INFO', `Action '${action}' on ${deviceId}: ${JSON.stringify(r)}`);
+}
+
+// ---- Tabs ----
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(`tab-${name}`).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'logs') fetchLogs();
+  if (name === 'network') fetchNetwork();
+  if (name === 'cyllo') fetchCylloStatus();
+  if (name === 'devices') fetchDevices();
+  if (name === 'printer') fetchPrinterConfig();
+}
+
+// ---- Logs ----
+function addLog(level, msg, cls = '') {
+  const body = document.getElementById('log-body');
+  const now = new Date().toTimeString().slice(0, 8);
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  line.innerHTML = `
+    <span class="log-time">${now}</span>
+    <span class="log-level ${level}">${level}</span>
+    <span class="log-msg ${cls}">${escHtml(msg)}</span>`;
+  body.appendChild(line);
+  body.scrollTop = body.scrollHeight;
+  // Keep max 500 lines
+  while (body.children.length > 500) body.removeChild(body.firstChild);
+}
+
+// ---- Toast ----
+function toast(type, msg) {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const icons = { success:'✓', error:'✕', info:'ℹ' };
+  el.innerHTML = `<span style="color:${type==='success'?'var(--accent2)':type==='error'?'var(--danger)':'var(--accent)'}">${icons[type]||'•'}</span> ${escHtml(msg)}`;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// ---- Uptime counter ----
+setInterval(() => {
+  const s = Math.floor((Date.now() - startTime) / 1000);
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  document.getElementById('stat-uptime').textContent =
+    h > 0 ? `${h}h${m}m` : m > 0 ? `${m}m${sec}s` : `${sec}s`;
+}, 1000);
+
+// ---- Periodic refresh ----
+setInterval(fetchCylloStatus, 30000);
+setInterval(fetchDevices, 15000);
+
+function refreshAll() {
+  fetchStatus();
+  fetchDevices();
+  fetchCylloStatus();
+  fetchNetwork();
+  toast('info', 'Refreshed');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ---- Boot ----
+connectWS();
+</script>
+</body>
+</html>

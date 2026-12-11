@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.space.reservation.management</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="15"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <div class="app_settings_block" data-string="Pricing"
+                     string="Venue Booking"
+                     data-key="venue_booking_management">
+                    <h2>Pricing</h2>
+                    <div class="row mt16 o_settings_container"
+                         id="distance_amount">
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <setting string="Extra amount" help="Add Extra Amount to Venue Booking.">
+                                <field name="is_extra"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="extra_amount" invisible="not is_extra" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"
+                                 />
+                            </setting>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="fleet_integration">
+                            <setting
+                                string="Fleet Integration"
+                                help="Integrate Fleet management with occasions">
+                                <field name="is_fleet_integrated"/>
+                            </setting>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_action"
+            model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' :
+            'venue_booking_management','bin_size': False}
+        </field>
+    </record>
+    <!--    Menu used in the Config Settings-->
+    <menuitem id="res_config_settings_menu_action" name="Settings"
+              parent="venue_booking_management_configuration_menu"
+              sequence="0"
+              action="res_config_settings_action"
+              groups="cyllo_occasion_management.occasion_management_group_venue_manager"/>
+</odoo>

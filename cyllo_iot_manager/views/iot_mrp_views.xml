@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Push to Display button on Manufacturing Order form (stat button) -->
+    <record id="view_mrp_production_iot_button" model="ir.ui.view">
+        <field name="name">mrp.production.iot.display</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_push_to_iot_display"
+                        string="Push to Display"
+                        class="oe_stat_button"
+                        icon="fa-tv"
+                        invisible="state in ('done','cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Push to IoT Display — Action menu on Work Order list and form -->
+    <record id="action_mrp_workorder_push_display" model="ir.actions.server">
+        <field name="name">Push to IoT Display</field>
+        <field name="model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="binding_view_types">tree,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_push_to_iot_display()
+        </field>
+    </record>
+
+</odoo>

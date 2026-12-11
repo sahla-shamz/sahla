@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tour Package Preset Form / Tree sub-view (used inside package form) -->
+    <record id="view_tour_package_preset_form" model="ir.ui.view">
+        <field name="name">tour.package.preset.form</field>
+        <field name="model">tour.package.preset</field>
+        <field name="arch" type="xml">
+            <form string="Customization Preset">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="package_id"/>
+                            <field name="badge_color"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="extra_price" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Short label shown below the preset button…"/>
+                    </group>
+                    <notebook>
+                        <page string="Included Choices" name="lines">
+                            <field name="line_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Standalone preset list / action (for navigation if needed) -->
+    <record id="action_tour_package_preset" model="ir.actions.act_window">
+        <field name="name">Package Presets</field>
+        <field name="res_model">tour.package.preset</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

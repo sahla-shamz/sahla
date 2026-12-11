@@ -1,0 +1,706 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_linkedin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-30 08:42+0000\n"
+"PO-Revision-Date: 2026-10-30 08:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__one_day
+msgid "1 Day"
+msgstr "1 dan"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__fourteen_days
+msgid "14 Days"
+msgstr "14 dana"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__three_days
+msgid "3 Days"
+msgstr "3 dana"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__seven_days
+msgid "7 Days"
+msgstr "7 dana"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access Token"
+msgstr "Pristupni token"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access token for your linkedin app"
+msgstr "Pristupni token za vašu LinkedIn aplikaciju"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Account Information"
+msgstr "Podaci o računu"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "Action Needed"
+msgstr "Potrebna radnja"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__active
+msgid "Active"
+msgstr "Aktivan"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_ids
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Oznaka iznimke aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_state
+msgid "Activity State"
+msgstr "Status aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikona vrste aktivnosti"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Ask a question..."
+msgstr "Postavite pitanje..."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_attachment_count
+msgid "Attachment Count"
+msgstr "Broj privitaka"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_id
+msgid "Client ID"
+msgstr "ID klijenta"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Client Secret"
+msgstr "Tajni ključ klijenta"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Connect LinkedIn"
+msgstr "Poveži LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__connected
+msgid "Connected"
+msgstr "Povezano"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_uid
+msgid "Created by"
+msgstr "Kreirao"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_date
+msgid "Created on"
+msgstr "Kreirano"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Disconnect"
+msgstr "Prekini vezu"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__display_name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__display_name
+msgid "Display Name"
+msgstr "Naziv za prikaz"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to connect to LinkedIn: %s"
+msgstr "Povezivanje s LinkedInom nije uspjelo: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to fetch user info: %s"
+msgstr "Dohvaćanje podataka o korisniku nije uspjelo: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to obtain access token. Response: %s"
+msgstr "Nije moguće dobiti pristupni token. Odgovor: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid ""
+"Failed to post to LinkedIn (%s).\n"
+"URN used: %s\n"
+"Error: %s\n"
+"\n"
+"TIP: If this is an organization page, ensure you have the 'w_organization_social' permission."
+msgstr ""
+"Objavljivanje na LinkedInu nije uspjelo (%s).\n"
+"Korišteni URN: %s\n"
+"Pogreška: %s\n"
+"\n"
+"SAVJET: Ako se radi o stranici organizacije, provjerite imate li dopuštenje 'w_organization_social'."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Fetch Feeds"
+msgstr "Dohvati feedove"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_follower_ids
+msgid "Followers"
+msgstr "Pratitelji"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pratitelji (partneri)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome ikona npr. fa-tasks"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__has_message
+msgid "Has Message"
+msgstr "Ima poruku"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__id
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona za označavanje iznimne aktivnosti."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ako je označeno, nove poruke zahtijevaju vašu pažnju."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ako je označeno, neke poruke imaju pogrešku u dostavi."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__image
+msgid "Image"
+msgstr "Slika"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__inactive
+msgid "Inactive"
+msgstr "Neaktivan"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Info"
+msgstr "Informacija"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__is_default
+msgid "Is Default"
+msgstr "Zadano"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_is_follower
+msgid "Is Follower"
+msgstr "Je pratitelj"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last Orgs Sync"
+msgstr "Zadnja sinkronizacija organizacija"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_uid
+msgid "Last Updated by"
+msgstr "Zadnje ažurirao"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_date
+msgid "Last Updated on"
+msgstr "Zadnje ažurirano"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last time organizations were synced from LinkedIn"
+msgstr "Zadnje vrijeme sinkronizacije organizacija s LinkedIna"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid ""
+"LinkedIn Access Credentials are empty!\n"
+"Please fill them in the Auth Provider form."
+msgstr ""
+"Vjerodajnice za pristup LinkedInu su prazne!\n"
+"Molimo ispunite ih u obrascu davatelja autentifikacije."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__account_id
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "LinkedIn Account"
+msgstr "LinkedIn račun"
+
+#. module: cyllo_linkedin
+#: model:ir.actions.act_window,name:cyllo_linkedin.action_linkedin_account
+#: model:ir.ui.menu,name:cyllo_linkedin.menu_linkedin_accounts
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_tree
+msgid "LinkedIn Accounts"
+msgstr "LinkedIn računi"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "LinkedIn Content Type"
+msgstr "Vrsta LinkedIn sadržaja"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_organization
+msgid "LinkedIn Organization"
+msgstr "LinkedIn organizacija"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+msgid "LinkedIn Organization Logo URL"
+msgstr "URL logotipa LinkedIn organizacije"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "LinkedIn Pages"
+msgstr "LinkedIn stranice"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid "LinkedIn Pages Already Posted"
+msgstr "Već objavljene LinkedIn stranice"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid ""
+"LinkedIn Provider credentials are missing. Please fill in the Client ID and "
+"Client Secret in the OAuth Provider settings."
+msgstr ""
+"Vjerodajnice LinkedIn davatelja usluge nedostaju. Molimo unesite ID klijenta"
+" i tajni ključ klijenta u postavkama OAuth davatelja usluge."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "LinkedIn URN, e.g. urn:li:organization:123 or urn:li:person:456"
+msgstr "LinkedIn URN, npr. urn:li:organization:123 ili urn:li:person:456"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "LinkedIn organization logo URL"
+msgstr "URL logotipa LinkedIn organizacije"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "LinkedIn organization pages linked to this account."
+msgstr "LinkedIn stranice organizacije povezane s ovim računom."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid "Linkedin Post Urn"
+msgstr "URN LinkedIn objave"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "Logo URL"
+msgstr "URL logotipa"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Managed Organizations"
+msgstr "Upravljane organizacije"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error
+msgid "Message Delivery error"
+msgstr "Pogreška u dostavi poruke"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_ids
+msgid "Messages"
+msgstr "Poruke"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Moj rok za aktivnost"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__name
+msgid "Name"
+msgstr "Naziv"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sljedeći kalendarski događaj aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Rok sljedeće aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sažetak sljedeće aktivnosti"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_id
+msgid "Next Activity Type"
+msgstr "Vrsta sljedeće aktivnosti"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "No LinkedIn organizations found to sync."
+msgstr "Nisu pronađene LinkedIn organizacije za sinkronizaciju."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__not_connected
+msgid "Not Connected"
+msgstr "Nije povezano"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Broj radnji"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of errors"
+msgstr "Broj pogrešaka"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Broj poruka koje zahtijevaju radnju"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Broj poruka s pogreškom u dostavi"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "OAuth App Credentials"
+msgstr "Vjerodajnice OAuth aplikacije"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_provider_id
+msgid "OAuth Provider"
+msgstr "OAuth davatelj usluge"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_auth_oauth_provider
+msgid "OAuth2 provider"
+msgstr "OAuth2 davatelj usluge"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid "Oauth Nonce"
+msgstr "OAuth jednokratni token (Nonce)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid ""
+"One-time random token proving the OAuth callback for this account was "
+"actually triggered by us - the old 'smm_<account_id>' state was just the "
+"account id with a prefix, letting any logged-in user rebind any account's "
+"LinkedIn identity by guessing its id (the callback writes via sudo(), "
+"bypassing normal ACLs). Cleared once consumed."
+msgstr ""
+"Jednokratni nasumični token koji dokazuje da smo povratni poziv OAuth-a za "
+"ovaj račun stvarno pokrenuli mi - staro stanje 'smm_<account_id>' bilo je "
+"samo ID računa s prefiksom, što je omogućavalo svakom prijavljenom korisniku"
+" ponovno povezivanje LinkedIn identiteta bilo kojeg računa pogađanjem "
+"njegovog ID-a (povratni poziv piše putem sudo(), zaobilazeći uobičajene ACL-"
+"ove). Briše se nakon upotrebe."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Only need LinkedIn, Twitter etc.."
+msgstr "Potrebno samo za LinkedIn, Twitter itd."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_1
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 1"
+msgstr "Opcija 1"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_2
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 2"
+msgstr "Opcija 2"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_3
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 3 (optional)"
+msgstr "Opcija 3 (neobavezno)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_4
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 4 (optional)"
+msgstr "Opcija 4 (neobavezno)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__username
+msgid "Optional. Enter to autofill LinkedIn login page."
+msgstr ""
+"Neobavezno. Unesite za automatsko popunjavanje LinkedIn stranice za prijavu."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__organization
+msgid "Organization"
+msgstr "Organizacija"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "Organization Pages"
+msgstr "Stranice organizacije"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__person
+msgid "Person"
+msgstr "Osoba"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Please connect to LinkedIn first."
+msgstr "Najprije se povežite s LinkedInom."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__poll
+msgid "Poll"
+msgstr "Anketa"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_duration
+msgid "Poll Duration"
+msgstr "Trajanje ankete"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Poll Question"
+msgstr "Pitanje ankete"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Question for the LinkedIn poll."
+msgstr "Pitanje za LinkedIn anketu."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__company_id
+msgid "Related Company"
+msgstr "Povezana tvrtka"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_user_id
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Pogreška u dostavi SMS-a"
+
+#. module: cyllo_linkedin
+#: model:auth.oauth.provider,body:cyllo_linkedin.provider_linkedin
+msgid "Share post with LinkedIn"
+msgstr "Podijeli objavu na LinkedInu"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_account
+msgid "Social Media LinkedIn Account"
+msgstr "LinkedIn račun društvenih mreža"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_post
+msgid "Social Media Post"
+msgstr "Objava na društvenim mrežama"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_snapshot
+msgid "Social Media Snapshot"
+msgstr "Snimak društvenih mreža"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_stream_column
+msgid "Social Stream Column"
+msgstr "Stupac društvenog toka"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "Specific LinkedIn organization pages to post to."
+msgstr "Određene LinkedIn stranice organizacije za objavljivanje."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__state
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__state
+msgid "State"
+msgstr "Status"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status na temelju aktivnosti\n"
+"Kasni: Rok je već prošao\n"
+"Danas: Datum aktivnosti je danas\n"
+"Planirano: Buduće aktivnosti."
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#: code:addons/cyllo_linkedin/models/linkedin_organization.py:0
+#, python-format
+msgid "Success"
+msgstr "Uspjeh"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid "Successfully posted to LinkedIn (%s)"
+msgstr "Uspješno objavljeno na LinkedInu (%s)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__text
+msgid "Text Only"
+msgstr "Samo tekst"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__company_id
+msgid "The company associated with the social media account."
+msgstr "Tvrtka povezana s računom društvenih mreža."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid ""
+"The id LinkedIn returned for the published post - lets Open on LinkedIn link"
+" straight to it."
+msgstr ""
+"ID koji je LinkedIn vratio za objavljeni post - omogućuje opciji Otvori na "
+"LinkedInu izravnu poveznicu na njega."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__followers_count
+msgid "Total Audience"
+msgstr "Ukupna publika"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__type
+msgid "Type"
+msgstr "Vrsta"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "Type of content to post on LinkedIn."
+msgstr "Vrsta sadržaja za objavu na LinkedInu."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Vrsta iznimne aktivnosti na zapisu."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "URN"
+msgstr "URN"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__username
+msgid "Username"
+msgstr "Korisničko ime"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website Messages"
+msgstr "Poruke web stranice"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website communication history"
+msgstr "Povijest komunikacije putem web stranice"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid ""
+"Which of linkedin_organization_ids already got a successful post - lets a "
+"retry (after a different page failed) skip pages that already succeeded "
+"instead of posting to them a second time."
+msgstr ""
+"Koji su linkedin_organization_ids već uspješno objavili - omogućuje ponovnom"
+" pokušaju (nakon neuspjeha druge stranice) preskakanje stranica koje su već "
+"uspjele umjesto ponovne objave na njima."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "eg: LinkedIn Profile"
+msgstr "npr.: LinkedIn profil"

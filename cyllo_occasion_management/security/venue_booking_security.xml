@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="rule_model_write_own" model="ir.rule">
+        <field name="name">Write Own Records of Venue Booking</field>
+        <field name="model_id" ref="model_venue_booking"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('cyllo_occasion_management.occasion_management_group_venue_user'))]"/>
+    </record>
+
+    <record id="rule_model_write_own" model="ir.rule">
+        <field name="name">Write Own Records of Catering Booking</field>
+        <field name="model_id" ref="model_catering_booking"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('cyllo_occasion_management.occasion_management_group_venue_user'))]"/>
+    </record>
+
+
+    <!--XML for viewing all the records of all the users-->
+    <record id="venue_booking_rule_space_manager" model="ir.rule">
+        <field name="name">View All Docs</field>
+        <field ref="model_venue_booking" name="model_id"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups"
+               eval="[(4, ref('cyllo_occasion_management.occasion_management_group_venue_manager'))]"/>
+    </record>
+    <!--XML for viewing created records of portal user-->
+    <record id="venue_booking_rule_portal" model="ir.rule">
+        <field name="name">Portal Personal Venue Bookings</field>
+        <field name="model_id" ref="model_venue_booking"/>
+        <field name="domain_force">['|',('partner_id', '=',
+            user.partner_id.commercial_partner_id.id),('create_uid',
+            '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+
+    <!-- Multi-Company Rules -->
+    <record id="venue_booking_company_rule" model="ir.rule">
+        <field name="name">Venue Booking Multi-Company Rule</field>
+        <field name="model_id" ref="model_venue_booking"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="catering_booking_company_rule" model="ir.rule">
+        <field name="name">Catering Booking Multi-Company Rule</field>
+        <field name="model_id" ref="model_catering_booking"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="venue_company_rule" model="ir.rule">
+        <field name="name">Venue Multi-Company Rule</field>
+        <field name="model_id" ref="model_venue"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="venue_type_company_rule" model="ir.rule">
+        <field name="name">Venue Type Multi-Company Rule</field>
+        <field name="model_id" ref="model_venue_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="amenities_company_rule" model="ir.rule">
+        <field name="name">Amenities Multi-Company Rule</field>
+        <field name="model_id" ref="model_amenities"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="catering_category_company_rule" model="ir.rule">
+        <field name="name">Catering Category Multi-Company Rule</field>
+        <field name="model_id" ref="model_catering_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="catering_food_category_company_rule" model="ir.rule">
+        <field name="name">Catering Food Category Multi-Company Rule</field>
+        <field name="model_id" ref="model_catering_food_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="platter_type_company_rule" model="ir.rule">
+        <field name="name">Platter Type Multi-Company Rule</field>
+        <field name="model_id" ref="model_platter_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

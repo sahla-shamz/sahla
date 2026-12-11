@@ -1,0 +1,1128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="UserDashboard" owl="1">
+        <div t-if="session.is_admin" t-ref="root" class="cy_dashboard_action">
+            <t t-call="UserDashboardAdminContent" />
+        </div>
+        <div t-else="" t-ref="root-non-admin" class="cy_dashboard_action cy_dashboard_root">
+            <t t-call="UserDashboardUserContent" />
+        </div>
+    </t>
+    <t t-name="UserDashboardAdminContent" owl="1">
+        <div class="cy_dashboard_content">
+            <div class="cy_dashboard_tab">
+
+                <div t-if="this.state.activeTab === 'dashboard'" class="cy_dashboard_layout_grid">
+                    <div class="cy_dashboard_profile_qa_grid">
+                        <div class="cy_dashboard_card cy_dashboard_profile_card">
+                            <div class="cy_dashboard_profile_banner">
+                                <div class="cy_dashboard_profile_banner_img">
+                                    <img t-if="this.state.bannerUrl" t-att-src="this.state.bannerUrl" alt="" />
+                                    <img t-else="" alt="" src="/cyllo_dashboard/static/src/img/coverImage.png" />
+                                </div>
+                                <div class="cy_dashboard_profile_avatar">
+                                    <img t-if="this.userId" t-att-src="this.imageLoader(this.userId)" alt="" />
+                                    <i t-if="!this.userId" class="ri-calendar-check-line" />
+                                </div>
+                                <input
+                                    t-on-change="uploadBanner"
+                                    t-ref="bannerFileInput"
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    class="cy_dashboard_profile_banner_file_input" />
+                                <button
+                                    t-on-click="editBanner"
+                                    type="button"
+                                    class="cy_dashboard_profile_banner_edit_btn"
+                                    title="Change profile banner">
+                                    <i class="ri-pencil-line" />
+                                </button>
+                            </div>
+                            <div class="cy_dashboard_card_head">
+                                <h6
+                                    t-esc="this.state.userProfile.name"
+                                    t-att-title="this.state.userProfile.name"
+                                    class="cy_dashboard_card_title" />
+                                <span
+                                    t-att-title="this.state.userProfile.work_email"
+                                    class="cy_dashboard_card_count">
+                                    <t t-esc="this.state.userProfile.work_email" />
+                                </span>
+                            </div>
+                            <div class="cy_dashboard_profile_stats">
+                                <span t-if="this.state.userProfile.job_position" title="Job Position">
+                                    <i class="ri-briefcase-line" />
+                                    <span t-esc="this.state.userProfile.job_position" />
+                                </span>
+                                <span t-if="this.state.userProfile.phone" title="Phone">
+                                    <i class="ri-phone-line" />
+                                    <span t-esc="this.state.userProfile.phone" />
+                                </span>
+                            </div>
+
+                            <div
+                                t-if="profileCompaniesRow"
+                                t-on-click="() => this.onClickCompany()"
+                                class="cy_dashboard_profile_companies_row"
+                                role="button"
+                                title="Companies">
+                                <span class="cy_dashboard_profile_company_logos">
+                                    <t t-foreach="profileCompaniesRow.logos" t-as="co" t-key="co.id">
+                                        <span class="cy_dashboard_profile_company_logo">
+                                            <img
+                                                t-att-src="co.src"
+                                                alt=""
+                                                onerror="this.classList.add('cy_dashboard_company_logo_missing');" />
+                                            <i class="ri-building-line" />
+                                        </span>
+                                    </t>
+                                </span>
+                                <span class="cy_dashboard_profile_companies_text">
+                                    <t t-esc="profileCompaniesRow.names" />
+                                    <b t-if="profileCompaniesRow.countText" t-esc="profileCompaniesRow.countText" />
+                                </span>
+                            </div>
+                              <div class="cy_dashboard_profile_actions">
+                                <button
+                                    t-on-click="onClickPermissions"
+                                    type="button"
+                                    class="cy_dashboard_profile_action_chip"
+                                    title="Manage permissions">
+                                    <i class="ri-shield-keyhole-line" />
+                                    <span>Permissions</span>
+                                </button>
+                                <button
+                                    t-on-click="onClickChangePassword"
+                                    type="button"
+                                    class="cy_dashboard_profile_action_chip"
+                                    title="Change your password">
+                                    <i class="ri-key-2-line" />
+                                    <span>Password</span>
+                                </button>
+                                <div
+                                    t-if="this.state.userProfile.active_lang and this.state.userProfile.active_lang.length > 0"
+                                    class="dropdown cy_dashboard_profile_action_chip cy_dashboard_profile_action_dropdown">
+                                    <button
+                                        id="profileLanguageDropdown"
+                                        type="button"
+                                        aria-expanded="false"
+                                        data-bs-offset="0,0"
+                                        data-bs-toggle="dropdown"
+                                        data-tooltip="Select Language"
+                                        role="button"
+                                        title="Select Language">
+                                        <i class="ri-global-line" />
+                                        <t
+                                            t-set="current_lang"
+                                            t-value="this.state.userProfile.active_lang.find(l => l.id == this.state.userProfile.language)" />
+                                        <span t-out="current_lang ? current_lang.name : 'Language'" />
+                                        <i class="ri-arrow-down-s-line cy_dashboard_profile_action_chevron" />
+                                    </button>
+                                    <ul
+                                        aria-labelledby="profileLanguageDropdown"
+                                        class="dropdown-menu cy_dashboard_selection_dropdown"
+                                        style="cursor: pointer;">
+                                        <t t-foreach="this.state.userProfile.active_lang" t-as="lang" t-key="lang_index">
+                                            <li>
+                                                <a
+                                                    t-att-value="lang.code"
+                                                    t-on-click="() => this.onChangeLang(lang.code)"
+                                                    class="dropdown-item">
+                                                    <t t-out="lang.name" />
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                                <div
+                                    t-if="this.state.userProfile.timezone and this.state.userProfile.timezone.length > 0"
+                                    class="dropdown cy_dashboard_profile_action_chip cy_dashboard_profile_action_dropdown">
+                                    <button
+                                        id="profileTimezoneDropdown"
+                                        type="button"
+                                        aria-expanded="false"
+                                        data-bs-offset="0,0"
+                                        data-bs-toggle="dropdown"
+                                        data-tooltip="Select Timezone"
+                                        role="button"
+                                        title="Select Timezone">
+                                        <i class="ri-time-line" />
+                                        <t
+                                            t-set="current_tz"
+                                            t-value="this.state.userProfile.timezone.find(t => t[0] == this.tz)" />
+                                        <span t-out="current_tz ? current_tz[1] : 'Timezone'" />
+                                        <i class="ri-arrow-down-s-line cy_dashboard_profile_action_chevron" />
+                                    </button>
+                                    <ul
+                                        aria-labelledby="profileTimezoneDropdown"
+                                        class="dropdown-menu cy_dashboard_selection_dropdown"
+                                        style="cursor: pointer; max-height: 300px; overflow-y: auto;">
+                                        <t t-foreach="this.state.userProfile.timezone" t-as="tz" t-key="tz_index">
+                                            <li>
+                                                <a
+                                                    t-att-value="tz[0]"
+                                                    t-on-click="() => this.onChangeTimezone(tz[0])"
+                                                    class="dropdown-item">
+                                                    <t t-out="tz[1]" />
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button
+                                t-on-click="() => this.openUserProfile()"
+                                class="cy_dashboard_profile_view_all"
+                                title="Open your user profile">
+                                View Profile
+                                <i class="ri-arrow-right-s-line" />
+                            </button>
+                        </div>
+                        <div class="cy_dashboard_qa_page cy_dashboard_qa_flex">
+                            <div class="cy_dashboard_card cy_dashboard_qa_card">
+                                <div class="cy_dashboard_card_header">
+                                    <h6 class="cy_dashboard_card_title">Quick Access</h6>
+                                    <div class="cy_dashboard_qa_search">
+                                        <i class="ri-search-line" />
+                                        <input
+                                            t-att-value="state.shortcutSearch"
+                                            t-on-input="onShortcutSearch"
+                                            type="text"
+                                            class="cy_dashboard_qa_search_input"
+                                            placeholder="Search shortcuts" />
+                                    </div>
+                                </div>
+                                <div t-ref="quickAccessGrid" class="cy_dashboard_qa_grid">
+                                    <t t-foreach="this.filteredShortcuts" t-as="shortcut" t-key="'qa-' + shortcut.id">
+                                        <div t-att-data-shortcut-id="shortcut.id" class="cy_dashboard_qa_item">
+                                            <button
+                                                t-att-data-tooltip="this.getShortcutPath(shortcut)"
+                                                t-on-click="() => this.onClickShortCutMenu(shortcut)"
+                                                class="cy_dashboard_qa_tile">
+                                                <div class="position-relative">
+                                                    <img
+                                                        t-att-src="this.getShortcutIcon(shortcut)"
+                                                        t-att-alt="shortcut.name"
+                                                        draggable="false" />
+                                                    <i
+                                                        t-if="this.showShortcutAdd(shortcut)"
+                                                        t-on-click.stop.prevent="() => this.onClickShortCutAdd(shortcut)"
+                                                        class="ri-add-large-line cy_dashboard_qa_tile_add_icon"
+                                                        title="Create new" />
+                                                </div>
+                                                <span class="cy_dashboard_qa_tile_text">
+                                                    <t t-esc="shortcut.name" />
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </t>
+                                    <t t-if="!state.shortcuts.length" t-call="CyQuickAccessEmpty">
+                                        <t t-set="title" t-value="'No shortcuts yet.'" />
+                                        <t
+                                            t-set="hint"
+                                            t-value="'Open any menu and click “Add to Shortcuts” in the toolbar to pin it here.'" />
+                                    </t>
+                                    <t t-call="CyQuickAccessEmpty" t-elif="!this.filteredShortcuts.length">
+                                        <t t-set="title" t-value="'No shortcuts match your search.'" />
+                                        <t t-set="hint" t-value="'Try a different keyword or clear the search.'" />
+                                        <t t-set="variant" t-value="'search'" />
+                                    </t>
+                                </div>
+                                <div t-if="qaScrollState.canScrollDown" class="cy_dashboard_qa_scroll_fade" />
+                                <button
+                                    t-if="qaScrollState.canScrollDown"
+                                    t-on-click="() => this.onQaScrollDown()"
+                                    type="button"
+                                    class="cy_dashboard_qa_scroll_down"
+                                    title="Scroll down">
+                                    <i class="ri-arrow-down-line" />
+                                </button>
+                            </div>
+                            </div>
+                            <div class="cy_dashboard_card cy_dashboard_chat_card">
+                                <div class="cy_dashboard_card_header">
+                                    <h6 class="cy_dashboard_card_title">Latest Chats</h6>
+                                </div>
+                                <div class="cy_dashboard_chat_list">
+                                    <t t-foreach="state.chats" t-as="chat" t-key="'chat-' + chat.id">
+                                        <button
+                                            t-on-click="() => this.openChat(chat)"
+                                            class="cy_dashboard_chat_item"
+                                            title="Open conversation">
+                                            <span class="cy_dashboard_chat_avatar">
+                                                <img
+                                                    t-if="chat.avatarUrl"
+                                                    t-att-src="chat.avatarUrl"
+                                                    alt=""
+                                                    onerror="this.style.display='none'" />
+                                                <span t-else="" t-out="chat.initial" />
+                                            </span>
+                                            <span class="cy_dashboard_chat_body">
+                                                <span class="cy_dashboard_chat_top">
+                                                    <span class="cy_dashboard_chat_author" t-out="chat.author" />
+                                                    <span class="cy_dashboard_chat_time" t-out="chat.timeLabel" />
+                                                </span>
+                                                <span class="cy_dashboard_chat_preview" t-esc="chat.preview" />
+                                            </span>
+                                        </button>
+                                    </t>
+                                    <div t-if="!state.chats.length" class="cy_dashboard_chat_empty">
+                                        <i class="ri-chat-3-line" />
+                                        <p>No chats yet.</p>
+                                        <span>Messages from Discuss will appear here.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <div class="cy_dashboard_kpi_stack">
+                        <div class="cy_dashboard_kpi_pair">
+                            <DashboardKpi
+                                icon="'ri-group-line'"
+                                legend="userKpiLegend"
+                                onSelect="(filter) => this.onClickUserKpi(filter)"
+                                segments="[{'width': onlineWidth, 'cls': 'bg-primary', 'filter': 'online', 'tip': 'View online users'}, {'width': awayWidth, 'cls': 'bg-warning', 'filter': 'away', 'tip': 'View away users'}, {'width': offlineWidth, 'cls': 'bg-danger', 'filter': 'offline', 'tip': 'View offline users'}]"
+                                title="'Users'"
+                                titleFilter="'total'"
+                                titleTip="'View all users'"
+                                value="state.userKpi.total || 0" />
+                            <DashboardKpi
+                                icon="'ri-cpu-line'"
+                                legend="[{'count': state.performanceInsights.total_cpu_usage || 0, 'label': 'Used (%)', 'cls': 'bg-primary'}, {'count': cpuIdlePercent, 'label': 'Idle (%)', 'cls': 'bg-warning'}]"
+                                segments="[{'width': cpuUsedWidth, 'cls': 'bg-primary'}, {'width': cpuIdleWidth, 'cls': 'bg-warning'}]"
+                                title="'CPU Usage (%)'"
+                                value="state.performanceInsights.total_cpu_usage || 0" />
+                        </div>
+                        <div class="cy_dashboard_kpi_pair">
+                            <DashboardKpi
+                                icon="'ri-server-line'"
+                                legend="[{'count': ramUsedGb, 'label': 'Used (GB)', 'cls': 'bg-primary'}, {'count': ramFreeGb, 'label': 'Free (GB)', 'cls': 'bg-warning'}]"
+                                segments="[{'width': ramUsedWidth, 'cls': 'bg-primary'}, {'width': ramFreeWidth, 'cls': 'bg-warning'}]"
+                                title="'Total Memory (GB)'"
+                                value="state.performanceInsights.total_ram || 0" />
+                            <DashboardKpi
+                                icon="'ri-calendar-check-line'"
+                                legend="activityKpiLegend"
+                                onSelect="(filter) => this.openAllActivities()"
+                                segments="activityKpiSegments"
+                                title="'Upcoming Activities'"
+                                titleFilter="'all'"
+                                titleTip="'Open all upcoming activities'"
+                                value="activitiesTotalCount" />
+                        </div>
+                        <div class="cy_dashboard_kpi_pair">
+                            <DashboardKpi
+                                icon="'ri-database-2-line'"
+                                legend="[{'count': state.performanceInsights.used_memory || 0, 'label': 'Used (GB)', 'cls': 'bg-primary'}, {'count': storageFreeGb, 'label': 'Free (GB)', 'cls': 'bg-warning'}]"
+                                segments="[{'width': storageUsedWidth, 'cls': 'bg-primary'}, {'width': storageFreeWidth, 'cls': 'bg-warning'}]"
+                                title="'Total Storage (GB)'"
+                                value="state.performanceInsights.total_memory || 0" />
+                            <DashboardKpi
+                                t-if="this.state.weatherDetails.temp !== undefined"
+                                details="weatherKpiDetails"
+                                forecast="this.state.weatherDetails.forecast"
+                                icon="weatherKpiIcon"
+                                image="'https://openweathermap.org/img/wn/' + this.state.weatherDetails.icon + '@2x.png'"
+                                legend="weatherKpiLegend"
+                                segments="weatherKpiSegments"
+                                suffix="'°C'"
+                                title="weatherKpiTitle"
+                                titleTip="'Live weather at your location'"
+                                value="this.state.weatherDetails.temp" />
+                            <div t-if="this.state.weatherSetup" class="cy_dashboard_metric_card cy_weather_setup_card"
+                                 role="button" tabindex="0" title="Set up weather"
+                                 t-on-click="onWeatherSetupClick"
+                                 t-on-keydown="onWeatherSetupKeydown">
+                                <div class="cy_dashboard_metric_top">
+                                    <div class="cy_weather_setup_body">
+                                        <span class="cy_weather_setup_title">Connect to OpenWeatherMap API</span>
+                                        <span class="cy_weather_setup_hint">Click to add your OpenWeatherMap API key and see live weather for your location.</span>
+                                    </div>
+                                    <i class="ri-cloud-off-line cy_weather_setup_icon" />
+                                </div>
+                                <div class="cy_weather_setup_cta">
+                                    <i class="ri-arrow-right-line" />
+                                    <span>Set Up Weather API</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cy_dashboard_secondary_grid">
+                        <div class="cy_dashboard_card">
+                            <div class="cy_dashboard_card_header">
+                                <div class="cy_dashboard_card_head">
+                                    <h6 class="cy_dashboard_card_title">Upcoming Activities</h6>
+                                    <span class="cy_dashboard_card_count" title="Total activities">
+                                        <t t-esc="this.activitiesTotalCount" />
+                                        activities
+                                    </span>
+                                </div>
+                                <div
+                                    t-if="state.activities.length"
+                                    t-on-click="() => this.openAllActivities()"
+                                    class="cy_dashboard_view_all">
+                                    View all
+                                    <i class="ri-arrow-right-s-line" />
+                                </div>
+                            </div>
+                            <div class="cy_dashboard_upcoming_grid">
+                                <t t-if="state.activities.length > 0">
+                                    <t t-foreach="this.state.activities.slice(0, 6)" t-as="group" t-key="group_index">
+                                        <div
+                                            t-att-data-model_name="group.model"
+                                            t-on-click="() => this.openGroupRow(group)"
+                                            class="cy_dashboard_upcoming_row">
+                                            <div class="cy_dashboard_upcoming_icon">
+                                                <i t-att-class="this.getUpcomingIcon(group)" />
+                                            </div>
+                                            <div class="cy_dashboard_upcoming_text">
+                                                <p t-esc="group.name" class="cy_dashboard_upcoming_name" />
+                                                <span class="cy_dashboard_upcoming_sub">
+                                                    <t t-if="group.type === 'meeting'">
+                                                        <b t-esc="group.meetings.length || 0" />
+                                                        Today
+                                                    </t>
+                                                    <t t-if="group.type === 'activity'">
+                                                        <b t-esc="group.today_count || 0" />
+                                                        Today
+                                                        <span t-if="group.planned_count" class="cy_dashboard_upcoming_sub_sep">·</span>
+                                                        <span
+                                                            t-if="group.planned_count"
+                                                            class="cy_dashboard_upcoming_sub_future">
+                                                            <b t-esc="group.planned_count" />
+                                                            Future
+                                                        </span>
+                                                    </t>
+                                                </span>
+                                            </div>
+                                            <span
+                                                t-if="group.type === 'meeting'"
+                                                t-on-click.stop="() => this.openActivityGroup(group, 'today')"
+                                                class="cy_dashboard_upcoming_chip cy_dashboard_upcoming_chip_today"
+                                                title="Meetings today">
+                                                <b t-esc="group.meetings.length || 0" />
+                                                Today
+                                            </span>
+                                            <span
+                                                t-if="group.type === 'activity'"
+                                                t-attf-class="cy_dashboard_upcoming_chip cy_dashboard_upcoming_chip_late {{ group.overdue_count ? '' : 'cy_dashboard_upcoming_chip_zero' }}"
+                                                t-on-click.stop="() => this.openActivityGroup(group, 'overdue')"
+                                                title="Overdue activities">
+                                                <b t-esc="group.overdue_count || 0" />
+                                                late
+                                            </span>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div class="cy_dashboard_upcoming_empty">
+                                        <img
+                                            alt=""
+                                            src="/cyllo_dashboard/static/src/img/empty.png"
+                                            style="width:75px; height:75px;" />
+                                        <p class="text-muted m-0">Schedule an activity...</p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="cy_dashboard_card">
+                            <div class="cy_dashboard_card_header">
+                                <div class="cy_dashboard_card_head">
+                                    <h6 class="cy_dashboard_card_title">Login History</h6>
+                                    <span class="cy_dashboard_card_count" title="Total logins">
+                                        <t t-esc="this.loginHistoryCount" />
+                                        logins
+                                    </span>
+                                </div>
+                                <div
+                                    t-if="state.loginUserDetails.length"
+                                    t-on-click="() => this.openAllLoginHistory()"
+                                    class="cy_dashboard_view_all">
+                                    View all
+                                    <i class="ri-arrow-right-s-line" />
+                                </div>
+                            </div>
+                            <div class="cy_dashboard_login_grid">
+                                <t t-foreach="state.loginUserDetails.slice(0, 6)" t-as="user" t-key="user_index">
+                                    <div
+                                        t-on-click="() => this.onClickLoginUser(user)"
+                                        class="cy_dashboard_login_card">
+                                        <div t-att-title="user.name" class="cy_dashboard_login_card_head">
+                                            <img
+                                                t-if="user.res_user_id"
+                                                t-att-src="imageLoader(user.res_user_id)"
+                                                alt=""
+                                                class="cy_dashboard_login_avatar" />
+                                            <img
+                                                t-else=""
+                                                alt=""
+                                                class="cy_dashboard_login_avatar"
+                                                src="/cyllo_dashboard/static/src/img/dummy.jpg" />
+                                            <div class="cy_dashboard_login_meta">
+                                                <div class="cy_dashboard_login_name">
+                                                    <t t-esc="user.name" />
+                                                </div>
+                                                <span class="cy_dashboard_login_time" title="Login Time">
+                                                    <i class="ri-time-line" />
+                                                    <t t-esc="formatLoginDateTime(user.date_time)" />
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <span class="cy_dashboard_login_ip" title="IP Address">
+                                            <i class="ri-global-line" />
+                                            <t t-esc="user.ip_address" />
+                                        </span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cy_dashboard_chart_grid">
+                        <div class="cy_dashboard_card">
+                            <h6 class="cy_dashboard_card_title">Storage Usage</h6>
+                            <div class="cy_dashboard_chart_wrap">
+                                <canvas t-ref="storageChart" />
+                            </div>
+                            <div class="cy_dashboard_chart_meta">
+                                <span>
+                                    Total:
+                                    <t t-esc="state.performanceInsights.total_memory || 0" />
+                                    GB
+                                </span>
+                                <span>
+                                    Used:
+                                    <t t-esc="state.performanceInsights.used_memory || 0" />
+                                    GB
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cy_dashboard_card">
+                            <h6 class="cy_dashboard_card_title">Memory (RAM) Usage</h6>
+                            <div class="cy_dashboard_chart_wrap">
+                                <canvas t-ref="ramOverviewChart" />
+                            </div>
+                            <div class="cy_dashboard_chart_meta">
+                                <span>
+                                    Total:
+                                    <t t-esc="state.performanceInsights.total_ram || 0" />
+                                    GB
+                                </span>
+                                <span>
+                                    Used:
+                                    <t t-esc="state.performanceInsights.ram_percent || 0" />
+                                    %
+                                </span>
+                            </div>
+                        </div>
+                        <div class="cy_dashboard_card">
+                            <h6 class="cy_dashboard_card_title">CPU Usage</h6>
+                            <div class="cy_dashboard_chart_wrap">
+                                <canvas t-ref="cpuChart" />
+                            </div>
+                            <div class="cy_dashboard_chart_meta">
+                                <span>
+                                    Usage:
+                                    <t t-esc="state.performanceInsights.total_cpu_usage || 0" />
+                                    %
+                                </span>
+                                <span t-if="state.performanceInsights.os_dict">
+                                    OS:
+                                    <t t-esc="state.performanceInsights.os_dict.operating_system" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cy_dashboard_card">
+                        <h6 class="cy_dashboard_card_title">System parameters</h6>
+                        <t t-call="SystemParameterKpiGrid" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="CyQuickAccessEmpty" owl="1">
+        <div t-att-class="variant === 'search' ? 'cy_dashboard_qa_empty_search' : ''" class="cy_dashboard_qa_empty">
+            <t t-if="variant === 'search'">
+                <div class="cy_dashboard_qa_empty_badge">
+                    <i class="ri-search-line" />
+                </div>
+            </t>
+            <t t-else="">
+                <img
+                    alt=""
+                    class="cy_dashboard_qa_empty_icon"
+                    draggable="false"
+                    src="/cyllo_dashboard/static/src/img/folder.png" />
+            </t>
+            <p t-esc="title || 'No shortcuts yet.'" class="cy_dashboard_qa_empty_title" />
+            <p t-if="hint" t-esc="hint" class="cy_dashboard_qa_empty_hint" />
+        </div>
+    </t>
+    <t t-name="SystemParameterKpiGrid" owl="1">
+        <div
+            t-if="state.performanceInsights.conf_dict and state.performanceInsights.is_admin == true"
+            class="cy_dashboard_system_kpi_grid">
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-user-fill" />
+                    Database User
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.db_user" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-database-2-fill" />
+                    Soft Memory Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.limit_memory_soft" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-database-2-fill" />
+                    Hard Memory Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.limit_memory_hard" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-database-2-fill" />
+                    Transient Age Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.transient_age_limit" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-team-line" />
+                    Workers
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.workers" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-time-line" />
+                    CPU Time Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.limit_time_cpu" />
+                    s
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-database-2-fill" />
+                    Request Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.limit_request" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-time-line" />
+                    Real Time Limit
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.limit_time_real" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-task-line" />
+                    Max Cron Threads
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.max_cron_threads" />
+                </div>
+            </div>
+            <div class="cy_dashboard_system_kpi_card">
+                <div class="cy_dashboard_system_kpi_head">
+                    <i class="ri-database-2-fill" />
+                    HTTP Port
+                </div>
+                <div class="cy_dashboard_system_kpi_value">
+                    <t t-esc="state.performanceInsights.conf_dict.http_port" />
+                </div>
+            </div>
+        </div>
+        <div t-elif="session.is_admin" class="cy_dashboard_system_kpi_grid">
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+            <div class="cy_dashboard_system_kpi_card cy_dashboard_system_kpi_shimmer" />
+        </div>
+    </t>
+    <t t-name="UserDashboardUserContent" owl="1">
+        <div class="cy_dashboard_content">
+            <div class="cy_dashboard_tab cy_dashboard_tab_user">
+                <div class="cy_dashboard_layout_grid">
+                    <div class="cy_dashboard_profile_qa_grid">
+                        <div class="cy_dashboard_card cy_dashboard_profile_card">
+                            <div class="cy_dashboard_profile_banner">
+                                <div class="cy_dashboard_profile_banner_img">
+                                    <img t-if="this.state.bannerUrl" t-att-src="this.state.bannerUrl" alt="" />
+                                    <img t-else="" alt="" src="/cyllo_dashboard/static/src/img/coverImage.png" />
+                                </div>
+                                <div class="cy_dashboard_profile_avatar">
+                                    <img t-if="this.userId" t-att-src="this.imageLoader(this.userId)" alt="" />
+                                    <i t-if="!this.userId" class="ri-calendar-check-line" />
+                                </div>
+                                <input
+                                    t-on-change="uploadBanner"
+                                    t-ref="bannerFileInput"
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    class="cy_dashboard_profile_banner_file_input" />
+                                <button
+                                    t-on-click="editBanner"
+                                    type="button"
+                                    class="cy_dashboard_profile_banner_edit_btn"
+                                    title="Change profile banner">
+                                    <i class="ri-pencil-line" />
+                                </button>
+                            </div>
+                            <div class="cy_dashboard_card_head">
+                                <h6
+                                    t-esc="this.state.userProfile.name"
+                                    t-att-title="this.state.userProfile.name"
+                                    class="cy_dashboard_card_title" />
+                                <span
+                                    t-att-title="this.state.userProfile.work_email"
+                                    class="cy_dashboard_card_count">
+                                    <t t-esc="this.state.userProfile.work_email" />
+                                </span>
+                            </div>
+                            <div class="cy_dashboard_profile_stats">
+                                <span t-if="this.state.userProfile.job_position" title="Job Position">
+                                    <i class="ri-briefcase-line" />
+                                    <span t-esc="this.state.userProfile.job_position" />
+                                </span>
+                                <span t-if="this.state.userProfile.phone" title="Phone">
+                                    <i class="ri-phone-line" />
+                                    <span t-esc="this.state.userProfile.phone" />
+                                </span>
+                            </div>
+
+                            <div
+                                t-if="profileCompaniesRow"
+                                t-on-click="() => this.onClickCompany()"
+                                class="cy_dashboard_profile_companies_row"
+                                role="button"
+                                title="Companies">
+                                <span class="cy_dashboard_profile_company_logos">
+                                    <t t-foreach="profileCompaniesRow.logos" t-as="co" t-key="co.id">
+                                        <span class="cy_dashboard_profile_company_logo">
+                                            <img
+                                                t-att-src="co.src"
+                                                alt=""
+                                                onerror="this.classList.add('cy_dashboard_company_logo_missing');" />
+                                            <i class="ri-building-line" />
+                                        </span>
+                                    </t>
+                                </span>
+                                <span class="cy_dashboard_profile_companies_text">
+                                    <t t-esc="profileCompaniesRow.names" />
+                                    <b t-if="profileCompaniesRow.countText" t-esc="profileCompaniesRow.countText" />
+                                </span>
+                            </div>
+                            <div class="cy_dashboard_profile_actions">
+                                <button
+                                    t-on-click="onClickPermissions"
+                                    type="button"
+                                    class="cy_dashboard_profile_action_chip"
+                                    title="Manage permissions">
+                                    <i class="ri-shield-keyhole-line" />
+                                    <span>Permissions</span>
+                                </button>
+                                <button
+                                    t-on-click="onClickChangePassword"
+                                    type="button"
+                                    class="cy_dashboard_profile_action_chip"
+                                    title="Change your password">
+                                    <i class="ri-key-2-line" />
+                                    <span>Password</span>
+                                </button>
+                                <div
+                                    t-if="this.state.userProfile.active_lang and this.state.userProfile.active_lang.length > 0"
+                                    class="dropdown cy_dashboard_profile_action_chip cy_dashboard_profile_action_dropdown">
+                                    <button
+                                        id="profileLanguageDropdown"
+                                        type="button"
+                                        aria-expanded="false"
+                                        data-bs-offset="0,0"
+                                        data-bs-toggle="dropdown"
+                                        data-tooltip="Select Language"
+                                        role="button"
+                                        title="Select Language">
+                                        <i class="ri-global-line" />
+                                        <t
+                                            t-set="current_lang"
+                                            t-value="this.state.userProfile.active_lang.find(l => l.id == this.state.userProfile.language)" />
+                                        <span t-out="current_lang ? current_lang.name : 'Language'" />
+                                        <i class="ri-arrow-down-s-line cy_dashboard_profile_action_chevron" />
+                                    </button>
+                                    <ul
+                                        aria-labelledby="profileLanguageDropdown"
+                                        class="dropdown-menu cy_dashboard_selection_dropdown"
+                                        style="cursor: pointer;">
+                                        <t t-foreach="this.state.userProfile.active_lang" t-as="lang" t-key="lang_index">
+                                            <li>
+                                                <a
+                                                    t-att-value="lang.code"
+                                                    t-on-click="() => this.onChangeLang(lang.code)"
+                                                    class="dropdown-item">
+                                                    <t t-out="lang.name" />
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                                <div
+                                    t-if="this.state.userProfile.timezone and this.state.userProfile.timezone.length > 0"
+                                    class="dropdown cy_dashboard_profile_action_chip cy_dashboard_profile_action_dropdown">
+                                    <button
+                                        id="profileTimezoneDropdown"
+                                        type="button"
+                                        aria-expanded="false"
+                                        data-bs-offset="0,0"
+                                        data-bs-toggle="dropdown"
+                                        data-tooltip="Select Timezone"
+                                        role="button"
+                                        title="Select Timezone">
+                                        <i class="ri-time-line" />
+                                        <t
+                                            t-set="current_tz"
+                                            t-value="this.state.userProfile.timezone.find(t => t[0] == this.tz)" />
+                                        <span t-out="current_tz ? current_tz[1] : 'Timezone'" />
+                                        <i class="ri-arrow-down-s-line cy_dashboard_profile_action_chevron" />
+                                    </button>
+                                    <ul
+                                        aria-labelledby="profileTimezoneDropdown"
+                                        class="dropdown-menu cy_dashboard_selection_dropdown"
+                                        style="cursor: pointer; max-height: 300px; overflow-y: auto;">
+                                        <t t-foreach="this.state.userProfile.timezone" t-as="tz" t-key="tz_index">
+                                            <li>
+                                                <a
+                                                    t-att-value="tz[0]"
+                                                    t-on-click="() => this.onChangeTimezone(tz[0])"
+                                                    class="dropdown-item">
+                                                    <t t-out="tz[1]" />
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button
+                                t-on-click="() => this.openUserProfile()"
+                                class="cy_dashboard_profile_view_all"
+                                title="Open your user profile">
+                                View Profile
+                                <i class="ri-arrow-right-s-line" />
+                            </button>
+                        </div>
+
+                        <div class="cy_dashboard_qa_page cy_dashboard_qa_flex">
+                            <div class="cy_dashboard_card cy_dashboard_qa_card">
+                                <div class="cy_dashboard_card_header">
+                                    <h6 class="cy_dashboard_card_title">Quick Access</h6>
+                                    <div class="cy_dashboard_qa_search">
+                                        <i class="ri-search-line" />
+                                        <input
+                                            t-att-value="state.shortcutSearch"
+                                            t-on-input="onShortcutSearch"
+                                            type="text"
+                                            class="cy_dashboard_qa_search_input"
+                                            placeholder="Search shortcuts" />
+                                    </div>
+                                </div>
+                                <div t-ref="quickAccessGrid" class="cy_dashboard_qa_grid cy_dashboard_qa_grid_user">
+                                    <t t-foreach="this.filteredShortcuts" t-as="shortcut" t-key="'qa-' + shortcut.id">
+                                        <div t-att-data-shortcut-id="shortcut.id" class="cy_dashboard_qa_item">
+                                            <button
+                                                t-att-data-tooltip="this.getShortcutPath(shortcut)"
+                                                t-on-click="() => this.onClickShortCutMenu(shortcut)"
+                                                class="cy_dashboard_qa_tile">
+                                                <div class="position-relative">
+                                                    <img
+                                                        t-att-src="this.getShortcutIcon(shortcut)"
+                                                        t-att-alt="shortcut.name"
+                                                        draggable="false" />
+                                                    <i
+                                                        t-if="this.showShortcutAdd(shortcut)"
+                                                        t-on-click.stop.prevent="() => this.onClickShortCutAdd(shortcut)"
+                                                        class="ri-add-large-line cy_dashboard_qa_tile_add_icon"
+                                                        title="Create new" />
+                                                </div>
+                                                <span class="cy_dashboard_qa_tile_text">
+                                                    <t t-esc="shortcut.name" />
+                                                </span>
+                                            </button>
+                                        </div>
+                                    </t>
+                                    <t t-if="!state.shortcuts.length" t-call="CyQuickAccessEmpty">
+                                        <t t-set="title" t-value="'No shortcuts yet.'" />
+                                        <t
+                                            t-set="hint"
+                                            t-value="'Open any menu and click “Add to Shortcuts” in the toolbar to pin it here.'" />
+                                    </t>
+                                    <t t-call="CyQuickAccessEmpty" t-elif="!this.filteredShortcuts.length">
+                                        <t t-set="title" t-value="'No shortcuts match your search.'" />
+                                        <t t-set="hint" t-value="'Try a different keyword or clear the search.'" />
+                                        <t t-set="variant" t-value="'search'" />
+                                    </t>
+                                </div>
+                                <div t-if="qaScrollState.canScrollDown" class="cy_dashboard_qa_scroll_fade" />
+                                <button
+                                    t-if="qaScrollState.canScrollDown"
+                                    t-on-click="() => this.onQaScrollDown()"
+                                    type="button"
+                                    class="cy_dashboard_qa_scroll_down"
+                                    title="Scroll down">
+                                    <i class="ri-arrow-down-line" />
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cy_dashboard_card cy_dashboard_chat_card">
+                            <div class="cy_dashboard_card_header">
+                                <h6 class="cy_dashboard_card_title">Latest Chats</h6>
+                            </div>
+                            <div class="cy_dashboard_chat_list">
+                                <t t-foreach="state.chats" t-as="chat" t-key="'chat-' + chat.id">
+                                    <button
+                                        t-on-click="() => this.openChat(chat)"
+                                        class="cy_dashboard_chat_item"
+                                        title="Open conversation">
+                                        <span class="cy_dashboard_chat_avatar">
+                                            <img
+                                                t-if="chat.avatarUrl"
+                                                t-att-src="chat.avatarUrl"
+                                                alt=""
+                                                onerror="this.style.display='none'" />
+                                            <span t-else="" t-out="chat.initial" />
+                                        </span>
+                                        <span class="cy_dashboard_chat_body">
+                                            <span class="cy_dashboard_chat_top">
+                                                <span class="cy_dashboard_chat_author" t-out="chat.author" />
+                                                <span class="cy_dashboard_chat_time" t-out="chat.timeLabel" />
+                                            </span>
+                                            <span class="cy_dashboard_chat_preview" t-esc="chat.preview" />
+                                        </span>
+                                    </button>
+                                </t>
+                                <div t-if="!state.chats.length" class="cy_dashboard_chat_empty">
+                                    <i class="ri-chat-3-line" />
+                                    <p>No chats yet.</p>
+                                    <span>Messages from Discuss will appear here.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cy_dashboard_secondary_grid">
+                        <div class="cy_dashboard_card">
+                            <div class="cy_dashboard_card_header">
+                                <div class="cy_dashboard_card_head">
+                                    <h6 class="cy_dashboard_card_title">Upcoming Activities</h6>
+                                    <span class="cy_dashboard_card_count" title="Total activities">
+                                        <t t-esc="this.activitiesTotalCount" />
+                                        activities
+                                    </span>
+                                </div>
+                                <div
+                                    t-if="state.activities.length"
+                                    t-on-click="() => this.openAllActivities()"
+                                    class="cy_dashboard_view_all">
+                                    View all
+                                    <i class="ri-arrow-right-s-line" />
+                                </div>
+                            </div>
+                            <div class="cy_dashboard_upcoming_grid">
+                                <t t-if="state.activities.length > 0">
+                                    <t t-foreach="this.state.activities.slice(0, 6)" t-as="group" t-key="group_index">
+                                        <div
+                                            t-att-data-model_name="group.model"
+                                            t-on-click="() => this.openGroupRow(group)"
+                                            class="cy_dashboard_upcoming_row">
+                                            <div class="cy_dashboard_upcoming_icon">
+                                                <i t-att-class="this.getUpcomingIcon(group)" />
+                                            </div>
+                                            <div class="cy_dashboard_upcoming_text">
+                                                <p t-esc="group.name" class="cy_dashboard_upcoming_name" />
+                                                <span class="cy_dashboard_upcoming_sub">
+                                                    <i class="ri-time-line" />
+                                                    <t t-if="group.type === 'meeting'">
+                                                        <b t-esc="group.meetings.length || 0" />
+                                                        Today
+                                                    </t>
+                                                    <t t-if="group.type === 'activity'">
+                                                        <b t-esc="group.today_count || 0" />
+                                                        Today
+                                                        <span t-if="group.planned_count" class="cy_dashboard_upcoming_sub_sep">·</span>
+                                                        <span
+                                                            t-if="group.planned_count"
+                                                            class="cy_dashboard_upcoming_sub_future">
+                                                            <b t-esc="group.planned_count" />
+                                                            Future
+                                                        </span>
+                                                    </t>
+                                                </span>
+                                            </div>
+                                            <span
+                                                t-if="group.type === 'meeting'"
+                                                t-on-click.stop="() => this.openActivityGroup(group, 'today')"
+                                                class="cy_dashboard_upcoming_chip cy_dashboard_upcoming_chip_today"
+                                                title="Meetings today">
+                                                <b t-esc="group.meetings.length || 0" />
+                                                Today
+                                            </span>
+                                            <span
+                                                t-if="group.type === 'activity'"
+                                                t-attf-class="cy_dashboard_upcoming_chip cy_dashboard_upcoming_chip_late {{ group.overdue_count ? '' : 'cy_dashboard_upcoming_chip_zero' }}"
+                                                t-on-click.stop="() => this.openActivityGroup(group, 'overdue')"
+                                                title="Overdue activities">
+                                                <b t-esc="group.overdue_count || 0" />
+                                                late
+                                            </span>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <div class="cy_dashboard_upcoming_empty">
+                                        <img
+                                            alt=""
+                                            src="/cyllo_dashboard/static/src/img/empty.png"
+                                            style="width:75px; height:75px;" />
+                                        <p class="text-muted m-0">Schedule an activity...</p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="cy_dashboard_card">
+                            <div class="cy_dashboard_card_header">
+                                <h6 class="cy_dashboard_card_title">Account Settings</h6>
+                            </div>
+                            <AccountSettingsPanel
+                                nonAdmin="state.nonAdmin"
+                                notifType="state.userProfile.notif_type"
+                                userId="this.userId" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="DashboardKpi" owl="1">
+        <div class="cy_dashboard_metric_card">
+            <div class="cy_dashboard_metric_top">
+                <div
+                    t-att-title="props.titleTip || ''"
+                    t-on-click="onTitleClick"
+                    class="cy_dashboard_metric_title">
+                    <span class="cy_dashboard_metric_title">
+                        <t t-esc="props.title" />
+                    </span>
+                    <h2 class="cy_dashboard_metric_value">
+                        <t t-esc="props.value" />
+                        <t t-if="props.suffix" t-esc="props.suffix" />
+                    </h2>
+                </div>
+                <img
+                    t-if="props.image"
+                    t-att-src="props.image"
+                    alt=""
+                    class="cy_dashboard_metric_icon_img"
+                    onerror="this.src='/cyllo_dashboard/static/src/img/cloud-fill.svg';" />
+                <i t-if="!props.image" t-att-class="iconClass" />
+            </div>
+
+            <t t-if="props.details and props.details.length">
+                <div class="cy_dashboard_metric_detail_grid">
+                    <div
+                        t-foreach="props.details"
+                        t-as="item"
+                        t-key="item_index"
+                        class="cy_dashboard_metric_detail">
+                        <span class="cy_dashboard_metric_detail_head">
+                            <i t-att-class="item.icon" />
+                            <span t-esc="item.label" class="cy_dashboard_metric_detail_label" />
+                        </span>
+                        <span t-esc="item.value" class="cy_dashboard_metric_detail_value" />
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="(!props.details || !props.details.length) and props.forecast and props.forecast.length">
+                <div class="cy_dashboard_metric_forecast">
+                    <div
+                        t-foreach="props.forecast"
+                        t-as="step"
+                        t-key="step_index"
+                        class="cy_dashboard_metric_hour">
+                        <span t-esc="step.time" class="cy_dashboard_hour_time" />
+                        <img
+                            t-att-src="step.icon"
+                            alt=""
+                            class="cy_dashboard_hour_icon"
+                            onerror="this.src='/cyllo_dashboard/static/src/img/cloud-fill.svg';" />
+                        <span t-esc="step.pop + '%'" class="cy_dashboard_hour_pop" />
+                        <b t-esc="step.temp + '°'" class="cy_dashboard_hour_temp" />
+                    </div>
+                </div>
+            </t>
+            <t t-if="(!props.details || !props.details.length) and (!props.forecast || !props.forecast.length)">
+                <div class="cy_dashboard_metric_bar">
+                    <t t-foreach="segments" t-as="seg" t-key="seg_index">
+                        <span
+                            t-att-class="seg.cls"
+                            t-att-style="'width: ' + seg.width + '%'"
+                            t-att-title="seg.tip || ''"
+                            t-on-click="() => this.onItemClick(seg.filter)"
+                            class="cy_dashboard_metric_seg" />
+                    </t>
+                </div>
+                <div class="cy_dashboard_metric_legend">
+                    <t t-foreach="legendItems" t-as="item" t-key="item_index">
+                        <span t-att-title="item.tip || ''" t-on-click="() => this.onItemClick(item.filter)">
+                            <span t-if="item.avatars and item.avatars.length" class="cy_dashboard_legend_avatars">
+                                <img
+                                    t-foreach="item.avatars"
+                                    t-as="av"
+                                    t-att-src="av"
+                                    t-key="av"
+                                    alt=""
+                                    class="cy_dashboard_legend_avatar"
+                                    onerror="this.src='/cyllo_dashboard/static/src/img/dummy.jpg';" />
+                            </span>
+                            <i
+                                t-att-class="item.icon"
+                                t-attf-class="cy_dashboard_activity_type_icon {{ item.iconColor }}"
+                                t-elif="item.icon" />
+                            <i t-att-class="item.cls" t-else="" class="cy_dashboard_metric_legend_sq" />
+                            <b>
+                                <t t-esc="item.count" />
+                                <t t-if="item.unit" t-esc="item.unit" />
+                            </b>
+                            <t t-esc="item.label" />
+                        </span>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

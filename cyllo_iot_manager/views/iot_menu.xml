@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_iot_root"
+              name="IoT"
+              sequence="70"
+              web_icon="cyllo_iot_manager,static/description/cyllo_iot_manager.svg"
+              groups="cyllo_iot_manager.group_iot_user"/>
+
+    <menuitem id="menu_iot_boxes"
+              name="IoT Boxes"
+              parent="menu_iot_root"
+              action="action_iot_box"
+              sequence="10"/>
+
+    <menuitem id="menu_iot_devices"
+              name="Devices"
+              parent="menu_iot_root"
+              action="action_iot_device"
+              sequence="20"/>
+
+</odoo>

@@ -1,0 +1,110 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_warranty_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 06:40+0000\n"
+"PO-Revision-Date: 2026-11-05 06:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_warranty_sale
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.warranty_extension_wizard_view_form_sale
+msgid "Cancel"
+msgstr "Odustani"
+
+#. module: cyllo_warranty_sale
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.warranty_extension_wizard_view_form_sale
+msgid "Confirm"
+msgstr "Potvrdi"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_sale_order__display_extend_warranty
+msgid "Display Extend Warranty"
+msgstr "Prikaži produženje jamstva"
+
+#. module: cyllo_warranty_sale
+#: model:ir.actions.act_window,name:cyllo_warranty_sale.action_warranty_extension_wizard_sale
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.sale_order_form_view_warranty
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.warranty_extension_wizard_view_form_sale
+msgid "Extend Warranty"
+msgstr "Produži jamstvo"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_sale_order_line__is_under_warranty
+msgid "Is Under Warranty"
+msgstr "U jamstvenom roku"
+
+#. module: cyllo_warranty_sale
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.warranty_extension_wizard_view_form_sale
+msgid "Order Lines"
+msgstr "Stavke naloga"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model,name:cyllo_warranty_sale.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Skladišna kretanja proizvoda(stavke)"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_warranty_extension_wizard__order_id
+msgid "Sale Order"
+msgstr "Prodajni nalog"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_warranty_extension_wizard__line_ids
+msgid "Sale Order Lines"
+msgstr "Stavke prodajnog naloga"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model,name:cyllo_warranty_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Prodajni nalog"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model,name:cyllo_warranty_sale.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Stavka prodajnog naloga"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_sale_order_line__sale_warranty_expiration_date
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_stock_move_line__sale_warranty_expiration_date
+msgid "Sales Warranty Expiration Date"
+msgstr "Datum isteka prodajnog jamstva"
+
+#. module: cyllo_warranty_sale
+#. cyllo-python
+#: code:addons/cyllo_warranty_sale/models/sale_order.py:0
+#, python-format
+msgid ""
+"This Sale Order does not contain any products with a valid warranty to "
+"extend."
+msgstr ""
+"Ovaj prodajni nalog ne sadrži nijedan proizvod s važećim jamstvom za "
+"produženje."
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,help:cyllo_warranty_sale.field_sale_order_line__warranty_extension_days
+msgid "Total number of days added across all warranty extensions."
+msgstr "Ukupan broj dana dodanih kroz sva produljenja jamstva."
+
+#. module: cyllo_warranty_sale
+#: model_terms:ir.ui.view,arch_db:cyllo_warranty_sale.sale_order_form_view_warranty
+msgid "Warranty Expiration"
+msgstr "Istijek jamstva"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model.fields,field_description:cyllo_warranty_sale.field_sale_order_line__warranty_extension_days
+msgid "Warranty Extension (Days)"
+msgstr "Produljenje jamstva (dani)"
+
+#. module: cyllo_warranty_sale
+#: model:ir.model,name:cyllo_warranty_sale.model_warranty_extension_wizard
+msgid "Warranty Extension Wizard"
+msgstr "Čarobnjak za produženje jamstva"

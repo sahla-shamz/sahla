@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Tour Package Detail Page -->
+    <template id="tour_package_detail_page" name="Tour Package Detail">
+        <t t-call="cyllo_vacations.tour_layout">
+            <div class="container my-5">
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/tours">Tours</a></li>
+                        <li class="breadcrumb-item active" t-esc="package.name"/>
+                    </ol>
+                </nav>
+                
+                <div class="row">
+                    <!-- Main Content -->
+                    <div class="col-lg-8">
+                        <!-- Package Header -->
+                        <div class="mb-4">
+                            <h1 class="display-4" t-esc="package.name"/>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fa fa-map-marker text-primary me-2"/>
+                                <span class="h5 mb-0" t-esc="package.destination"/>
+                                <t t-if="package.category_id">
+                                    <span class="badge badge-secondary ms-3" t-esc="package.category_id.name"/>
+                                </t>
+                            </div>
+                            <div class="d-flex align-items-center text-muted">
+                                <i class="fa fa-clock-o me-2"/>
+                                <span><t t-esc="package.duration_days"/> Days / <t t-esc="package.duration_nights"/> Nights</span>
+                                <t t-if="package.tag_ids">
+                                    <span class="ms-3">
+                                        <t t-foreach="package.tag_ids" t-as="tag">
+                                            <span class="badge badge-info me-1" t-esc="tag.name"/>
+                                        </t>
+                                    </span>
+                                </t>
+                            </div>
+                        </div>
+                        
+                        <!-- Main Image -->
+                        <t t-if="package.image_1920">
+                            <div class="mb-4">
+                                <img class="img-fluid rounded" t-att-src="image_data_uri(package.image_1024)" t-att-alt="package.name"/>
+                            </div>
+                        </t>
+                        
+                        <!-- Gallery -->
+                        <t t-if="package.image_ids">
+                            <div class="row mb-4">
+                                <t t-foreach="package.image_ids[:4]" t-as="img">
+                                    <div class="col-3">
+                                        <img class="img-fluid rounded" t-att-src="image_data_uri(img.image_1920)" t-att-alt="img.name or package.name"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                        
+                        <!-- Description -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h4 class="mb-0"><i class="fa fa-info-circle"/> Package Overview</h4>
+                            </div>
+                            <div class="card-body">
+                                <t t-raw="package.description"/>
+                            </div>
+                        </div>
+                        
+                        <!-- Itinerary -->
+                        <t t-if="package.itinerary_ids">
+                            <div class="card mb-4 tour-itinerary-section">
+                                <div class="card-header text-white">
+                                    <h4 class="mb-0">
+                                        <i class="fa fa-map-signs me-2"/>
+                                        Tour Itinerary
+                                        <small class="ms-2 opacity-75" style="font-size:0.75rem;">
+                                            <t t-esc="len(package.itinerary_ids)"/> Day<t t-if="len(package.itinerary_ids) != 1">s</t>
+                                        </small>
+                                    </h4>
+                                </div>
+                                <div class="card-body p-3 p-md-4">
+                                    <div class="accordion tour-itinerary-timeline" id="itineraryAccordion">
+                                        <t t-foreach="package.itinerary_ids" t-as="day">
+                                            <div class="accordion-item tour-itin-item mb-2">
+
+                                                <!-- Header -->
+                                                <h2 class="accordion-header" t-attf-id="heading-{{day.id}}">
+                                                    <button
+                                                        type="button"
+                                                        class="accordion-button collapsed"
+                                                        data-bs-toggle="collapse"
+                                                        t-attf-data-bs-target="#collapse-{{day.id}}"
+                                                        aria-expanded="false"
+                                                        t-attf-aria-controls="collapse-{{day.id}}">
+                                                        <!-- Day badge (timeline dot) -->
+                                                        <span class="tour-itin-day-badge">
+                                                            <small>Day</small>
+                                                            <t t-esc="day.day_number"/>
+                                                        </span>
+                                                        <!-- Title -->
+                                                        <span class="tour-itin-title">
+                                                            <t t-esc="day.name"/>
+                                                        </span>
+                                                        <!-- Quick pills (desktop) -->
+                                                        <span class="tour-itin-pills d-none d-md-flex">
+                                                            <t t-if="day.location">
+                                                                <span class="tour-itin-pill">
+                                                                    <i class="fa fa-map-marker text-danger"/>
+                                                                    <t t-esc="day.location"/>
+                                                                </span>
+                                                            </t>
+                                                            <t t-if="day.hotel_id">
+                                                                <span class="tour-itin-pill">
+                                                                    <i class="fa fa-bed text-primary"/>
+                                                                    <t t-esc="day.hotel_id.name"/>
+                                                                </span>
+                                                            </t>
+                                                            <t t-if="day.transportation_id">
+                                                                <span class="tour-itin-pill">
+                                                                    <i class="fa fa-bus text-info"/>
+                                                                    <t t-esc="day.transportation_id.name"/>
+                                                                </span>
+                                                            </t>
+                                                        </span>
+                                                    </button>
+                                                </h2>
+
+                                                <!-- Body -->
+                                                <div
+                                                    t-attf-id="collapse-{{day.id}}"
+                                                    class="accordion-collapse collapse"
+                                                    t-attf-aria-labelledby="heading-{{day.id}}"
+                                                    data-bs-parent="#itineraryAccordion">
+                                                    <div class="tour-itin-body">
+
+                                                        <!-- Description -->
+                                                        <t t-if="day.description">
+                                                            <div class="tour-itin-description">
+                                                                <t t-raw="day.description"/>
+                                                            </div>
+                                                        </t>
+
+                                                        <!-- Activities -->
+                                                        <t t-if="day.activities">
+                                                            <div class="tour-itin-activities">
+                                                                <h6><i class="fa fa-flag me-1"/>Activities</h6>
+                                                                <p t-esc="day.activities"/>
+                                                            </div>
+                                                        </t>
+
+                                                        <!-- Detail tiles -->
+                                                        <div class="tour-itin-details">
+                                                            <!-- Timing -->
+                                                            <t t-if="day.start_time or day.end_time">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-time">
+                                                                        <i class="fa fa-clock-o"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Timing</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-if="day.start_time">
+                                                                                <t t-esc="'%02d:%02d' % (int(day.start_time), int((day.start_time % 1) * 60))"/>
+                                                                            </t>
+                                                                            <t t-if="day.start_time and day.end_time"> – </t>
+                                                                            <t t-if="day.end_time">
+                                                                                <t t-esc="'%02d:%02d' % (int(day.end_time), int((day.end_time % 1) * 60))"/>
+                                                                            </t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                            <!-- Location -->
+                                                            <t t-if="day.location or day.start_location or day.end_location">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-location">
+                                                                        <i class="fa fa-map-marker"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Location</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-if="day.location"><t t-esc="day.location"/></t>
+                                                                            <t t-if="day.start_location and day.end_location">
+                                                                                <br/><t t-esc="day.start_location"/> → <t t-esc="day.end_location"/>
+                                                                            </t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                            <!-- Hotel -->
+                                                            <t t-if="day.hotel_id">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-hotel">
+                                                                        <i class="fa fa-bed"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Hotel</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-esc="day.hotel_id.name"/>
+                                                                            <t t-if="day.accommodation">
+                                                                                <br/><span class="text-muted" style="font-size:0.78rem;"><t t-esc="day.accommodation"/></span>
+                                                                            </t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                            <!-- Transportation -->
+                                                            <t t-if="day.transportation_id">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-transport">
+                                                                        <i class="fa fa-bus"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Transport</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-esc="day.transportation_id.name"/>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                            <!-- Meals -->
+                                                            <t t-if="day.meal_ids or day.meals">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-meals">
+                                                                        <i class="fa fa-cutlery"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Meals</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-if="day.meal_ids">
+                                                                                <t t-foreach="day.meal_ids" t-as="meal">
+                                                                                    <t t-esc="meal.name"/><t t-if="not meal_last">, </t>
+                                                                                </t>
+                                                                            </t>
+                                                                            <t t-elif="day.meals"><t t-esc="day.meals"/></t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                            <!-- Attractions -->
+                                                            <t t-if="day.attraction_ids">
+                                                                <div class="tour-itin-tile">
+                                                                    <div class="tour-itin-tile-icon icon-attract">
+                                                                        <i class="fa fa-camera"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <div class="tour-itin-tile-label">Attractions</div>
+                                                                        <div class="tour-itin-tile-value">
+                                                                            <t t-foreach="day.attraction_ids" t-as="attr">
+                                                                                <t t-esc="attr.name"/><t t-if="not attr_last">, </t>
+                                                                            </t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                        </div>
+
+                                                        <!-- Notes -->
+                                                        <t t-if="day.notes">
+                                                            <div class="tour-itin-notes">
+                                                                <div class="tour-itin-notes-label">
+                                                                    <i class="fa fa-sticky-note me-1"/>Notes
+                                                                </div>
+                                                                <p t-esc="day.notes"/>
+                                                            </div>
+                                                        </t>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        
+                        <!-- Inclusions & Exclusions -->
+                        <div class="row mb-4">
+                            <t t-if="package.inclusion_ids">
+                                <div class="col-md-6">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-success text-white">
+                                            <h5 class="mb-0"><i class="fa fa-check-circle"/> Inclusions</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <ul class="list-unstyled">
+                                                <t t-foreach="package.inclusion_ids" t-as="inclusion">
+                                                    <li class="mb-2">
+                                                        <i t-attf-class="fa {{inclusion.icon or 'fa-check'}} text-success"/> 
+                                                        <t t-esc="inclusion.name"/>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-if="package.exclusion_ids">
+                                <div class="col-md-6">
+                                    <div class="card h-100">
+                                        <div class="card-header bg-danger text-white">
+                                            <h5 class="mb-0"><i class="fa fa-times-circle"/> Exclusions</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <ul class="list-unstyled">
+                                                <t t-foreach="package.exclusion_ids" t-as="exclusion">
+                                                    <li class="mb-2">
+                                                        <i t-attf-class="fa {{exclusion.icon or 'fa-times'}} text-danger"/> 
+                                                        <t t-esc="exclusion.name"/>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        
+                        <!-- Terms and Conditions & Cancellation Policy -->
+                        <t t-if="package.terms_conditions or package.cancellation_policy">
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="card tour-policy-card">
+                                        <div class="card-body p-4">
+                                            <ul class="nav nav-tabs mb-3" id="policyTabs" role="tablist">
+                                                <t t-if="package.terms_conditions">
+                                                    <li class="nav-item" role="presentation">
+                                                        <button class="nav-link active tour-policy-tab-link" id="terms-tab" data-bs-toggle="tab" data-bs-target="#terms-content" type="button" role="tab" aria-controls="terms-content" aria-selected="true">
+                                                            <i class="fa fa-file-text-o me-2"/>Terms &amp; Conditions
+                                                        </button>
+                                                    </li>
+                                                </t>
+                                                <t t-if="package.cancellation_policy">
+                                                    <li class="nav-item" role="presentation">
+                                                        <button t-attf-class="nav-link tour-policy-tab-link #{'active' if not package.terms_conditions else ''}" id="cancel-tab" data-bs-toggle="tab" data-bs-target="#cancel-content" type="button" role="tab" aria-controls="cancel-content" aria-selected="false">
+                                                            <i class="fa fa-ban me-2"/>Cancellation Policy
+                                                        </button>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                            <div class="tab-content" id="policyTabContent">
+                                                <t t-if="package.terms_conditions">
+                                                    <div class="tab-pane fade show active" id="terms-content" role="tabpanel" aria-labelledby="terms-tab">
+                                                        <t t-raw="package.terms_conditions"/>
+                                                    </div>
+                                                </t>
+                                                <t t-if="package.cancellation_policy">
+                                                    <div t-attf-class="tab-pane fade #{'show active' if not package.terms_conditions else ''}" id="cancel-content" role="tabpanel" aria-labelledby="cancel-tab">
+                                                        <t t-raw="package.cancellation_policy"/>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <!-- Price Card -->
+                        <div class="card mb-4 sticky-top" style="top: 20px;">
+                            <div class="card-body">
+                                <div class="text-center mb-3">
+                                    <h2 class="text-primary mb-0">
+                                        <t t-esc="package.currency_id.symbol"/>
+                                        <t t-esc="'{:,.2f}'.format(package.base_price)"/>
+                                    </h2>
+                                    <t t-if="package.price_type == 'per_person'">
+                                        <small class="text-muted">per person</small>
+                                    </t>
+                                </div>
+                                
+                                <t t-if="package.price_type == 'per_person' and (package.adult_price or package.child_price or package.infant_price)">
+                                    <div class="mb-3 small">
+                                        <t t-if="package.adult_price">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Adult:</span>
+                                                <span class="font-weight-bold">
+                                                    <t t-esc="package.currency_id.symbol"/><t t-esc="'{:,.2f}'.format(package.adult_price)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                        <t t-if="package.child_price">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Child:</span>
+                                                <span class="font-weight-bold">
+                                                    <t t-esc="package.currency_id.symbol"/><t t-esc="'{:,.2f}'.format(package.child_price)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                        <t t-if="package.infant_price">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Infant:</span>
+                                                <span class="font-weight-bold">
+                                                    <t t-esc="package.currency_id.symbol"/><t t-esc="'{:,.2f}'.format(package.infant_price)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                                
+                                <hr/>
+                                
+                                <div class="mb-3">
+                                    <i class="fa fa-clock-o"/> <span><t t-esc="package.duration_days"/> Days / <t t-esc="package.duration_nights"/> Nights</span>
+                                </div>
+                                
+                                <t t-if="package.min_persons or package.max_persons">
+                                    <div class="mb-3">
+                                        <i class="fa fa-users"/> 
+                                        <t t-if="package.min_persons and package.max_persons">
+                                            Min: <t t-esc="package.min_persons"/> - Max: <t t-esc="package.max_persons"/> persons
+                                        </t>
+                                        <t t-elif="package.min_persons">
+                                            Min: <t t-esc="package.min_persons"/> persons
+                                        </t>
+                                        <t t-elif="package.max_persons">
+                                            Max: <t t-esc="package.max_persons"/> persons
+                                        </t>
+                                    </div>
+                                </t>
+                                
+                                <div class="d-grid gap-2">
+                                    <a t-if="request.env.user._is_public()" href="/web/login" class="btn btn-primary btn-lg btn-block">
+                                        <i class="fa fa-calendar-check-o"/>
+                                        <t t-if="package.option_ids"> Customize &amp; Book</t>
+                                        <t t-else=""> Book Now</t>
+                                    </a>
+                                    <a t-else="" t-attf-href="/tour/booking/{{package.id}}" class="btn btn-primary btn-lg btn-block">
+                                        <i class="fa fa-calendar-check-o"/>
+                                        <t t-if="package.option_ids"> Customize &amp; Book</t>
+                                        <t t-else=""> Book Now</t>
+                                    </a>
+                                    <a t-attf-href="/tour/inquiry?package_id={{package.id}}" class="btn btn-outline-primary btn-block">
+                                        <i class="fa fa-envelope"/> Send Inquiry
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <t t-if="package.option_ids">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fa fa-sliders"/> Customizable Choices</h5>
+                                </div>
+                                <div class="card-body">
+                                    <t t-foreach="package.option_ids" t-as="option">
+                                        <t t-if="option.active and option.line_ids">
+                                            <div class="mb-3">
+                                                <strong t-esc="option.name"/>
+                                                <ul class="list-unstyled small mb-0 mt-1">
+                                                    <t t-foreach="option.line_ids[:3]" t-as="line">
+                                                        <li class="d-flex justify-content-between">
+                                                            <span t-esc="line.name"/>
+                                                            <t t-if="line.price_extra">
+                                                                <span>
+                                                                    <t t-esc="package.currency_id.symbol"/>
+                                                                    <t t-esc="'{:,.2f}'.format(line.price_extra)"/>
+                                                                </span>
+                                                            </t>
+                                                        </li>
+                                                    </t>
+                                                </ul>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                        <!-- Contact Card -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fa fa-phone"/> Need Help?</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-2">Have questions? Contact us!</p>
+                                <p class="mb-1"><i class="fa fa-envelope"/> <t t-esc="package.company_id.email or 'info@yourcompany.com'"/></p>
+                                <p class="mb-0"><i class="fa fa-phone"/> <t t-esc="package.company_id.phone or '+1234567890'"/></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Packages -->
+                <t t-if="related_packages">
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h2 class="mb-4">Related Packages</h2>
+                        </div>
+                        <t t-foreach="related_packages" t-as="package">
+                            <t t-call="cyllo_vacations.tour_package_card"/>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    
+</odoo>
+

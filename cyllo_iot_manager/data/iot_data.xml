@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Add IoT User group to default internal users -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('cyllo_iot_manager.group_iot_user'))]"/>
+    </record>
+
+    <!-- Server action: Push Work Order to IoT Display -->
+    <record id="action_push_workorder_to_display" model="ir.actions.server">
+        <field name="name">Push to IoT Display</field>
+        <field name="model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_push_to_iot_display()
+        </field>
+    </record>
+
+    <!-- Server action: Push Manufacturing Order to IoT Display -->
+    <record id="action_push_mo_to_display" model="ir.actions.server">
+        <field name="name">Push to IoT Display</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_push_to_iot_display()
+        </field>
+    </record>
+
+    <!-- Cron: reconnect known boxes that dropped offline -->
+    <record id="cron_iot_reconnect_boxes" model="ir.cron">
+        <field name="name">IoT Box: Auto-Reconnect</field>
+        <field name="model_id" ref="cyllo_iot_manager.model_iot_box"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_reconnect_boxes()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+        <field name="priority">100</field>
+    </record>
+
+    <!-- Cron: scan network and auto-add new boxes -->
+    <!-- Auto-discover disabled: would silently steal Pi from other databases.
+         Users connect IoT boxes manually via IoT → IoT Boxes → Scan button. -->
+    <record id="cron_iot_auto_discover" model="ir.cron">
+        <field name="name">IoT Box: Auto-Discover (disabled)</field>
+        <field name="model_id" ref="cyllo_iot_manager.model_iot_box"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_discover()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+        <field name="priority">100</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cyllo_store_install_log_tree" model="ir.ui.view">
+        <field name="name">cyllo.store.install.log.tree</field>
+        <field name="model">cyllo.store.install.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="create_date" string="Date"/>
+                <field name="user_id"/>
+                <field name="app_name"/>
+                <field name="technical_name"/>
+                <field name="version"/>
+                <field name="mode"/>
+                <field name="state"/>
+                <field name="folder"/>
+                <field name="created" optional="hide"/>
+                <field name="skipped" optional="hide"/>
+                <field name="message" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_cyllo_store_install_log_form" model="ir.ui.view">
+        <field name="name">cyllo.store.install.log.form</field>
+        <field name="model">cyllo.store.install.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="app_name"/>
+                            <field name="technical_name"/>
+                            <field name="version"/>
+                        </group>
+                        <group>
+                            <field name="mode"/>
+                            <field name="state"/>
+                            <field name="folder"/>
+                            <field name="source_url"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="created"/>
+                        <field name="skipped"/>
+                        <field name="message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cyllo_store_consent_tree" model="ir.ui.view">
+        <field name="name">cyllo.store.consent.tree</field>
+        <field name="model">cyllo.store.consent</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="create_date" string="Date"/>
+                <field name="user_id"/>
+                <field name="app_name"/>
+                <field name="technical_name"/>
+                <field name="app_version"/>
+                <field name="mode"/>
+                <field name="folder"/>
+                <field name="notice_version" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_cyllo_store_install_log" model="ir.actions.act_window">
+        <field name="name">Install Log</field>
+        <field name="res_model">cyllo.store.install.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_cyllo_store_consent" model="ir.actions.act_window">
+        <field name="name">Install Consents</field>
+        <field name="res_model">cyllo.store.consent</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_cyllo_store_audit" name="Cyllo App Store"
+              parent="base.menu_administration" sequence="90"
+              groups="base.group_system"/>
+    <menuitem id="menu_cyllo_store_install_log" name="Install Log"
+              parent="menu_cyllo_store_audit" action="action_cyllo_store_install_log"
+              sequence="10"/>
+    <menuitem id="menu_cyllo_store_consent" name="Install Consents"
+              parent="menu_cyllo_store_audit" action="action_cyllo_store_consent"
+              sequence="20"/>
+</odoo>

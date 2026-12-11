@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website menu item to access venues list page -->
+    <record id="menu_venue_booking" model="website.menu">
+        <field name="name">Venues</field>
+        <field name="url">/venues</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">200</field>
+    </record>
+
+    <!--    Template for the Venue booking page-->
+    <template id="venue_booking_page" name="Venue Booking">
+        <t t-call="website.layout">
+            <div id="wrap" class="wrap venue-booking-widget">
+                <div class="container pt-4">
+                    <nav aria-label="breadcrumb" class="mb-4">
+                        <ol class="breadcrumb bg-transparent p-0">
+                            <li class="breadcrumb-item"><a href="/venues" class="text-decoration-none">Venues</a></li>
+                            <t t-if="selected_venue">
+                                <li class="breadcrumb-item"><a t-attf-href="/venues/#{selected_venue.id}" class="text-decoration-none"><span t-field="selected_venue.name"/></a></li>
+                            </t>
+                            <li class="breadcrumb-item active" aria-current="page">Venue Booking</li>
+                        </ol>
+                    </nav>
+                    <h1 class="head text-center mb-5">
+                        <b>Venue Booking</b>
+                    </h1>
+                    <section class="s_website_form_static">
+                        <div class="container s_allow_columns">
+                            <div class="row">
+                                <div class="col-lg-8 offset-lg-2">
+                                    <div class="body" t-ref="body">
+                                        <form id="booking_form" action="/booking/submit" method="post" class="o_mark_required" data-mark="*">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required" data-type="datetime">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="from_date">
+                                                            <span class="s_website_form_label_content">From Date</span>
+                                                            <span class="s_website_form_mark"> *</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <input id="from_date" type="datetime-local" class="datetimepicker form-control s_website_form_input"
+                                                                   name="from_date" required="true" value="2026-01-01T09:00"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required" data-type="datetime">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="to_date">
+                                                            <span class="s_website_form_label_content">To Date</span>
+                                                            <span class="s_website_form_mark"> *</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <input id="to_date" type="datetime-local" class="form-control s_website_form_input"
+                                                                   name="to_date" required="true" value="2026-01-01T09:00"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required" data-type="selection">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="venue_type">
+                                                            <span class="s_website_form_label_content">Venue</span>
+                                                            <span class="s_website_form_mark"> *</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <select name="venue_type" id="venue_type" class="form-control s_website_form_input" required="true">
+                                                                <option value="">Select Venue</option>
+                                                                <t t-foreach="venue_ids" t-as="venue_id">
+                                                                    <option t-esc="venue_id.name" t-att-value="venue_id.id" t-att-selected="venue_id.id == selected_venue_id"/>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_required" data-type="selection">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="booking_type">
+                                                            <span class="s_website_form_label_content">Booking Type</span>
+                                                            <span class="s_website_form_mark"> *</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <select name="booking_type" id="booking_type" class="form-control s_website_form_input" required="true">
+                                                                <option value="">Choose Booking Type</option>
+                                                                <option value="day">Day</option>
+                                                                <option value="hour">Hour</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-4 py-2 col-12 s_website_form_submit d-flex justify-content-end">
+                                                    <button type="submit" class="btn btn-primary">Confirm</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- Template used to redirect the booking page into success -->
+    <template id="venue_booking_success_page" name="Venue Booking Thank You">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="s_text_block pt40 pb40 o_colored_level" data-snippet="s_text_block">
+                    <div class="container s_allow_columns">
+                        <div class="row">
+                            <div class="col-lg-7 col-xl-6 mx-auto">
+                                <span class="d-block fa fa-4x fa-calendar-check mx-auto rounded-circle bg-primary"></span><br/>
+                                <h1 class="text-center">Thank You!</h1>
+                                <div class="pb16 pt16 s_hr" data-snippet="s_hr" data-name="Separator">
+                                    <hr class="mx-auto border-top w-50 border-dark text-center"/>
+                                </div>
+                                <h5 class="text-center">
+                                    <span class="fa fa-check-circle"/>
+                                    <span>Your venue booking has been created <b>successfully</b></span>
+                                </h5>
+                                <p class="text-center">We will get back to you shortly to confirm the details.</p>
+                                <p class="text-center">
+                                    <a href="/venue/booking" class="btn btn-primary">Back to Booking</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Template for the Venues catalog list page -->
+    <template id="venues_list_page" name="Venues">
+        <t t-call="website.layout">
+            <div id="wrap" class="wrap venues-list-widget">
+                <div class="container py-5">
+                    <h1 class="head text-center mb-5 text-uppercase fw-bold" style="letter-spacing: 2px;">
+                        Our Venues
+                    </h1>
+                    <div class="row">
+                        <t t-foreach="venues" t-as="venue">
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius: 12px; overflow: hidden; background: #fff;">
+                                    <div class="position-relative" style="height: 220px; overflow: hidden;">
+                                        <t t-if="venue.image">
+                                            <img t-attf-src="/web/image/venue/#{venue.id}/image" class="card-img-top w-100 h-100" style="object-fit: cover; transition: transform 0.5s ease;" alt="Venue Image"/>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light text-muted">
+                                                <i class="fa fa-picture-o fa-3x"></i>
+                                            </div>
+                                        </t>
+                                        <div class="position-absolute top-0 right-0 bg-primary text-white px-3 py-1 mt-3 me-3 fw-bold" style="border-radius: 20px; font-size: 0.85rem; z-index: 2;">
+                                            <span t-field="venue.venue_type_id.name"/>
+                                        </div>
+                                    </div>
+                                    <div class="card-body d-flex flex-column p-4">
+                                        <h4 class="card-title fw-bold mb-2">
+                                            <a t-attf-href="/venues/#{venue.id}" class="text-dark text-decoration-none" t-field="venue.name"/>
+                                        </h4>
+                                        <p class="card-text text-muted mb-3" style="font-size: 0.95rem;">
+                                            <i class="fa fa-map-marker text-danger me-2"></i>
+                                            <span t-field="venue.venue_location"/>
+                                        </p>
+                                        <div class="mt-auto border-top pt-3">
+                                            <div class="row align-items-center">
+                                                <div class="col-7">
+                                                    <span class="text-muted d-block" style="font-size: 0.8rem;">Starting at</span>
+                                                    <span class="fw-bold text-primary" style="font-size: 1.1rem;">
+                                                        <span t-field="venue.venue_charge_hour" t-options="{'widget': 'monetary', 'display_currency': venue.currency_id}"/> / Hr
+                                                    </span>
+                                                </div>
+                                                <div class="col-5 text-end">
+                                                    <a t-attf-href="/venues/#{venue.id}" class="btn btn-outline-primary btn-sm px-3" style="border-radius: 20px;">Details</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Template for the Venue detail page -->
+    <template id="venue_detail_page" name="Venue Detail">
+        <t t-call="website.layout">
+            <div id="wrap" class="wrap venue-detail-widget">
+                <div class="container py-5">
+                    <nav aria-label="breadcrumb" class="mb-4">
+                        <ol class="breadcrumb bg-transparent p-0">
+                            <li class="breadcrumb-item"><a href="/venues" class="text-decoration-none">Venues</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><span t-field="venue.name"/></li>
+                        </ol>
+                    </nav>
+
+                    <div class="row">
+                        <div class="col-lg-7 mb-4">
+                            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 16px;">
+                                <t t-if="venue.image">
+                                    <img t-attf-src="/web/image/venue/#{venue.id}/image" class="img-fluid w-100" style="max-height: 480px; object-fit: cover;" alt="Venue Image"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="w-100 d-flex align-items-center justify-content-center bg-light text-muted" style="height: 400px;">
+                                        <i class="fa fa-picture-o fa-5x"></i>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 mb-4">
+                            <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 16px; background: #fff;">
+                                <div class="mb-3">
+                                    <span class="badge bg-primary px-3 py-2 fs-6" style="border-radius: 20px;">
+                                        <span t-field="venue.venue_type_id.name"/>
+                                    </span>
+                                </div>
+                                <h1 class="fw-bold mb-3" t-field="venue.name"/>
+                                <p class="text-muted fs-5 mb-4">
+                                    <i class="fa fa-map-marker text-danger me-2"></i>
+                                    <span t-field="venue.venue_location"/>
+                                </p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6">
+                                        <div class="p-3 bg-light rounded text-center">
+                                            <i class="fa fa-users text-primary mb-2" style="font-size: 1.5rem;"></i>
+                                            <div class="text-muted" style="font-size: 0.85rem;">Capacity</div>
+                                            <div class="fw-bold fs-5" t-esc="venue.capacity or 'N/A'"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-3 bg-light rounded text-center">
+                                            <i class="fa fa-chair text-primary mb-2" style="font-size: 1.5rem;"></i>
+                                            <div class="text-muted" style="font-size: 0.85rem;">Seating</div>
+                                            <div class="fw-bold fs-5" t-esc="venue.seating or 'N/A'"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="border-top border-bottom py-3 mb-4">
+                                    <div class="row align-items-center mb-2">
+                                        <div class="col-6 text-muted">Charge per Hour:</div>
+                                        <div class="col-6 text-end fw-bold text-dark fs-5">
+                                            <span t-field="venue.venue_charge_hour" t-options="{'widget': 'monetary', 'display_currency': venue.currency_id}"/>
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center mb-2">
+                                        <div class="col-6 text-muted">Charge per Day:</div>
+                                        <div class="col-6 text-end fw-bold text-dark fs-5">
+                                            <span t-field="venue.venue_charge_day" t-options="{'widget': 'monetary', 'display_currency': venue.currency_id}"/>
+                                        </div>
+                                    </div>
+                                    <t t-if="venue.open_time or venue.closed_time">
+                                        <div class="row align-items-center">
+                                            <div class="col-6 text-muted">Operating Hours:</div>
+                                            <div class="col-6 text-end fw-bold text-dark" style="font-size: 0.95rem;">
+                                                <span t-esc="('%02d:%02d' % (int(venue.open_time), int((venue.open_time - int(venue.open_time)) * 60)))"/> - 
+                                                <span t-esc="('%02d:%02d' % (int(venue.closed_time), int((venue.closed_time - int(venue.closed_time)) * 60)))"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="mt-auto">
+                                    <a t-attf-href="/venue/booking?venue_id=#{venue.id}" class="btn btn-primary btn-lg w-100 fw-bold py-3" style="border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                                        Book Venue Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-if="venue.venue_line_ids">
+                        <div class="row mt-5">
+                            <div class="col-12">
+                                <h3 class="fw-bold mb-4">Included Amenities</h3>
+                                <div class="row g-3">
+                                    <t t-foreach="venue.venue_line_ids" t-as="line">
+                                        <div class="col-md-4 col-sm-6">
+                                            <div class="p-3 bg-white shadow-sm border rounded d-flex align-items-center justify-content-between" style="border-radius: 10px;">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 d-flex align-items-center justify-content-center me-3" style="width: 38px; height: 38px;">
+                                                        <i class="fa fa-check"></i>
+                                                    </div>
+                                                    <div>
+                                                        <span class="fw-bold text-dark" t-field="line.amenities_id.name"/>
+                                                        <small class="text-muted d-block">Qty: <span t-esc="int(line.quantity)"/></small>
+                                                    </div>
+                                                </div>
+                                                <t t-if="line.amount">
+                                                    <span class="badge bg-secondary">
+                                                        <span t-field="line.amount" t-options="{'widget': 'monetary', 'display_currency': venue.currency_id}"/>
+                                                    </span>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

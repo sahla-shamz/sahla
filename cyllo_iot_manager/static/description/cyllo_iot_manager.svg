@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 850 850"
+   version="1.1"
+   id="svg8"
+   sodipodi:docname="cyllo_iot_manager.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061435+dcaf3e7d9e)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs8" />
+  <sodipodi:namedview
+     id="namedview8"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.82484929"
+     inkscape:cx="470.99513"
+     inkscape:cy="475.23833"
+     inkscape:window-width="1920"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g6" />
+  <g
+     transform="matrix(0.70265878,0,0,0.70265878,126.37002,126.37002)"
+     id="g8">
+    <g
+       transform="matrix(1.4123023,0,0,1.4123023,-168.2883,-163.04413)"
+       id="g7">
+      <g
+         transform="matrix(2.3538889,0,0,2.3538889,-923.98465,-89.611261)"
+         id="g3">
+        <circle
+           cx="571"
+           cy="133.68324"
+           r="22"
+           style="fill:#cfd380;fill-opacity:1"
+           id="circle1" />
+        <g
+           stroke="#9ea700"
+           stroke-width="14"
+           fill="none"
+           stroke-linecap="round"
+           transform="translate(146,-71.31675)"
+           style="stroke:#bcbba7;stroke-opacity:1"
+           id="g2">
+          <path
+             d="m 385,169 a 55,55 0 0 1 80,0"
+             style="fill:none;stroke:#cfd380;stroke-opacity:1"
+             id="path1" />
+          <path
+             d="m 360,144 a 95,95 0 0 1 130,0"
+             style="stroke:#cfd380;stroke-opacity:1"
+             id="path2" />
+        </g>
+      </g>
+      <g
+         id="g6">
+        <rect
+           x="19.92481"
+           y="310.34558"
+           width="800.3222"
+           height="517.85553"
+           rx="70.616669"
+           style="fill:#cfd380;fill-opacity:1;stroke-width:2.35389"
+           id="rect3" />
+        <rect
+           x="90.541512"
+           y="380.96222"
+           width="659.08887"
+           height="376.62222"
+           rx="37.662224"
+           style="fill:#9fa70f;fill-opacity:1;stroke-width:2.35389"
+           id="rect4" />
+        <circle
+           cx="267.08325"
+           cy="569.27332"
+           r="28.246666"
+           style="fill:#f0f3b4;fill-opacity:1;stroke-width:2.35389"
+           id="circle4" />
+        <circle
+           cx="420.086"
+           cy="569.27332"
+           r="28.246666"
+           style="fill:#f0f3b4;fill-opacity:1;stroke-width:2.35389"
+           id="circle5" />
+        <circle
+           cx="573.08875"
+           cy="569.27332"
+           r="28.246666"
+           style="fill:#f0f3b4;fill-opacity:1;stroke-width:2.35389"
+           id="circle6" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Kitchen Display</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #21262d;
+  --border: #30363d;
+  --border2: #484f58;
+  --accent: #58a6ff;
+  --green: #2ea043;
+  --orange: #d29922;
+  --red: #f85149;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #484f58;
+  --r: 12px;
+}
+
+/* Overlays */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 100;
+  padding: 32px;
+  text-align: center;
+}
+.overlay.hidden {
+  display: none;
+}
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.ov-icon { font-size: 56px; }
+.ov-title { font-size: 22px; font-weight: 700; }
+.ov-sub { font-size: 14px; color: var(--text2); max-width: 420px; line-height: 1.6; white-space: pre-line; }
+.ov-btn {
+  padding: 14px 32px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: var(--r);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Login Screen */
+#screen-login {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 90;
+  padding: 32px;
+}
+#screen-login.hidden {
+  display: none;
+}
+.login-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.login-title { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+.login-field {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px 14px;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+}
+.login-field:focus { border-color: var(--accent); }
+.login-btn {
+  padding: 13px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.login-err { font-size: 13px; color: var(--red); text-align: center; min-height: 18px; }
+.login-hint { font-size: 12px; color: var(--text3); text-align: center; }
+
+/* Main Header */
+.header-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.header-subtitle {
+  font-size: 14px;
+  color: var(--text2);
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-badge {
+  background: rgba(88, 166, 255, 0.15);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.header-close-btn {
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.header-close-btn:hover {
+  opacity: 0.9;
+}
+
+/* Kanban Layout */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+#app.hidden {
+  display: none;
+}
+.board-container {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+.kanban-column {
+  flex: 0 0 380px;
+  min-width: 300px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s;
+  height: 100%;
+}
+.kanban-column.drag-over {
+  background: var(--bg3);
+  border-color: var(--accent);
+}
+.column-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(22, 27, 34, 0.5);
+}
+.column-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.column-badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  min-width: 24px;
+  text-align: center;
+}
+.column-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.column-body::-webkit-scrollbar {
+  width: 6px;
+}
+.column-body::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+.column-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  font-size: 14px;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+/* Kanban Cards */
+.kitchen-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+.kitchen-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.card-header-bar {
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #fff;
+}
+.card-header-bar.bg_blue   { background: #23354f; }
+.card-header-bar.bg_green  { background: #163625; }
+.card-header-bar.bg_red    { background: #401f1f; }
+.card-header-bar.bg_grey   { background: #2c2c2c; }
+
+.card-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.card-ref {
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+.card-meta-list {
+  list-style: none;
+  font-size: 11px;
+  opacity: 0.8;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.card-header-right {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.card-body-box {
+  background: #ffffff;
+  color: #1f2937;
+  margin: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-line-item {
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: #1f2937;
+  width: 100%;
+}
+.card-line-item.line-through {
+  text-decoration: line-through;
+  color: #9ca3af;
+  font-weight: 500;
+}
+.card-remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background-color 0.15s;
+}
+.card-remove-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Toast Messages */
+.toasts {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.toast {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  min-width: 200px;
+  max-width: 320px;
+  animation: tin .2s ease;
+}
+.toast.s { border-left: 3px solid var(--green); }
+.toast.e { border-left: 3px solid var(--red); }
+.toast.i { border-left: 3px solid var(--accent); }
+@keyframes tin {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="ov-loading">
+  <div class="spinner"></div>
+  <div class="ov-title">Kitchen Display</div>
+  <div class="ov-sub" id="ov-msg">Connecting...</div>
+</div>
+
+<div class="overlay hidden" id="ov-error">
+  <div class="ov-icon"></div>
+  <div class="ov-title" id="ov-etitle">Error</div>
+  <div class="ov-sub" id="ov-emsg"></div>
+  <button class="ov-btn" onclick="location.reload()">Retry</button>
+</div>
+
+<!-- Cyllo Login -->
+<div id="screen-login" class="hidden">
+  <div style="font-size:48px"></div>
+  <div class="login-card">
+    <div class="login-title">Kitchen Display Login</div>
+    <input class="login-field" id="kd-db" placeholder="Database name" autocomplete="off">
+    <input class="login-field" id="kd-user" placeholder="Cyllo username" autocomplete="off">
+    <input class="login-field" id="kd-pass" type="password" placeholder="Password">
+    <button class="login-btn" id="kd-login-btn" onclick="doCylloLogin()">Connect</button>
+    <div class="login-err" id="kd-err"></div>
+    <div class="login-hint">Credentials are saved on the Pi and only needed once.</div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app" class="hidden">
+  <div class="header-bar">
+    <div class="header-left">
+      <div class="header-title">Kitchen Screen</div>
+      <div class="header-subtitle" id="pos-title">POS: Loading...</div>
+    </div>
+    <div class="header-right">
+      <span class="header-badge" id="order-count-badge">0 orders</span>
+      <button class="header-close-btn" onclick="closeScreen()">Close</button>
+    </div>
+  </div>
+
+  <div class="board-container" id="board-container"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ─── State ───────────────────────────────────────────────────────────────────
+let cylloUrl = '', cylloDb = '', kitchenPosId = null, kitchenPosName = 'POS Kitchen';
+let orders = [], orderLines = [], stages = [];
+let refreshInterval = null;
+let dragOrderId = null;
+
+// ─── WebSocket — get config from Pi ──────────────────────────────────────────
+let ws, wsDelay = 3000;
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/websocket`);
+  ws.onopen    = () => { wsDelay = 3000; setMsg('Getting configuration...'); };
+  ws.onclose   = () => { setTimeout(connectWS, wsDelay); wsDelay = Math.min(wsDelay*1.5,30000); };
+  ws.onmessage = async ({data}) => {
+    try {
+      const msg = JSON.parse(data);
+      if (msg.type === 'connection_success') {
+        cylloUrl = msg.cyllo_addr || '';
+        cylloDb  = msg.cyllo_db   || '';
+        kitchenPosId   = msg.kitchen_pos_id   || null;
+        kitchenPosName = msg.kitchen_pos_name || 'POS Kitchen';
+        document.getElementById('pos-title').textContent = `POS: ${kitchenPosName}`;
+
+        const dbF = document.getElementById('kd-db');
+        if (dbF && cylloDb) dbF.value = cylloDb;
+
+        if (!cylloUrl) {
+          showError('Not Connected', 'Pi is not connected to Cyllo.\nIoT → IoT Boxes → Connect.');
+          return;
+        }
+        if (!kitchenPosId) {
+          showError('No POS Selected', 'Go to IoT → Devices → this display → Kitchen Display tab → select POS → Save.');
+          return;
+        }
+
+        hideLoading();
+        document.getElementById('app').classList.remove('hidden');
+        await loadKitchenOrders();
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(loadKitchenOrders, 30000);
+      } else if (msg.type === 'kitchen_order_update') {
+        if (msg.data && msg.data.pos_config_id === kitchenPosId) {
+          loadKitchenOrders();
+        }
+      }
+    } catch(e) {}
+  };
+  ws.onerror   = () => {};
+}
+
+// ─── RPC ─────────────────────────────────────────────────────────────────────
+async function rpc(model, method, args, kwargs) {
+  const resp = await fetch('/cyllo/rpc', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      path: `/web/dataset/call_kw/${model}/${method}`,
+      payload: {jsonrpc:'2.0',method:'call',id:1,params:{
+        model, method, args, kwargs: {...(kwargs||{}), context:{lang:'en_US',db:cylloDb}}
+      }}
+    })
+  });
+  const j = await resp.json();
+  if (j.error) throw new Error(j.error.data?.message || j.error.message || JSON.stringify(j.error));
+  return j.result;
+}
+
+// ─── Orders Data ─────────────────────────────────────────────────────────────
+async function loadKitchenOrders() {
+  try {
+    const res = await rpc('pos.order', 'get_details', ['', kitchenPosId, ''], {});
+    orders = res.orders || [];
+    orderLines = res.order_lines || [];
+    stages = res.stages || [];
+    renderBoard();
+  } catch(e) {
+    toast('e', 'Load failed: ' + e.message);
+  }
+}
+
+function getBoardStages() {
+  const allStages = (stages || []);
+  const filtered = allStages.filter(s => s.name !== 'All');
+  
+  const activeStages = filtered
+    .filter(s => !s.is_done && !s.is_cancelled)
+    .sort((a, b) => (a.sequence || 0) - (b.sequence || 0) || (a.id || 0) - (b.id || 0));
+  
+  const doneStages = filtered
+    .filter(s => s.is_done)
+    .sort((a, b) => (a.sequence || 0) - (b.sequence || 0) || (a.id || 0) - (b.id || 0));
+    
+  const cancelledStages = filtered
+    .filter(s => s.is_cancelled)
+    .sort((a, b) => (a.sequence || 0) - (b.sequence || 0) || (a.id || 0) - (b.id || 0));
+    
+  return [...activeStages, ...doneStages, ...cancelledStages];
+}
+
+function getOrderStageId(order) {
+  if (order.kitchen_stage_id && order.kitchen_stage_id[0]) {
+    return order.kitchen_stage_id[0];
+  }
+  return inferStageIdFromLegacyStatus(order);
+}
+
+function inferStageIdFromLegacyStatus(order) {
+  const allStages = (stages || []).filter(s => s.name !== 'All');
+  const doneStage = allStages.find(s => s.is_done);
+  const cancelledStage = allStages.find(s => s.is_cancelled);
+  const activeStages = allStages
+    .filter(s => !s.is_done && !s.is_cancelled)
+    .sort((a, b) => (a.sequence || 0) - (b.sequence || 0) || (a.id || 0) - (b.id || 0));
+    
+  if (order.order_status === 'ready') return doneStage ? doneStage.id : null;
+  if (order.order_status === 'cancel') return cancelledStage ? cancelledStage.id : null;
+  return activeStages[0] ? activeStages[0].id : null;
+}
+
+function renderBoard() {
+  const container = document.getElementById('board-container');
+  container.innerHTML = '';
+
+  const boardStages = getBoardStages();
+  document.getElementById('order-count-badge').textContent = `${orders.length} orders`;
+
+  boardStages.forEach(stage => {
+    const stageOrders = orders.filter(o => getOrderStageId(o) === stage.id);
+    let cardsHtml = '';
+
+    stageOrders.forEach(order => {
+      let headerCls = 'bg_grey';
+      if (stage.is_done) headerCls = 'bg_green';
+      else if (stage.is_cancelled) headerCls = 'bg_red';
+      else headerCls = 'bg_blue';
+
+      let linesHtml = '';
+      (order.lines || []).forEach(lineId => {
+        const line = orderLines.find(l => l.id === lineId);
+        if (line) {
+          const isStriked = (order.order_status === 'waiting' && line.order_status === 'ready');
+          linesHtml += `
+            <button class="card-line-item ${isStriked ? 'line-through' : ''}"
+                    onclick="toggleLineStatus(event, ${line.id}, '${order.order_status}')">
+              <span>${line.qty} x </span> ${escapeHtml(line.full_product_name || line.product_id[1])}
+              ${line.note ? `<br/><span style="font-size: 11px; font-weight: normal; color: #f85149; font-weight: bold;"> Note: ${escapeHtml(line.note)}</span>` : ''}
+            </button>
+          `;
+        }
+      });
+
+      const isRemovable = (stage.is_done || stage.is_cancelled);
+      const removeBtn = isRemovable ? `<button class="card-remove-btn" onclick="removeOrder(event, ${order.id})">×</button>` : '';
+
+      const cardHtml = `
+        <div class="kitchen-card" draggable="true"
+             ondragstart="onDragStart(event, ${order.id})"
+             onclick="advanceOrder(event, ${order.id}, ${stage.id})">
+          ${removeBtn}
+          <div class="card-header-bar ${headerCls}">
+            <div class="card-header-left">
+              <div class="card-ref">${escapeHtml(order.name)}</div>
+              <ul class="card-meta-list">
+                <li>Time: ${escapeHtml(order.hour || '00')}:${escapeHtml(order.minutes || '00')}</li>
+                <li>Table: ${order.table_id ? escapeHtml(order.table_id[1]) : '—'}</li>
+                <li>Floor: ${escapeHtml(order.floor || '—')}</li>
+              </ul>
+            </div>
+            <div class="card-header-right">
+              ${order.user_id ? escapeHtml(order.user_id[1]) : ''}
+            </div>
+          </div>
+          <div class="card-body-box">
+            ${linesHtml}
+          </div>
+        </div>
+      `;
+      cardsHtml += cardHtml;
+    });
+
+    const colDiv = document.createElement('div');
+    colDiv.className = 'kanban-column';
+    colDiv.addEventListener('dragover', onDragOver);
+    colDiv.addEventListener('dragleave', onDragLeave);
+    colDiv.addEventListener('drop', (e) => onDrop(e, stage.id));
+
+    colDiv.innerHTML = `
+      <div class="column-header">
+        <span class="column-title">${escapeHtml(stage.name)}</span>
+        <span class="column-badge">${stageOrders.length}</span>
+      </div>
+      <div class="column-body">
+        ${cardsHtml || '<div class="column-empty">No orders</div>'}
+      </div>
+    `;
+    container.appendChild(colDiv);
+  });
+}
+
+// ─── Drag and Drop ───────────────────────────────────────────────────────────
+function onDragStart(e, orderId) {
+  dragOrderId = orderId;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', String(orderId));
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+
+function onDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+async function onDrop(e, stageId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const orderId = Number(e.dataTransfer.getData('text/plain') || dragOrderId);
+  if (!orderId || !stageId) return;
+
+  try {
+    await rpc('pos.order', 'set_kitchen_stage', [[orderId], stageId], {});
+    toast('s', 'Order stage updated');
+    loadKitchenOrders();
+  } catch(e) {
+    toast('e', 'Failed to move order: ' + e.message);
+  }
+}
+
+// ─── Actions ─────────────────────────────────────────────────────────────────
+async function advanceOrder(e, orderId, currentStageId) {
+  if (e.target.closest('.card-line-item') || e.target.closest('.card-remove-btn')) return;
+
+  const boardStages = getBoardStages();
+  const stagesList = boardStages.filter(s => !s.is_cancelled);
+  
+  const idx = stagesList.findIndex(s => s.id === currentStageId);
+  let nextStageId = null;
+  if (idx < 0) {
+    nextStageId = stagesList[0]?.id;
+  } else {
+    nextStageId = stagesList[idx + 1]?.id;
+  }
+
+  if (!nextStageId) return;
+
+  try {
+    await rpc('pos.order', 'set_kitchen_stage', [[orderId], nextStageId], {});
+    toast('s', 'Order advanced');
+    loadKitchenOrders();
+  } catch(e) {
+    toast('e', 'Failed to advance order: ' + e.message);
+  }
+}
+
+async function toggleLineStatus(e, lineId, orderStatus) {
+  e.stopPropagation();
+  if (orderStatus !== 'waiting') return;
+
+  try {
+    await rpc('pos.order.line', 'order_progress_change', [[lineId]], {});
+    toast('s', 'Line updated');
+    loadKitchenOrders();
+  } catch(e) {
+    toast('e', 'Failed to update item: ' + e.message);
+  }
+}
+
+async function removeOrder(e, orderId) {
+  e.stopPropagation();
+  try {
+    await rpc('pos.order', 'remove_from_kitchen', [[orderId]], {});
+    toast('s', 'Order removed from kitchen screen');
+    loadKitchenOrders();
+  } catch(e) {
+    toast('e', 'Failed to remove order: ' + e.message);
+  }
+}
+
+function closeScreen() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.assign('/');
+  }
+}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function setMsg(m) { document.getElementById('ov-msg').textContent = m; }
+function hideLoading() { document.getElementById('ov-loading').classList.add('hidden'); }
+function showError(title, msg) {
+  hideLoading();
+  document.getElementById('ov-etitle').textContent = title;
+  document.getElementById('ov-emsg').textContent = msg;
+  document.getElementById('ov-error').classList.remove('hidden');
+}
+function toast(type, msg) {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+connectWS();
+</script>
+</body>
+</html>

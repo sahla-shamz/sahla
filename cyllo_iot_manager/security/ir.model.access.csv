@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iot_box_user,iot.box.user,model_iot_box,cyllo_iot_manager.group_iot_user,1,0,0,0
+access_iot_box_manager,iot.box.manager,model_iot_box,cyllo_iot_manager.group_iot_manager,1,1,1,1
+access_iot_device_user,iot.device.user,model_iot_device,cyllo_iot_manager.group_iot_user,1,0,0,0
+access_iot_device_manager,iot.device.manager,model_iot_device,cyllo_iot_manager.group_iot_manager,1,1,1,1
+access_iot_box_scan_wizard_user,iot.box.scan.wizard.user,model_iot_box_scan_wizard,cyllo_iot_manager.group_iot_user,1,1,1,1
+access_iot_box_scan_result_user,iot.box.scan.result.user,model_iot_box_scan_result,cyllo_iot_manager.group_iot_user,1,1,1,1
+access_iot_box_wifi_wizard_user,iot.box.wifi.wizard.user,model_iot_box_wifi_wizard,cyllo_iot_manager.group_iot_user,1,1,1,1
+access_iot_print_wizard_user,iot.print.wizard.user,model_iot_print_wizard,cyllo_iot_manager.group_iot_user,1,1,1,1
+access_iot_print_invoice_wizard_user,iot.print.invoice.wizard.user,model_iot_print_invoice_wizard,cyllo_iot_manager.group_iot_user,1,1,1,1
+access_iot_report_link_user,iot.report.link.user,model_iot_report_link,cyllo_iot_manager.group_iot_user,1,0,0,0
+access_iot_report_link_manager,iot.report.link.manager,model_iot_report_link,cyllo_iot_manager.group_iot_manager,1,1,1,1
+access_iot_driver_manager,iot.driver.manager,model_iot_driver,cyllo_iot_manager.group_iot_manager,1,1,1,1
+access_iot_box_provision_wizard_user,iot.box.provision.wizard.user,model_iot_box_provision_wizard,cyllo_iot_manager.group_iot_user,1,1,1,1
+

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Shop Floor</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#0d1117;color:#e6edf3;font-family:'Segoe UI',system-ui,sans-serif;overflow:hidden}
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--border:#30363d;--border2:#484f58;--accent:#58a6ff;--green:#3fb950;--orange:#d29922;--red:#f85149;--text:#e6edf3;--text2:#8b949e;--text3:#484f58;--r:12px}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:100;padding:32px;text-align:center}
+.overlay.hidden{display:none}
+.spinner{width:44px;height:44px;border:4px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ov-icon{font-size:56px}.ov-title{font-size:22px;font-weight:700}.ov-sub{font-size:14px;color:var(--text2);max-width:420px;line-height:1.6;white-space:pre-line}
+.ov-btn{padding:14px 32px;background:var(--accent);color:#000;border:none;border-radius:var(--r);font-size:16px;font-weight:600;cursor:pointer}
+
+/* Login screen */
+#screen-login{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:90;padding:32px}
+#screen-login.hidden{display:none}
+.login-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:28px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.login-title{font-size:20px;font-weight:700;text-align:center;margin-bottom:4px}
+.login-field{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:12px 14px;font-size:15px;width:100%;outline:none}
+.login-field:focus{border-color:var(--accent)}
+.login-btn{padding:13px;background:var(--accent);color:#000;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
+.login-err{font-size:13px;color:var(--red);text-align:center;min-height:18px}
+.login-hint{font-size:12px;color:var(--text3);text-align:center}
+
+/* Header */
+.sf-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sf-wc{font-size:17px;font-weight:700;flex:1}
+.sf-clock{font-size:15px;color:var(--text2);font-variant-numeric:tabular-nums}
+.sf-user{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+
+/* Main */
+#app{display:flex;flex-direction:column;height:100vh}
+#app.hidden{display:none}
+.wo-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.wo-list::-webkit-scrollbar{width:4px}
+.wo-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* WO cards */
+.wo-card{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.wo-card.ready{border-left-color:var(--accent)}.wo-card.progress{border-left-color:var(--green)}.wo-card.pending{border-left-color:var(--orange)}
+.wo-product{font-size:16px;font-weight:700}.wo-name{font-size:13px;color:var(--text2);margin-top:2px}.wo-mo{font-size:11px;color:var(--text3);font-family:monospace;margin-top:2px}
+.wo-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:20px}
+.badge.ready{background:rgba(88,166,255,.12);color:var(--accent)}.badge.progress{background:rgba(63,185,80,.12);color:var(--green)}.badge.pending{background:rgba(210,153,34,.12);color:var(--orange)}
+.wo-timer{font-size:14px;font-weight:600;color:var(--orange);font-variant-numeric:tabular-nums;margin-left:auto}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px;text-align:center}
+.empty-icon{font-size:48px;opacity:.4}.empty-text{font-size:16px;color:var(--text2)}.empty-hint{font-size:12px;color:var(--text3);max-width:300px;line-height:1.5}
+
+/* Detail sheet */
+#detail-panel{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;z-index:50}
+#detail-panel.hidden{display:none}
+.sheet{background:var(--bg2);border-radius:var(--r) var(--r) 0 0;width:100%;max-height:90vh;overflow-y:auto;border-top:1px solid var(--border)}
+.sheet::-webkit-scrollbar{width:4px}.sheet::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sheet-handle{width:36px;height:3px;background:var(--border2);border-radius:2px;margin:10px auto 0}
+.sheet-hdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between}
+.sheet-product{font-size:18px;font-weight:700}.sheet-op{font-size:14px;color:var(--text2);margin-top:2px}.sheet-mo{font-size:11px;color:var(--text3);font-family:monospace;margin-top:3px}
+.sheet-close{font-size:22px;color:var(--text2);cursor:pointer;padding:4px 8px;line-height:1}
+.act-row{display:grid;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.act-row.c1{grid-template-columns:1fr}.act-row.c2{grid-template-columns:1fr 1fr}.act-row.c3{grid-template-columns:1fr 1fr 1fr}
+.act-btn{padding:16px 10px;border-radius:var(--r);border:none;font-size:15px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .12s}
+.act-btn:active{transform:scale(.95)}.act-btn .bi{font-size:26px}
+.btn-start{background:var(--green);color:#000}.btn-pause{background:var(--orange);color:#000}.btn-finish{background:var(--accent);color:#000}
+.sheet-section{padding:12px 18px;border-bottom:1px solid var(--border)}
+.sec-title{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.qty-row{display:flex;align-items:center;gap:10px}
+.qty-btn{width:40px;height:40px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:22px;cursor:pointer}
+.qty-inp{flex:1;text-align:center;font-size:22px;font-weight:700;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px;outline:none}
+.qty-inp:focus{border-color:var(--accent)}
+.comp-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.comp-row:last-child{border-bottom:none}.comp-name{flex:1;font-size:13px}.comp-need{font-size:13px;color:var(--text2)}.comp-avail{font-size:13px;font-weight:600}
+.ok{color:var(--green)}.low{color:var(--orange)}.miss{color:var(--red)}
+
+/* Toasts */
+.toasts{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:200}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 14px;font-size:13px;display:flex;gap:8px;min-width:200px;max-width:320px;animation:tin .2s ease}
+.toast.s{border-left:3px solid var(--green)}.toast.e{border-left:3px solid var(--red)}.toast.i{border-left:3px solid var(--accent)}
+@keyframes tin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.scan-bar{text-align:center;padding:7px;font-size:12px;color:var(--text3);border-top:1px solid var(--border);flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="ov-loading"><div class="spinner"></div><div class="ov-title">Shop Floor</div><div class="ov-sub" id="ov-msg">Connecting...</div></div>
+<div class="overlay hidden" id="ov-error"><div class="ov-icon"></div><div class="ov-title" id="ov-etitle">Error</div><div class="ov-sub" id="ov-emsg"></div><button class="ov-btn" onclick="location.reload()">Retry</button></div>
+
+<!-- Cyllo Login — entered once, saved on Pi -->
+<div id="screen-login" class="hidden">
+  <div style="font-size:48px"></div>
+  <div class="login-card">
+    <div class="login-title">Shop Floor Login</div>
+    <input class="login-field" id="sf-db"   placeholder="Database name" autocomplete="off">
+    <input class="login-field" id="sf-user" placeholder="Cyllo username" autocomplete="off">
+    <input class="login-field" id="sf-pass" type="password" placeholder="Password">
+    <button class="login-btn" id="sf-login-btn" onclick="doCylloLogin()">Connect</button>
+    <div class="login-err" id="sf-err"></div>
+    <div class="login-hint">Credentials are saved on the Pi and only needed once.</div>
+  </div>
+</div>
+
+<!-- Main app -->
+<div id="app" class="hidden">
+  <div class="sf-header">
+    <div class="sf-wc" id="sf-wc">Shop Floor</div>
+    <div class="sf-clock" id="sf-clock"></div>
+    <div class="sf-user" onclick="location.reload()" title="Reload"> Refresh</div>
+  </div>
+  <div class="wo-list" id="wo-list"></div>
+  <div class="scan-bar"> Scanner active — scan to find work order</div>
+</div>
+
+<!-- Detail panel -->
+<div id="detail-panel" class="hidden" onclick="onPanelBg(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hdr">
+      <div><div class="sheet-product" id="d-prod"></div><div class="sheet-op" id="d-op"></div><div class="sheet-mo" id="d-mo"></div></div>
+      <div class="sheet-close" onclick="closeDetail()">✕</div>
+    </div>
+    <div class="act-row" id="d-acts"></div>
+    <div class="sheet-section">
+      <div class="sec-title">Qty to Produce</div>
+      <div class="qty-row">
+        <button class="qty-btn" onclick="adjQty(-1)">−</button>
+        <input class="qty-inp" id="d-qty" type="number" min="0" step="1">
+        <button class="qty-btn" onclick="adjQty(1)">+</button>
+      </div>
+    </div>
+    <div class="sheet-section" id="d-comps-sec">
+      <div class="sec-title">Components</div>
+      <div id="d-comps"></div>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ─── State ───────────────────────────────────────────────────────────────────
+let cylloUrl = '', cylloDb = '', wcId = null, wcName = 'Shop Floor';
+let workOrders = [], activeWo = null, timers = {};
+let refreshInterval = null;
+
+// ─── WebSocket — get config from Pi ──────────────────────────────────────────
+let ws, wsDelay = 3000;
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/websocket`);
+  ws.onopen    = () => { wsDelay = 3000; setMsg('Getting configuration...'); };
+  ws.onclose   = () => { setTimeout(connectWS, wsDelay); wsDelay = Math.min(wsDelay*1.5,30000); };
+  ws.onmessage = ({data}) => { try { onWS(JSON.parse(data)); } catch {} };
+  ws.onerror   = () => {};
+}
+function onWS(msg) {
+  if (msg.type === 'connection_success') {
+    cylloUrl = msg.cyllo_addr  || '';
+    cylloDb  = msg.cyllo_db    || '';
+    wcId    = msg.shopfloor_wc_id   || null;
+    wcName  = msg.shopfloor_wc_name || 'Shop Floor';
+    document.getElementById('sf-wc').textContent = wcName;
+    // Pre-fill db in login form
+    const dbF = document.getElementById('sf-db');
+    if (dbF && cylloDb) dbF.value = cylloDb;
+
+    if (!cylloUrl) { showError('Not Connected', 'Pi is not connected to Cyllo.\nIoT → IoT Boxes → Connect.'); return; }
+    if (!wcId)    { showError('No Work Center', 'Go to IoT → Devices → this display → Shop Floor tab → select Work Center → Save.'); return; }
+
+    // Check if Pi has saved credentials
+    checkSavedSession();
+  } else if (msg.type === 'barcode_scanned' || msg.type === 'rfid_scanned') {
+    onScan(msg.value || msg.data?.value || '');
+  }
+}
+
+// ─── Session check — ask Pi if it has working credentials ────────────────────
+async function checkSavedSession() {
+  try {
+    const r = await fetch('/cyllo/rpc', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        path: '/web/dataset/call_kw/mrp.workcenter/search_read',
+        payload: {jsonrpc:'2.0',method:'call',id:1,params:{
+          model:'mrp.workcenter',method:'search_read',
+          args:[[['id','=',wcId]]],
+          kwargs:{fields:['id','name'],limit:1,context:{lang:'en_US',db:cylloDb}}
+        }}
+      })
+    });
+    const j = await r.json();
+    // j.result can be [] (empty array = falsy) when session IS valid but no WC found
+    // Check result !== undefined and no error to determine session validity
+    if (j.result !== undefined && j.result !== null && !j.error) {
+      // Proxy session is valid — go straight to work orders
+      hideLoading();
+      document.getElementById('app').classList.remove('hidden');
+      loadWorkOrders();
+      refreshInterval = setInterval(loadWorkOrders, 30000);
+    } else {
+      showLoginScreen();
+    }
+  } catch(e) {
+    showLoginScreen();
+  }
+}
+
+// ─── Cyllo Login ───────────────────────────────────────────────────────────────
+function showLoginScreen() {
+  hideLoading();
+  document.getElementById('screen-login').classList.remove('hidden');
+}
+
+async function doCylloLogin() {
+  const btn  = document.getElementById('sf-login-btn');
+  const errEl = document.getElementById('sf-err');
+  const db   = document.getElementById('sf-db').value.trim()   || cylloDb;
+  const user = document.getElementById('sf-user').value.trim();
+  const pass = document.getElementById('sf-pass').value;
+
+  if (!db)   { errEl.textContent = 'Enter database name'; return; }
+  if (!user) { errEl.textContent = 'Enter username'; return; }
+  if (!pass) { errEl.textContent = 'Enter password'; return; }
+
+  btn.textContent = 'Connecting...';
+  btn.disabled    = true;
+  errEl.textContent = '';
+
+  try {
+    const ctrl  = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    const r = await fetch('/cyllo/rpc/auth', {
+      method:  'POST',
+      headers: {'Content-Type':'application/json'},
+      body:    JSON.stringify({login: user, password: pass, db}),
+      signal:  ctrl.signal,
+    });
+    clearTimeout(timer);
+    const txt = await r.text();
+    let data;
+    try { data = JSON.parse(txt); } catch { errEl.textContent = 'Bad response from Pi: ' + txt.slice(0,60); return; }
+
+    if (data.status === 'ok') {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      await loadWorkOrders();
+      refreshInterval = setInterval(loadWorkOrders, 30000);
+    } else {
+      // Show the error prominently
+      errEl.style.cssText = 'color:#f85149;font-size:14px;text-align:center;padding:8px;background:rgba(248,81,73,.1);border-radius:6px;margin-top:4px';
+      errEl.textContent = data.message || 'Login failed — check credentials';
+    }
+  } catch(e) {
+    if (e.name === 'AbortError') errEl.textContent = 'Timed out — check Pi can reach Cyllo at ' + cylloUrl;
+    else errEl.textContent = 'Error: ' + e.message;
+  } finally {
+    btn.textContent = 'Connect';
+    btn.disabled    = false;
+  }
+}
+
+// ─── RPC via Pi proxy ─────────────────────────────────────────────────────────
+async function rpc(model, method, args, kwargs) {
+  const resp = await fetch('/cyllo/rpc', {
+    method:  'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      path: `/web/dataset/call_kw/${model}/${method}`,
+      payload: {jsonrpc:'2.0',method:'call',id:1,params:{
+        model, method, args, kwargs: {...(kwargs||{}), context:{lang:'en_US',db:cylloDb}}
+      }}
+    })
+  });
+  const j = await resp.json();
+  if (j.error) throw new Error(j.error.data?.message || j.error.message || JSON.stringify(j.error));
+  return j.result;
+}
+
+// ─── Work Orders ──────────────────────────────────────────────────────────────
+async function loadWorkOrders() {
+  try {
+    const rows = await rpc('mrp.workorder', 'search_read',
+      [[['workcenter_id','=',wcId],['state','in',['ready','progress','pending']]]],
+      {fields:['id','name','state','production_id','product_id','qty_production',
+               'qty_remaining','duration','duration_expected','date_start'],
+       order:'state desc,id asc', limit:50}
+    );
+    workOrders = rows || [];
+    renderWOs();
+  } catch(e) {
+    const el = document.getElementById('wo-list');
+    el.innerHTML = `<div class="empty">
+      <div class="empty-icon"></div>
+      <div class="empty-text">Could not load work orders</div>
+      <div class="empty-hint">${esc(e.message)}</div>
+    </div>`;
+    toast('e', 'Load failed: ' + e.message);
+  }
+}
+
+function renderWOs() {
+  const el = document.getElementById('wo-list');
+  clearTimers();
+  if (!workOrders.length) {
+    el.innerHTML = `<div class="empty">
+      <div class="empty-icon"></div>
+      <div class="empty-text">No pending work orders at ${esc(wcName)}</div>
+      <div class="empty-hint">Enable Work Orders: Manufacturing → Configuration → Settings → Work Orders ✓<br>Then confirm a Manufacturing Order with operations.</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = workOrders.map(wo => {
+    const s = wo.state;
+    const lbl = {ready:'Ready',progress:'In Progress',pending:'Paused'}[s] || s;
+    const dur = parseFloat(wo.duration||0), exp = parseFloat(wo.duration_expected||0);
+    const timerHtml = s==='progress'
+      ? `<span class="wo-timer" id="t${wo.id}">--:--</span>`
+      : exp > 0 ? `<span style="color:var(--text3);font-size:12px">${fmtMin(exp)} planned</span>` : '';
+    return `<div class="wo-card ${s}" onclick="openDetail(${wo.id})">
+      <div class="wo-product">${esc(wo.product_id?.[1]||'—')}</div>
+      <div class="wo-name">${esc(wo.name)}</div>
+      <div class="wo-mo">${esc(wo.production_id?.[1]||'')}</div>
+      <div class="wo-row">
+        <span class="badge ${s}">${lbl}</span>
+        <span style="color:var(--text3);font-size:12px">Qty: ${parseFloat(wo.qty_remaining||wo.qty_production||0).toFixed(0)}</span>
+        ${timerHtml}
+      </div>
+    </div>`;
+  }).join('');
+  workOrders.filter(w=>w.state==='progress').forEach(startTimer);
+}
+
+function clearTimers() { Object.values(timers).forEach(clearInterval); timers={}; }
+function startTimer(wo) {
+  const t0 = wo.date_start
+    ? new Date(wo.date_start + (wo.date_start.endsWith('Z')?'':'Z')).getTime()
+    : Date.now() - parseFloat(wo.duration||0)*60000;
+  timers[wo.id] = setInterval(() => {
+    const el = document.getElementById('t'+wo.id);
+    if (!el) { clearInterval(timers[wo.id]); return; }
+    const s = Math.max(0, Math.floor((Date.now()-t0)/1000));
+    el.textContent = fmtSec(s);
+  }, 1000);
+}
+
+// ─── Detail sheet ─────────────────────────────────────────────────────────────
+function openDetail(id) {
+  activeWo = workOrders.find(w=>w.id===id);
+  if (!activeWo) return;
+  document.getElementById('d-prod').textContent = activeWo.product_id?.[1]||'—';
+  document.getElementById('d-op').textContent   = activeWo.name||'';
+  document.getElementById('d-mo').textContent   = activeWo.production_id?.[1]||'';
+  document.getElementById('d-qty').value        = parseFloat(activeWo.qty_remaining||1).toFixed(0);
+  renderActions(activeWo.state);
+  loadComponents(activeWo);
+  document.getElementById('detail-panel').classList.remove('hidden');
+}
+function closeDetail() { document.getElementById('detail-panel').classList.add('hidden'); activeWo=null; }
+function onPanelBg(e) { if (e.target===document.getElementById('detail-panel')) closeDetail(); }
+
+function renderActions(state) {
+  const btns = {
+    ready:    `<button class="act-btn btn-start"  onclick="doAction('start')"><span class="bi"></span>Start</button>`,
+    progress: `<button class="act-btn btn-pause"  onclick="doAction('pause')"><span class="bi"></span>Pause</button>
+               <button class="act-btn btn-finish" onclick="doAction('finish')"><span class="bi">✓</span>Finish</button>`,
+    pending:  `<button class="act-btn btn-start"  onclick="doAction('resume')"><span class="bi"></span>Resume</button>
+               <button class="act-btn btn-finish" onclick="doAction('finish')"><span class="bi">✓</span>Finish</button>`,
+  };
+  const row = document.getElementById('d-acts');
+  row.innerHTML = btns[state] || '';
+  const n = (row.innerHTML.match(/act-btn/g)||[]).length;
+  row.className = `act-row c${n||1}`;
+}
+
+async function loadComponents(wo) {
+  document.getElementById('d-comps').innerHTML = '<span style="color:var(--text3)">Loading...</span>';
+  try {
+    const moId = wo.production_id?.[0];
+    if (!moId) { document.getElementById('d-comps').innerHTML=''; return; }
+    const moves = await rpc('stock.move','search_read',
+      [[['raw_material_production_id','=',moId],['state','not in',['cancel','done']]]],
+      {fields:['product_id','product_uom_qty','reserved_availability','product_uom'],limit:30}
+    );
+    if (!moves.length) { document.getElementById('d-comps').innerHTML='<span style="color:var(--text3)">No components</span>'; return; }
+    document.getElementById('d-comps').innerHTML = moves.map(m=>{
+      const need=parseFloat(m.product_uom_qty||0), have=parseFloat(m.reserved_availability||0);
+      const cls = have>=need?'ok':have>=need/2?'low':'miss';
+      return `<div class="comp-row">
+        <span class="comp-name">${esc(m.product_id?.[1]||'—')}</span>
+        <span class="comp-need">${need} ${esc(m.product_uom?.[1]||'')}</span>
+        <span class="comp-avail ${cls}">${have} avail</span>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    document.getElementById('d-comps').innerHTML = `<span style="color:var(--red)">${esc(e.message)}</span>`;
+  }
+}
+
+async function doAction(action) {
+  if (!activeWo) return;
+  const id = activeWo.id;
+  if (action==='finish') {
+    const qty = parseFloat(document.getElementById('d-qty').value)||0;
+    try { await rpc('mrp.workorder','write',[[id],{qty_producing:qty}],{}); } catch {}
+  }
+  const methods = {start:'button_start',pause:'button_pending',resume:'button_start',finish:'button_finish'};
+  const method = methods[action];
+  if (!method) return;
+  try {
+    await rpc('mrp.workorder', method, [[id]], {});
+    toast('s', {start:'Started ',pause:'Paused ',resume:'Resumed ',finish:'Finished ✓'}[action]);
+    closeDetail();
+    await loadWorkOrders();
+  } catch(e) {
+    toast('e', 'Failed: '+e.message);
+  }
+}
+
+function adjQty(d) {
+  const inp = document.getElementById('d-qty');
+  inp.value = Math.max(0,(parseFloat(inp.value)||0)+d);
+}
+
+// ─── Barcode ──────────────────────────────────────────────────────────────────
+function onScan(code) {
+  if (!code) return;
+  const wo = workOrders.find(w=>(w.production_id?.[1]||'').includes(code)||(w.product_id?.[1]||'').includes(code));
+  if (wo) openDetail(wo.id);
+  else toast('i','Scanned: '+code);
+}
+let _sbuf='', _stimer=null;
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement?.tagName;
+  if (tag==='INPUT'||tag==='TEXTAREA') return;
+  if (e.key==='Enter') { if (_sbuf.length>2) onScan(_sbuf); _sbuf=''; clearTimeout(_stimer); return; }
+  if (e.key.length===1) { _sbuf+=e.key; clearTimeout(_stimer); _stimer=setTimeout(()=>{_sbuf='';},100); }
+});
+
+// ─── Clock ────────────────────────────────────────────────────────────────────
+setInterval(()=>{ document.getElementById('sf-clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); },1000);
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function fmtSec(s){return[Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');}
+function fmtMin(m){const h=Math.floor(m/60),n=Math.round(m%60);return h>0?`${h}h ${n}m`:`${n}m`;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(type,msg){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.textContent=msg;
+  c.appendChild(el);
+  setTimeout(()=>el.remove(),4000);
+}
+function setMsg(m){document.getElementById('ov-msg').textContent=m;}
+function hideLoading(){document.getElementById('ov-loading').classList.add('hidden');}
+function showError(title,msg){
+  hideLoading();
+  document.getElementById('ov-etitle').textContent=title;
+  document.getElementById('ov-emsg').textContent=msg;
+  document.getElementById('ov-error').classList.remove('hidden');
+}
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+connectWS();
+</script>
+</body>
+</html>

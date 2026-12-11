@@ -1,0 +1,1566 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_iot_manager
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-02 09:54+0000\n"
+"PO-Revision-Date: 2026-07-02 09:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "%(report)s → %(printer)s  (%(docs)s doc · %(n)s copy)"
+msgstr "%(report)s → %(printer)s  (%(docs)s doc · %(n)s copia)"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#, python-format
+msgid "%s pushed to IoT display"
+msgstr "%s enviado a la pantalla IoT"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "<code>http://[Pi IP]:[port]/display</code>"
+msgstr "<code>http://[IP del Pi]:[puerto]/display</code>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "<i class=\"fa fa-wifi me-1\" title=\"Scan\"/>"
+msgstr "<i class=\"fa fa-wifi me-1\" title=\"Escanear\"/>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid ""
+"<span class=\"o_stat_text\">Customer</span>\n"
+"                                <span class=\"o_stat_text\">Display</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Cliente</span>\n"
+"                                <span class=\"o_stat_text\">Pantalla</span>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid ""
+"<span class=\"o_stat_text\">Kitchen</span>\n"
+"                                <span class=\"o_stat_text\">Display</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Cocina</span>\n"
+"                                <span class=\"o_stat_text\">Pantalla</span>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid ""
+"<span class=\"o_stat_text\">Self-Order</span>\n"
+"                                <span class=\"o_stat_text\">Kiosk</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Autopedido</span>\n"
+"                                <span class=\"o_stat_text\">Quiosco</span>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid ""
+"<span class=\"o_stat_text\">Shop</span>\n"
+"                                <span class=\"o_stat_text\">Floor</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Planta</span>\n"
+"                                <span class=\"o_stat_text\">Taller</span>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>Common reports:</strong>\n"
+"                                Delivery Slip, Sales Order, Purchase Order, Invoice, Product Label"
+msgstr ""
+"<strong>Informes comunes:</strong>\n"
+"                                Albarán, Pedido de venta, Pedido de compra, Factura, Etiqueta de producto"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>Customer Display</strong> shows live POS order\n"
+"                                lines, payment amount and thank-you screen on a second\n"
+"                                screen facing the customer. Open the URL on any browser\n"
+"                                connected to the Pi."
+msgstr ""
+"<strong>Pantalla de cliente</strong> muestra en vivo las líneas\n"
+"                                del pedido TPV, el importe pagado y una pantalla de agradecimiento en una segunda\n"
+"                                pantalla orientada al cliente. Abra la URL en cualquier navegador\n"
+"                                conectado al Pi."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid ""
+"<strong>Don't see your Raspberry Pi in the list?</strong><br/>\n"
+"                        If your Pi is on a different subnet (e.g. <code>10.0.10.49</code>), close this scan window, \n"
+"                        click <strong>New</strong> to create the record manually with its IP address, click <strong>Save</strong>, \n"
+"                        and then click the <strong>Provision Pi</strong> button in the header."
+msgstr ""
+"<strong>¿No ve su Raspberry Pi en la lista?</strong><br/>\n"
+"                        Si su Pi está en una subred diferente (p. ej. <code>10.0.10.49</code>), cierre esta ventana de escaneo, \n"
+"                        haga clic en <strong>Nuevo</strong> para crear el registro manualmente con su dirección IP, haga clic en <strong>Guardar</strong>, \n"
+"                        y luego haga clic en el botón <strong>Aprovisionar Pi</strong> en el encabezado."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "<strong>Error: </strong>"
+msgstr "<strong>Error: </strong>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>How it works:</strong>\n"
+"                                Add reports below. When anyone prints one of these\n"
+"                                reports from anywhere in Cyllo, it will automatically\n"
+"                                route to this printer instead of downloading a PDF."
+msgstr ""
+"<strong>Cómo funciona:</strong>\n"
+"                                Agregue informes a continuación. Cuando alguien imprima uno de estos\n"
+"                                informes desde cualquier lugar de Cyllo, se enrutará automáticamente\n"
+"                                a esta impresora en lugar de descargar un PDF."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>Kitchen Display Screen:</strong>\n"
+"                                Select a POS Config — cooks can track order progress,\n"
+"                                mark lines as ready, and move orders between stages\n"
+"                                (Draft, Completed, Cancelled) in real time."
+msgstr ""
+"<strong>Pantalla de cocina:</strong>\n"
+"                                Seleccione una configuración de TPV — los cocineros pueden seguir el progreso del pedido,\n"
+"                                marcar líneas como listas y mover pedidos entre etapas\n"
+"                                (Borrador, Completado, Cancelado) en tiempo real."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid ""
+"<strong>No IoT boxes found automatically.</strong><br/>\n"
+"                        Make sure the Pi is powered on and on the same network,\n"
+"                        then click Scan Again."
+msgstr ""
+"<strong>No se encontraron cajas IoT automáticamente.</strong><br/>\n"
+"                        Asegúrese de que el Pi esté encendido y en la misma red,\n"
+"                        luego haga clic en Escanear de nuevo."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>Self-Order Kiosk:</strong>\n"
+"                                Select a POS below — the kiosk URL is pushed to the\n"
+"                                Pi automatically on save. Open the POS session at\n"
+"                                least once first so Cyllo generates its access token,\n"
+"                                then click <strong>Sync Kiosk URL</strong> if needed."
+msgstr ""
+"<strong>Quiosco de autopedido:</strong>\n"
+"                                Seleccione un TPV a continuación — la URL del quiosco se envía al\n"
+"                                Pi automáticamente al guardar. Abra primero la sesión de TPV al\n"
+"                                menos una vez para que Cyllo genere su token de acceso,\n"
+"                                luego haga clic en <strong>Sincronizar URL del quiosco</strong> si es necesario."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"<strong>Shop Floor Tablet:</strong>\n"
+"                                Select a Work Center — operators can Start, Pause and\n"
+"                                Finish work orders, scan lot numbers and view component\n"
+"                                availability directly from a touchscreen on the factory\n"
+"                                floor. Employee login via PIN or RFID badge."
+msgstr ""
+"<strong>Tableta de planta de taller:</strong>\n"
+"                                Seleccione un centro de trabajo — los operadores pueden Iniciar, Pausar y\n"
+"                                Finalizar órdenes de trabajo, escanear números de lote y ver la disponibilidad\n"
+"                                de componentes directamente desde una pantalla táctil en la planta\n"
+"                                de fábrica. Inicio de sesión de empleado mediante PIN o tarjeta RFID."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid ""
+"<strong>Upload a .py driver file.</strong>\n"
+"                        The file must define a class inheriting <code>BaseDriver</code>\n"
+"                        with <code>DRIVER_NAME</code>, <code>DRIVER_CLASSES</code>,\n"
+"                        <code>discover()</code>, <code>connect()</code> and\n"
+"                        <code>disconnect()</code>."
+msgstr ""
+"<strong>Suba un archivo de controlador .py.</strong>\n"
+"                        El archivo debe definir una clase que herede de <code>BaseDriver</code>\n"
+"                        con <code>DRIVER_NAME</code>, <code>DRIVER_CLASSES</code>,\n"
+"                        <code>discover()</code>, <code>connect()</code> y\n"
+"                        <code>disconnect()</code>."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_driver__state__pushed
+msgid "Active on Box"
+msgstr "Activo en la caja"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Add & Connect"
+msgstr "Agregar y conectar"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+#, python-format
+msgid "Add Custom Driver"
+msgstr "Agregar controlador personalizado"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Add Driver"
+msgstr "Agregar controlador"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__already_added
+msgid "Already Added"
+msgstr "Ya agregado"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Already in Cyllo"
+msgstr "Ya está en Cyllo"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_wifi_wizard_form
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Auto-generated on first Connect."
+msgstr "Generado automáticamente en la primera conexión."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__available_networks
+msgid "Available Networks"
+msgstr "Redes disponibles"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__scanner
+msgid "Barcode Scanner"
+msgstr "Escáner de código de barras"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__box_ip
+msgid "Box IP"
+msgstr "IP de la caja"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "CRITICAL ERROR: %s"
+msgstr "ERROR CRÍTICO: %s"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_provision_wizard_form
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_wifi_wizard_form
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_invoice_wizard_form
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "Cannot reach IoT Box at %s"
+msgstr "No se puede alcanzar la caja IoT en %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Capture is only available on QR camera devices."
+msgstr "La captura solo está disponible en dispositivos con cámara QR."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.actions.act_window,help:cyllo_iot_manager.action_iot_box
+msgid ""
+"Click <strong>Scan for IoT Boxes</strong> to find boxes on your\n"
+"               network automatically, or click <strong>New</strong> to add one\n"
+"               manually by IP address."
+msgstr ""
+"Haga clic en <strong>Buscar cajas IoT</strong> para encontrar cajas en su\n"
+"               red automáticamente, o haga clic en <strong>Nuevo</strong> para agregar una\n"
+"               manualmente por dirección IP."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_box_wifi_wizard
+msgid "Configure IoT Box Wi-Fi"
+msgstr "Configurar Wi-Fi de la caja IoT"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_wifi_wizard_form
+msgid "Configure Wi-Fi"
+msgstr "Configurar Wi-Fi"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__state__connected
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__state__connected
+msgid "Connected"
+msgstr "Conectado"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__state__connecting
+msgid "Connecting"
+msgstr "Conectando"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Connecting to %s:%s as user '%s'..."
+msgstr "Conectando a %s:%s como usuario '%s'..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__connection_type
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Connection"
+msgstr "Conexión"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Connection failed: %s"
+msgstr "Conexión fallida: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__copies
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__copies
+msgid "Copies"
+msgstr "Copias"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "Copies must be at least 1."
+msgstr "Las copias deben ser al menos 1."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#, python-format
+msgid "Could not reach IoT Box: %s"
+msgstr "No se puede alcanzar la caja IoT: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#, python-format
+msgid "Could not reach IoT box: %s"
+msgstr "No se puede alcanzar la caja IoT: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Could not refresh: %s"
+msgstr "No se pudo actualizar: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Could not render invoice PDF: %s"
+msgstr "No se pudo generar el PDF de la factura: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "Could not render report PDF: %s"
+msgstr "No se pudo generar el PDF del informe: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__create_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__create_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.act_window,name:cyllo_iot_manager.action_iot_driver
+msgid "Custom Driver"
+msgstr "Controlador personalizado"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__driver_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Custom Drivers"
+msgstr "Controladores personalizados"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Customer Display"
+msgstr "Pantalla de cliente"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__display
+msgid "Customer Display / Kiosk"
+msgstr "Pantalla de cliente / Quiosco"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__description
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "Description"
+msgstr "Descripción"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__device_count
+msgid "Device Count"
+msgstr "Cantidad de dispositivos"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Device request failed: %s"
+msgstr "Fallo en la solicitud del dispositivo: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__device_ids
+#: model:ir.ui.menu,name:cyllo_iot_manager.menu_iot_devices
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_list
+#, python-format
+msgid "Devices"
+msgstr "Dispositivos"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__state__disconnected
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__state__disconnected
+msgid "Disconnected"
+msgstr "Desconectado"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__display_name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__display_name
+msgid "Display Name"
+msgstr "Nombre visible"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Display URL"
+msgstr "URL de pantalla"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__report_model
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__driver
+msgid "Driver"
+msgstr "Controlador"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__file_data
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "Driver File (.py)"
+msgstr "Archivo de controlador (.py)"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__name
+msgid "Driver Name"
+msgstr "Nombre del controlador"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid ""
+"Enter the IP address of your IoT Box and click Save,\n"
+"                        then Connect — or close this and use the\n"
+"                        <strong>Scan</strong> button on the list to find boxes automatically."
+msgstr ""
+"Ingrese la dirección IP de su caja IoT y haga clic en Guardar,\n"
+"                        luego Conectar — o cierre esto y use el\n"
+"                        botón <strong>Escanear</strong> en la lista para encontrar cajas automáticamente."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_provision_wizard_form
+msgid ""
+"Enter the SSH credentials for your freshly flashed Raspberry Pi OS. \n"
+"                        Make sure SSH is enabled on the Raspberry Pi and it is connected to the network."
+msgstr ""
+"Introduzca las credenciales SSH de su Raspberry Pi OS recién grabado. \n"
+"                        Asegúrese de que SSH esté habilitado en la Raspberry Pi y que esté conectada a la red."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__state__error
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__state__error
+msgid "Error"
+msgstr "Error"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid ""
+"Extracting package and starting installer (this might take a few minutes)..."
+msgstr "Extrayendo el paquete e iniciando el instalador (esto puede tardar unos minutos)..."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "FAILED: iot-server service is not active (status: %s)"
+msgstr "FALLO: el servicio iot-server no está activo (estado: %s)"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__provision_state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "File"
+msgstr "Archivo"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__filename
+msgid "Filename"
+msgstr "Nombre de archivo"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__discovered_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Found Boxes"
+msgstr "Cajas encontradas"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Found on Network"
+msgstr "Encontrado en la red"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__ip_address
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__ip_address
+msgid "IP Address"
+msgstr "Dirección IP"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__identifier
+msgid "Identifier"
+msgstr "Identificador"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__provision_state__installing
+msgid "Installing..."
+msgstr "Instalando..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "Invoice %s sent to %s (%s %s)"
+msgstr "Factura %s enviada a %s (%s %s)"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Invoice not found: %s"
+msgstr "Factura no encontrada: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.ui.menu,name:cyllo_iot_manager.menu_iot_root
+msgid "IoT"
+msgstr "IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#: model:ir.model,name:cyllo_iot_manager.model_iot_box
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__box_id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__box_id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__box_id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__box_id
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+#, python-format
+msgid "IoT Box"
+msgstr "Caja IoT"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "IoT Box Name"
+msgstr "Nombre de la caja IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "IoT Box error: %s"
+msgstr "Error de la caja IoT: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "IoT Box error: no setup path available"
+msgstr "Error de la caja IoT: no hay ruta de configuración disponible"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "IoT Box successfully registered in Cyllo."
+msgstr "Caja IoT registrada correctamente en Cyllo."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "IoT Box timed out — is the printer busy?"
+msgstr "La caja IoT agotó el tiempo de espera — ¿la impresora está ocupada?"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "IoT Box timed out: %s"
+msgstr "La caja IoT agotó el tiempo de espera: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.server,name:cyllo_iot_manager.cron_iot_auto_discover_ir_actions_server
+msgid "IoT Box: Auto-Discover (disabled)"
+msgstr "Caja IoT: descubrimiento automático (desactivado)"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.server,name:cyllo_iot_manager.cron_iot_reconnect_boxes_ir_actions_server
+msgid "IoT Box: Auto-Reconnect"
+msgstr "Caja IoT: reconexión automática"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.act_window,name:cyllo_iot_manager.action_iot_box
+#: model:ir.ui.menu,name:cyllo_iot_manager.menu_iot_boxes
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_list
+msgid "IoT Boxes"
+msgstr "Cajas IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_driver
+msgid "IoT Custom Driver"
+msgstr "Controlador personalizado de IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_device
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "IoT Device"
+msgstr "Dispositivo IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.act_window,name:cyllo_iot_manager.action_iot_device
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_list
+msgid "IoT Devices"
+msgstr "Dispositivos IoT"
+
+#. module: cyllo_iot_manager
+#: model:res.groups,name:cyllo_iot_manager.group_iot_manager
+msgid "IoT Manager"
+msgstr "Gestor de IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_print_wizard
+msgid "IoT Print"
+msgstr "Impresión IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_report_link
+msgid "IoT Printer – Report Link"
+msgstr "Impresora IoT – Enlace de informe"
+
+#. module: cyllo_iot_manager
+#: model:res.groups,name:cyllo_iot_manager.group_iot_user
+msgid "IoT User"
+msgstr "Usuario IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "IoT print failed: %s"
+msgstr "Fallo en la impresión IoT: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_box__ip_address
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_device__box_ip
+msgid "Just the IP, e.g. 192.168.1.50 — no http:// or port"
+msgstr "Solo la IP, p. ej. 192.168.1.50 — sin http:// ni puerto"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Kiosk Configuration"
+msgstr "Configuración del quiosco"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Kiosk URL"
+msgstr "URL del quiosco"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Kitchen Display"
+msgstr "Pantalla de cocina"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Kitchen Display URL"
+msgstr "URL de pantalla de cocina"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__last_action
+msgid "Last Action"
+msgstr "Última acción"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__error_msg
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__last_push
+msgid "Last Pushed"
+msgstr "Último envío"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__last_seen
+msgid "Last Seen"
+msgstr "Visto por última vez"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__write_uid
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__write_date
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__last_value
+msgid "Last Value"
+msgstr "Último valor"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__report_link_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Linked Reports"
+msgstr "Informes vinculados"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__name
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__is_unprovisioned
+msgid "Needs Provisioning"
+msgstr "Necesita aprovisionamiento"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.actions.act_window,help:cyllo_iot_manager.action_iot_box
+msgid "No IoT Boxes yet"
+msgstr "Aún no hay cajas IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "No Tag"
+msgstr "Sin etiqueta"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "No codes found in frame"
+msgstr "No se encontraron códigos en el fotograma"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#, python-format
+msgid ""
+"No connected IoT box found.\n"
+"Go to IoT → IoT Boxes and connect your box first."
+msgstr ""
+"No se encontró ninguna caja IoT conectada.\n"
+"Vaya a IoT → Cajas IoT y conecte primero su caja."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_invoice_wizard_form
+msgid ""
+"No connected IoT printers found. Make sure your IoT box\n"
+"                        is connected and a CUPS printer is configured on it."
+msgstr ""
+"No se encontraron impresoras IoT conectadas. Asegúrese de que su caja IoT\n"
+"                        esté conectada y que haya una impresora CUPS configurada en ella."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__provision_state__draft
+msgid "Not Provisioned"
+msgstr "No aprovisionado"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_driver__state__draft
+msgid "Not Pushed"
+msgstr "No enviado"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Not a Scanner"
+msgstr "No es un escáner"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__note
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Open Box UI"
+msgstr "Abrir interfaz de la caja"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Open Customer Display"
+msgstr "Abrir pantalla de cliente"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Open Kiosk"
+msgstr "Abrir quiosco"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Open Kitchen Display"
+msgstr "Abrir pantalla de cocina"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Open Shop Floor"
+msgstr "Abrir planta de taller"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"Open this URL on the kiosk touchscreen:\n"
+"                                    <code>http://[Pi IP]:[port]/kiosk</code>"
+msgstr ""
+"Abra esta URL en la pantalla táctil del quiosco:\n"
+"                                    <code>http://[IP del Pi]:[puerto]/kiosk</code>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"Open this URL on the kitchen display monitor:\n"
+"                                    <code>http://[Pi IP]:[port]/kitchen_display</code>"
+msgstr ""
+"Abra esta URL en el monitor de pantalla de cocina:\n"
+"                                    <code>http://[IP del Pi]:[puerto]/kitchen_display</code>"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid ""
+"Open this URL on the work center tablet:\n"
+"                                    <code>http://[Pi IP]:[port]/shopfloor</code>"
+msgstr ""
+"Abra esta URL en la tableta del centro de trabajo:\n"
+"                                    <code>http://[IP del Pi]:[puerto]/shopfloor</code>"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__kitchen_pos_id
+msgid "POS for Kitchen Display"
+msgstr "TPV para pantalla de cocina"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__kiosk_pos_id
+msgid "POS for Self-Order Kiosk"
+msgstr "TPV para quiosco de autopedido"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Package uploaded to %s."
+msgstr "Paquete subido a %s."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Packaging agent source files..."
+msgstr "Empaquetando archivos fuente del agente..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__password
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_print_wizard__content_type__text
+msgid "Plain Text"
+msgstr "Texto sin formato"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Please enter the IoT Box IP address before connecting."
+msgstr "Introduzca la dirección IP de la caja IoT antes de conectar."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Please enter the IoT Box IP address before provisioning."
+msgstr "Introduzca la dirección IP de la caja IoT antes de aprovisionar."
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Líneas de pedido del TPV"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Pedidos del TPV"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_driver__filename
+msgid "Populated automatically from the uploaded file"
+msgstr "Rellenado automáticamente desde el archivo subido"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__port
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__port
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__box_port
+msgid "Port"
+msgstr "Puerto"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_invoice_wizard_form
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_wizard_form
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_print_invoice_wizard
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_invoice_wizard_form
+msgid "Print Invoice via IoT"
+msgstr "Imprimir factura vía IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "Print failed: %s"
+msgstr "Fallo en la impresión: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Print sent to %s"
+msgstr "Impresión enviada a %s"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_print_wizard_form
+msgid "Print to IoT Device"
+msgstr "Imprimir en dispositivo IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_invoice.py:0
+#: model:ir.actions.act_window,name:cyllo_iot_manager.action_iot_print_invoice_wizard
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.view_invoice_iot_print_button
+#, python-format
+msgid "Print via IoT"
+msgstr "Imprimir vía IoT"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_invoice_wizard__device_id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__device_id
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__device_id
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__printer
+msgid "Printer"
+msgstr "Impresora"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#, python-format
+msgid "Printer error: %s"
+msgstr "Error de impresora: %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_mrp_production
+msgid "Production Order"
+msgstr "Orden de producción"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Provision"
+msgstr "Aprovisionar"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__provision_log
+msgid "Provision Log"
+msgstr "Registro de aprovisionamiento"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Provision Pi"
+msgstr "Aprovisionar Pi"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#: model:ir.actions.act_window,name:cyllo_iot_manager.action_iot_box_provision_wizard
+#: model:ir.model,name:cyllo_iot_manager.model_iot_box_provision_wizard
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_provision_wizard_form
+#, python-format
+msgid "Provision Raspberry Pi"
+msgstr "Aprovisionar Raspberry Pi"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__provision_state
+msgid "Provision Status"
+msgstr "Estado de aprovisionamiento"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Provisioning Log"
+msgstr "Registro de aprovisionamiento"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Push"
+msgstr "Enviar"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_driver__state__error
+msgid "Push Failed"
+msgstr "Envío fallido"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.view_mrp_production_iot_button
+msgid "Push to Display"
+msgstr "Enviar a la pantalla"
+
+#. module: cyllo_iot_manager
+#: model:ir.actions.server,name:cyllo_iot_manager.action_mrp_workorder_push_display
+#: model:ir.actions.server,name:cyllo_iot_manager.action_push_mo_to_display
+#: model:ir.actions.server,name:cyllo_iot_manager.action_push_workorder_to_display
+msgid "Push to IoT Display"
+msgstr "Enviar a la pantalla IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "QR Capture"
+msgstr "Captura QR"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__rfid
+msgid "RFID Reader"
+msgstr "Lector RFID"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "RFID Tag"
+msgstr "Etiqueta RFID"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Reading prebuilt agent package (iot_box_os.zip)..."
+msgstr "Leyendo paquete de agente preconstruido (iot_box_os.zip)..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_box__provision_state__success
+msgid "Ready"
+msgstr "Listo"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_print_wizard__content_type__receipt
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Reconnect"
+msgstr "Reconectar"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Refresh Devices"
+msgstr "Actualizar dispositivos"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "Remove from Box"
+msgstr "Quitar de la caja"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__report_id
+msgid "Report"
+msgstr "Informe"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_ir_actions_report
+msgid "Report Action"
+msgstr "Acción de informe"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_report_link__report_name
+msgid "Report Name"
+msgstr "Nombre del informe"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "SSH Connection established."
+msgstr "Conexión SSH establecida."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__password
+msgid "SSH Password"
+msgstr "Contraseña SSH"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__port
+msgid "SSH Port"
+msgstr "Puerto SSH"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_provision_wizard__username
+msgid "SSH Username"
+msgstr "Nombre de usuario SSH"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_wifi_wizard__ssid
+msgid "SSID"
+msgstr "SSID"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "SUCCESS: iot-server is active and running!"
+msgstr "ÉXITO: ¡iot-server está activo y funcionando!"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__scale
+msgid "Scale"
+msgstr "Báscula"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Scale Error"
+msgstr "Error de báscula"
+
+#. module: cyllo_iot_manager
+#. cyllo-javascript
+#: code:addons/cyllo_iot_manager/static/src/xml/iot_box_list.xml:0
+#, python-format
+msgid "Scan"
+msgstr "Escanear"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+msgid "Scan Again"
+msgstr "Escanear de nuevo"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_wifi_wizard_form
+msgid "Scan Networks"
+msgstr "Escanear redes"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_iot_box_scan_result
+msgid "Scan Result"
+msgstr "Resultado del escaneo"
+
+#. module: cyllo_iot_manager
+#. cyllo-javascript
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/static/src/xml/iot_box_list.xml:0
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#: model:ir.model,name:cyllo_iot_manager.model_iot_box_scan_wizard
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_scan_wizard_form
+#, python-format
+msgid "Scan for IoT Boxes"
+msgstr "Buscar cajas IoT"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "Security"
+msgstr "Seguridad"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#, python-format
+msgid "Sent to Display"
+msgstr "Enviado a la pantalla"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_report_hook.py:0
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "Sent to Printer"
+msgstr "Enviado a la impresora"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Setup script finished with exit status %s."
+msgstr "El script de configuración finalizó con estado de salida %s."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Shop Floor"
+msgstr "Planta de taller"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Shop Floor URL"
+msgstr "URL de planta de taller"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_provision_wizard_form
+msgid "Start Provisioning"
+msgstr "Iniciar aprovisionamiento"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Starting provisioning connection to %s..."
+msgstr "Iniciando conexión de aprovisionamiento a %s..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__state
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_wizard__scan_status
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__state
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__supported_actions
+msgid "Supported Actions"
+msgstr "Acciones admitidas"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Sync Kiosk URL to Pi"
+msgstr "Sincronizar URL del quiosco con el Pi"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_device_view_form
+msgid "Sync to Pi"
+msgstr "Sincronizar con el Pi"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Test Print"
+msgstr "Impresión de prueba"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#, python-format
+msgid "The IoT Box will connect to %s"
+msgstr "La caja IoT se conectará a %s"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.constraint,message:cyllo_iot_manager.constraint_iot_report_link_unique_device_report
+msgid "This report is already linked to this printer."
+msgstr "Este informe ya está vinculado a esta impresora."
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "This will delete the driver from the IoT box. Continue?"
+msgstr "Esto eliminará el controlador de la caja IoT. ¿Continuar?"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box__token
+msgid "Token"
+msgstr "Token"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__device_type
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_print_wizard__content_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields.selection,name:cyllo_iot_manager.selection__iot_device__device_type__unknown
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "Upload & Push to Box"
+msgstr "Subir y enviar a la caja"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_driver__file_name
+msgid "Upload Filename"
+msgstr "Nombre de archivo subido"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Uploading agent package to Raspberry Pi..."
+msgstr "Subiendo paquete de agente a Raspberry Pi..."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__version
+msgid "Version"
+msgstr "Versión"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_box.py:0
+#, python-format
+msgid "Warning: Handshake failed after install: %s"
+msgstr "Advertencia: fallo de negociación después de la instalación: %s"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_device.py:0
+#, python-format
+msgid "Weight"
+msgstr "Peso"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "What device does this driver support?"
+msgstr "¿Qué dispositivo admite este controlador?"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_driver__description
+msgid "What device this driver supports"
+msgstr "Qué dispositivo admite este controlador"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_device__workcenter_id
+msgid ""
+"When set, this display runs the Shop Floor tablet for the selected work "
+"center."
+msgstr "Cuando se establece, esta pantalla ejecuta la tableta de planta de taller para el centro de trabajo seleccionado."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_device__kiosk_pos_id
+msgid ""
+"When set, this display will show the Self-Order kiosk for the selected POS."
+msgstr "Cuando se establece, esta pantalla mostrará el quiosco de autopedido para el TPV seleccionado."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_device__kitchen_pos_id
+msgid ""
+"When set, this display will show the kitchen display screen for the selected"
+" POS."
+msgstr "Cuando se establece, esta pantalla mostrará la pantalla de cocina para el TPV seleccionado."
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,help:cyllo_iot_manager.field_iot_report_link__report_id
+msgid ""
+"When this report is printed from any Cyllo view, it will be routed to the "
+"linked IoT printer automatically."
+msgstr "Cuando este informe se imprime desde cualquier vista de Cyllo, se enrutará automáticamente a la impresora IoT vinculada."
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#, python-format
+msgid "Wi-Fi Configured"
+msgstr "Wi-Fi configurado"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_box_connect.py:0
+#, python-format
+msgid "Wi-Fi configuration failed: %s"
+msgstr "Fallo en la configuración de Wi-Fi: %s"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_wifi_wizard_form
+msgid "WiFi Network Name"
+msgstr "Nombre de red WiFi"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_box_scan_result__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: cyllo_iot_manager
+#: model:ir.model.fields,field_description:cyllo_iot_manager.field_iot_device__workcenter_id
+msgid "Work Center (Shop Floor)"
+msgstr "Centro de trabajo (planta de taller)"
+
+#. module: cyllo_iot_manager
+#: model:ir.model,name:cyllo_iot_manager.model_mrp_workorder
+msgid "Work Order"
+msgstr "Orden de trabajo"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/models/iot_mrp.py:0
+#, python-format
+msgid "Work order '%s' pushed to IoT display"
+msgstr "Orden de trabajo '%s' enviada a la pantalla IoT"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "copies"
+msgstr "copias"
+
+#. module: cyllo_iot_manager
+#. cyllo-python
+#: code:addons/cyllo_iot_manager/wizard/iot_print_invoice.py:0
+#, python-format
+msgid "copy"
+msgstr "copia"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_box_view_form
+msgid "e.g. 192.168.1.100"
+msgstr "p. ej. 192.168.1.100"
+
+#. module: cyllo_iot_manager
+#: model_terms:ir.ui.view,arch_db:cyllo_iot_manager.iot_driver_form
+msgid "e.g. Canon G6000 Driver"
+msgstr "p. ej. Controlador Canon G6000"

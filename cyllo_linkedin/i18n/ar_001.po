@@ -1,0 +1,705 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_linkedin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-30 08:41+0000\n"
+"PO-Revision-Date: 2026-10-30 08:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__one_day
+msgid "1 Day"
+msgstr "يوم واحد"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__fourteen_days
+msgid "14 Days"
+msgstr "14 يومًا"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__three_days
+msgid "3 Days"
+msgstr "3 أيام"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_poll_duration__seven_days
+msgid "7 Days"
+msgstr "7 أيام"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access Token"
+msgstr "رمز الوصول"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_access_token
+msgid "Access token for your linkedin app"
+msgstr "رمز الوصول لتطبيق LinkedIn الخاص بك"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Account Information"
+msgstr "معلومات الحساب"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Ask a question..."
+msgstr "اطرح سؤالاً..."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_id
+msgid "Client ID"
+msgstr "معرف العميل"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Client Secret"
+msgstr "سر العميل"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Connect LinkedIn"
+msgstr "ربط LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__connected
+msgid "Connected"
+msgstr "متصل"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__create_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__display_name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to connect to LinkedIn: %s"
+msgstr "فشل الاتصال بـ LinkedIn: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to fetch user info: %s"
+msgstr "فشل في جلب معلومات المستخدم: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid "Failed to obtain access token. Response: %s"
+msgstr "فشل في الحصول على رمز الوصول. الاستجابة: %s"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid ""
+"Failed to post to LinkedIn (%s).\n"
+"URN used: %s\n"
+"Error: %s\n"
+"\n"
+"TIP: If this is an organization page, ensure you have the 'w_organization_social' permission."
+msgstr ""
+"فشل النشر على LinkedIn (%s).\n"
+"URN المستخدم: %s\n"
+"الخطأ: %s\n"
+"\n"
+"ملاحظة: إذا كانت هذه صفحة مؤسسة، تأكد من حصولك على إذن 'w_organization_social'."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Fetch Feeds"
+msgstr "جلب الخلاصات"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__id
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم التحديد، فإن الرسائل الجديدة تتطلب انتباهك."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم التحديد، فإن بعض الرسائل تحتوي على خطأ في التسليم."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__image
+msgid "Image"
+msgstr "صورة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__state__inactive
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Info"
+msgstr "معلومات"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__is_default
+msgid "Is Default"
+msgstr "افتراضي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last Orgs Sync"
+msgstr "آخر مزامنة للمؤسسات"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_uid
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__write_date
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__last_sync_orgs
+msgid "Last time organizations were synced from LinkedIn"
+msgstr "آخر مرة تمت فيها مزامنة المؤسسات من LinkedIn"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid ""
+"LinkedIn Access Credentials are empty!\n"
+"Please fill them in the Auth Provider form."
+msgstr ""
+"بيانات اعتماد الوصول إلى LinkedIn فارغة!\n"
+"يرجى تعبئتها في نموذج مزود المصادقة."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__account_id
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "LinkedIn Account"
+msgstr "حساب LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.actions.act_window,name:cyllo_linkedin.action_linkedin_account
+#: model:ir.ui.menu,name:cyllo_linkedin.menu_linkedin_accounts
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_tree
+msgid "LinkedIn Accounts"
+msgstr "حسابات LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "LinkedIn Content Type"
+msgstr "نوع محتوى LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_organization
+msgid "LinkedIn Organization"
+msgstr "مؤسسة LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+msgid "LinkedIn Organization Logo URL"
+msgstr "رابط شعار مؤسسة LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "LinkedIn Pages"
+msgstr "صفحات LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid "LinkedIn Pages Already Posted"
+msgstr "صفحات لينكد إن التي نُشر عليها بالفعل"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/controllers/social_linkedin_controller.py:0
+#, python-format
+msgid ""
+"LinkedIn Provider credentials are missing. Please fill in the Client ID and "
+"Client Secret in the OAuth Provider settings."
+msgstr ""
+"بيانات اعتماد مزود لينكد إن مفقودة. يرجى ملء معرف العميل وسر العميل في "
+"إعدادات مزود OAuth."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "LinkedIn URN, e.g. urn:li:organization:123 or urn:li:person:456"
+msgstr ""
+"URN الخاص بـ LinkedIn، مثال: urn:li:organization:123 أو urn:li:person:456"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "LinkedIn organization logo URL"
+msgstr "رابط شعار مؤسسة LinkedIn"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "LinkedIn organization pages linked to this account."
+msgstr "صفحات مؤسسة LinkedIn المرتبطة بهذا الحساب."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid "Linkedin Post Urn"
+msgstr "URN المنشور على لينكد إن"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__linkedin_profile_image_url
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__logo_url
+msgid "Logo URL"
+msgstr "رابط الشعار"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "Managed Organizations"
+msgstr "المؤسسات المُدارة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__name
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "No LinkedIn organizations found to sync."
+msgstr "لم يتم العثور على مؤسسات LinkedIn للمزامنة."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_account__state__not_connected
+msgid "Not Connected"
+msgstr "غير متصل"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "OAuth App Credentials"
+msgstr "بيانات اعتماد تطبيق OAuth"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_provider_id
+msgid "OAuth Provider"
+msgstr "مزود OAuth"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_auth_oauth_provider
+msgid "OAuth2 provider"
+msgstr "مزود OAuth2"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid "Oauth Nonce"
+msgstr "رمز أمان OAuth (Nonce)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__oauth_nonce
+msgid ""
+"One-time random token proving the OAuth callback for this account was "
+"actually triggered by us - the old 'smm_<account_id>' state was just the "
+"account id with a prefix, letting any logged-in user rebind any account's "
+"LinkedIn identity by guessing its id (the callback writes via sudo(), "
+"bypassing normal ACLs). Cleared once consumed."
+msgstr ""
+"رمز عشوائي لمرة واحدة يثبت أن استدعاء OAuth لهذا الحساب قد تم تشغيله بالفعل "
+"بواسطتنا - كانت حالة 'smm_<account_id>' القديمة مجرد معرّف الحساب مع بادئة، "
+"مما يسمح لأي مستخدم مسجل الدخول بإعادة ربط هوية لينكد إن لأي حساب من خلال "
+"تخمين معرّفه (يكتب الاستدعاء عبر sudo() متجاوزًا قوائم التحكم في الوصول "
+"العادية). يتم مسحه بمجرد استهلاكه."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_auth_oauth_provider__client_secret
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__client_secret
+msgid "Only need LinkedIn, Twitter etc.."
+msgstr "مطلوب فقط لـ لينكد إن وتويتر وغيرهما.."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_1
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 1"
+msgstr "الخيار 1"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_2
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 2"
+msgstr "الخيار 2"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_3
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 3 (optional)"
+msgstr "الخيار 3 (اختياري)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_option_4
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_social_media_post_form
+msgid "Option 4 (optional)"
+msgstr "الخيار 4 (اختياري)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__username
+msgid "Optional. Enter to autofill LinkedIn login page."
+msgstr "اختياري. أدخله لملء صفحة تسجيل الدخول إلى LinkedIn تلقائيًا."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__organization
+msgid "Organization"
+msgstr "مؤسسة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__org_ids
+msgid "Organization Pages"
+msgstr "صفحات المؤسسة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__linkedin_organization__type__person
+msgid "Person"
+msgstr "شخص"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#, python-format
+msgid "Please connect to LinkedIn first."
+msgstr "يرجى الاتصال بـ LinkedIn أولاً."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__poll
+msgid "Poll"
+msgstr "استطلاع رأي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_duration
+msgid "Poll Duration"
+msgstr "مدة استطلاع الرأي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Poll Question"
+msgstr "سؤال استطلاع الرأي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_poll_question
+msgid "Question for the LinkedIn poll."
+msgstr "سؤال استطلاع رأي LinkedIn."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__company_id
+msgid "Related Company"
+msgstr "الشركة المرتبطة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل القصيرة"
+
+#. module: cyllo_linkedin
+#: model:auth.oauth.provider,body:cyllo_linkedin.provider_linkedin
+msgid "Share post with LinkedIn"
+msgstr "مشاركة المنشور مع لينكد إن"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_linkedin_account
+msgid "Social Media LinkedIn Account"
+msgstr "حساب LinkedIn لوسائل التواصل الاجتماعي"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_post
+msgid "Social Media Post"
+msgstr "منشور وسائل التواصل الاجتماعي"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_media_snapshot
+msgid "Social Media Snapshot"
+msgstr "لقطة وسائل التواصل الاجتماعي"
+
+#. module: cyllo_linkedin
+#: model:ir.model,name:cyllo_linkedin.model_social_stream_column
+msgid "Social Stream Column"
+msgstr "عمود تدفق التواصل الاجتماعي"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_organization_ids
+msgid "Specific LinkedIn organization pages to post to."
+msgstr "صفحات مؤسسة LinkedIn المحددة للنشر عليها."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__state
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى بالفعل\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/linkedin_account.py:0
+#: code:addons/cyllo_linkedin/models/linkedin_organization.py:0
+#, python-format
+msgid "Success"
+msgstr "نجاح"
+
+#. module: cyllo_linkedin
+#. cyllo-python
+#: code:addons/cyllo_linkedin/models/social_media_post.py:0
+#, python-format
+msgid "Successfully posted to LinkedIn (%s)"
+msgstr "تم النشر بنجاح على LinkedIn (%s)"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields.selection,name:cyllo_linkedin.selection__social_media_post__linkedin_content_type__text
+msgid "Text Only"
+msgstr "نص فقط"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__company_id
+msgid "The company associated with the social media account."
+msgstr "الشركة المرتبطة بحساب وسائل التواصل الاجتماعي."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_post_urn
+msgid ""
+"The id LinkedIn returned for the published post - lets Open on LinkedIn link"
+" straight to it."
+msgstr ""
+"المعرّف الذي أرجعه لينكد إن للمنشور المنشور - يتيح لخيار الفتح في لينكد إن "
+"الانتقال إليه مباشرة."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__followers_count
+msgid "Total Audience"
+msgstr "إجمالي الجمهور"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_content_type
+msgid "Type of content to post on LinkedIn."
+msgstr "نوع المحتوى المراد نشره على LinkedIn."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع نشاط الاستثناء المسجل."
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_organization__org_urn
+msgid "URN"
+msgstr "URN"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__username
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,field_description:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_linkedin_account__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: cyllo_linkedin
+#: model:ir.model.fields,help:cyllo_linkedin.field_social_media_post__linkedin_posted_org_ids
+msgid ""
+"Which of linkedin_organization_ids already got a successful post - lets a "
+"retry (after a different page failed) skip pages that already succeeded "
+"instead of posting to them a second time."
+msgstr ""
+"يحدد أي من linkedin_organization_ids نُشر عليه المنشور بنجاح بالفعل، مما "
+"يسمح عند إعادة المحاولة (بعد فشل صفحة أخرى) بتخطي الصفحات التي نجحت بدلًا من"
+" النشر عليها مرة أخرى."
+
+#. module: cyllo_linkedin
+#: model_terms:ir.ui.view,arch_db:cyllo_linkedin.view_linkedin_account_form
+msgid "eg: LinkedIn Profile"
+msgstr "مثال: الملف الشخصي على LinkedIn"

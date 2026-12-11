@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_shopify_products_synced" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('shopify_instance_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No synchronized products found
+            </p>
+            <p>
+                Products synchronized with Shopify will appear here.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_shopify_customers_synced" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('shopify_instance_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No synchronized customers found
+            </p>
+            <p>
+                Customers synchronized with Shopify will appear here.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_shopify_orders_synced" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('shopify_instance_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No synchronized orders found
+            </p>
+            <p>
+                Orders synchronized with Shopify will appear here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_shopify_root"
+              name="Shopify"
+              sequence="10"/>
+
+    <menuitem id="menu_shopify_instances"
+              name="Shopify Instance"
+              parent="menu_shopify_root"
+              action="action_shopify_configuration"
+              sequence="10"/>
+
+    <menuitem id="menu_shopify_products"
+              name="Products"
+              parent="menu_shopify_root"
+              action="action_shopify_products_synced"
+              sequence="20"/>
+
+    <menuitem id="menu_shopify_customers"
+              name="Customers"
+              parent="menu_shopify_root"
+              action="action_shopify_customers_synced"
+              sequence="30"/>
+
+    <menuitem id="menu_shopify_orders"
+              name="Orders"
+              parent="menu_shopify_root"
+              action="action_shopify_orders_synced"
+              sequence="40"/>
+
+    <menuitem id="menu_shopify_configuration_categ"
+              name="Configuration"
+              parent="menu_shopify_root"
+              sequence="50"/>
+
+    <menuitem id="menu_shopify_settings"
+              name="Settings"
+              parent="menu_shopify_configuration_categ"
+              action="action_shopify_settings"
+              sequence="10"/>
+
+
+
+    <menuitem id="menu_shopify_logs"
+              name="Logs"
+              parent="menu_shopify_root"
+              action="action_log_message"
+              sequence="45"/>
+
+
+    <menuitem id="menu_shopify_queues"
+              name="Queues"
+              parent="menu_shopify_root"
+              sequence="48"/>
+
+    <menuitem id="menu_shopify_product_queue"
+              name="Import Product"
+              parent="menu_shopify_queues"
+              action="action_shopify_product_queue"
+              sequence="10"/>
+
+    <menuitem id="menu_shopify_customer_queue"
+              name="Import Customer"
+              parent="menu_shopify_queues"
+              action="action_shopify_customer_queue"
+              sequence="20"/>
+
+    <menuitem id="menu_shopify_order_queue"
+              name="Import Order"
+              parent="menu_shopify_queues"
+              action="action_shopify_order_queue"
+              sequence="30"/>
+
+    <menuitem id="menu_shopify_inventory_queue"
+              name="Import Inventory"
+              parent="menu_shopify_queues"
+              action="action_shopify_inventory_queue"
+              sequence="35"/>
+
+    <menuitem id="menu_shopify_export_product_queue"
+              name="Export Product"
+              parent="menu_shopify_queues"
+              action="action_shopify_export_product_queue"
+              sequence="40"/>
+
+    <menuitem id="menu_shopify_export_customer_queue"
+              name="Export Customer"
+              parent="menu_shopify_queues"
+              action="action_shopify_export_customer_queue"
+              sequence="50"/>
+
+    <menuitem id="menu_shopify_export_inventory_queue"
+              name="Export Inventory"
+              parent="menu_shopify_queues"
+              action="action_shopify_export_inventory_queue"
+              sequence="60"/>
+</odoo>

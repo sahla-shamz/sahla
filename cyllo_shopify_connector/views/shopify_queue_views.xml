@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <data noupdate="1">
+        <record id="seq_shopify_product_queue" model="ir.sequence">
+            <field name="name">Shopify Product Queue</field>
+            <field name="code">shopify.product.queue</field>
+            <field name="prefix">SPQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_customer_queue" model="ir.sequence">
+            <field name="name">Shopify Customer Queue</field>
+            <field name="code">shopify.customer.queue</field>
+            <field name="prefix">SCQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_order_queue" model="ir.sequence">
+            <field name="name">Shopify Order Queue</field>
+            <field name="code">shopify.order.queue</field>
+            <field name="prefix">SOQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_export_product_queue" model="ir.sequence">
+            <field name="name">Shopify Export Product Queue</field>
+            <field name="code">shopify.export.product.queue</field>
+            <field name="prefix">SEPQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_export_customer_queue" model="ir.sequence">
+            <field name="name">Shopify Export Customer Queue</field>
+            <field name="code">shopify.export.customer.queue</field>
+            <field name="prefix">SECQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_inventory_queue" model="ir.sequence">
+            <field name="name">Shopify Inventory Queue</field>
+            <field name="code">shopify.inventory.queue</field>
+            <field name="prefix">SIQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="seq_shopify_export_inventory_queue" model="ir.sequence">
+            <field name="name">Shopify Export Inventory Queue</field>
+            <field name="code">shopify.export.inventory.queue</field>
+            <field name="prefix">SEIQ/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        <record id="ir_cron_shopify_process_pending_queues" model="ir.cron">
+            <field name="name">Shopify: Process Pending Queues</field>
+            <field name="model_id" ref="model_shopify_product_queue"/>
+            <field name="state">code</field>
+            <field name="code">model.process_pending_queues()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="priority">5</field>
+        </record>
+    </data>
+
+
+    <record id="view_shopify_product_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.product.queue.tree</field>
+        <field name="model">shopify.product.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_shopify_product_queue_form" model="ir.ui.view">
+        <field name="name">shopify.product.queue.form</field>
+        <field name="model">shopify.product.queue</field>
+        <field name="arch" type="xml">
+            <form string="Product Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'"
+                                      decoration-muted="state=='in_progress'">
+                                    <field name="shopify_id"/>
+                                    <field name="name"/>
+                                    <field name="shopify_sku"/>
+                                    <field name="product_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_product_queue" model="ir.actions.act_window">
+        <field name="name">Product Queue</field>
+        <field name="res_model">shopify.product.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No product queues yet</p>
+            <p>Run an Import Products operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_customer_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.customer.queue.tree</field>
+        <field name="model">shopify.customer.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_shopify_customer_queue_form" model="ir.ui.view">
+        <field name="name">shopify.customer.queue.form</field>
+        <field name="model">shopify.customer.queue</field>
+        <field name="arch" type="xml">
+            <form string="Customer Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'">
+                                    <field name="shopify_id"/>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="partner_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_customer_queue" model="ir.actions.act_window">
+        <field name="name">Customer Queue</field>
+        <field name="res_model">shopify.customer.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer queues yet</p>
+            <p>Run an Import Customers operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_order_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.order.queue.tree</field>
+        <field name="model">shopify.order.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_shopify_order_queue_form" model="ir.ui.view">
+        <field name="name">shopify.order.queue.form</field>
+        <field name="model">shopify.order.queue</field>
+        <field name="arch" type="xml">
+            <form string="Order Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'">
+                                    <field name="shopify_id"/>
+                                    <field name="shopify_order_name"/>
+                                    <field name="order_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_order_queue" model="ir.actions.act_window">
+        <field name="name">Order Queue</field>
+        <field name="res_model">shopify.order.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No order queues yet</p>
+            <p>Run an Import Orders operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+    <record id="view_shopify_export_product_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.export.product.queue.tree</field>
+        <field name="model">shopify.export.product.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_export_product_queue_form" model="ir.ui.view">
+        <field name="name">shopify.export.product.queue.form</field>
+        <field name="model">shopify.export.product.queue</field>
+        <field name="arch" type="xml">
+            <form string="Export Product Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'"
+                                      decoration-muted="state=='in_progress'">
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="shopify_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_shopify_export_product_queue" model="ir.actions.act_window">
+        <field name="name">Export Product Queue</field>
+        <field name="res_model">shopify.export.product.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No export product queues yet</p>
+            <p>Run an Export Products operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+    <record id="view_shopify_export_customer_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.export.customer.queue.tree</field>
+        <field name="model">shopify.export.customer.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_export_customer_queue_form" model="ir.ui.view">
+        <field name="name">shopify.export.customer.queue.form</field>
+        <field name="model">shopify.export.customer.queue</field>
+        <field name="arch" type="xml">
+            <form string="Export Customer Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'"
+                                      decoration-muted="state=='in_progress'">
+                                    <field name="partner_id"/>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="shopify_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_shopify_export_customer_queue" model="ir.actions.act_window">
+        <field name="name">Export Customer Queue</field>
+        <field name="res_model">shopify.export.customer.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No export customer queues yet</p>
+            <p>Run an Export Customers operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_inventory_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.inventory.queue.tree</field>
+        <field name="model">shopify.inventory.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="shopify_location_id" string="Shopify Location" optional="show"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_shopify_inventory_queue_form" model="ir.ui.view">
+        <field name="name">shopify.inventory.queue.form</field>
+        <field name="model">shopify.inventory.queue</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="shopify_location_id" options="{'no_create': True}" readonly="1"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'"
+                                      decoration-muted="state=='in_progress'">
+                                    <field name="name"/>
+                                    <field name="shopify_sku"/>
+                                    <field name="quantity"/>
+                                    <field name="product_id"/>
+                                    <field name="shopify_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_inventory_queue" model="ir.actions.act_window">
+        <field name="name">Import Inventory Queue</field>
+        <field name="res_model">shopify.inventory.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No import inventory queues yet</p>
+            <p>Run an Import Inventory operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+
+    <record id="view_shopify_export_inventory_queue_tree" model="ir.ui.view">
+        <field name="name">shopify.export.inventory.queue.tree</field>
+        <field name="model">shopify.export.inventory.queue</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='done'"
+                  decoration-warning="state in ('in_progress', 'incompleted')"
+                  decoration-danger="state=='failed'">
+                <field name="name"/>
+                <field name="shopify_instance_id"/>
+                <field name="total_count"   string="Total"/>
+                <field name="pending_count" string="Pending"/>
+                <field name="done_count"    string="Done"/>
+                <field name="failed_count"  string="Failed"/>
+                <field name="processed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state=='done'"
+                       decoration-warning="state in ('in_progress', 'incompleted')"
+                       decoration-danger="state=='failed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_shopify_export_inventory_queue_form" model="ir.ui.view">
+        <field name="name">shopify.export.inventory.queue.form</field>
+        <field name="model">shopify.export.inventory.queue</field>
+        <field name="arch" type="xml">
+            <form string="Export Inventory Queue">
+                <header>
+                    <button name="action_process_queue" string="Process Queue"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done','in_progress','incompleted')"/>
+                    <button name="action_process_queue" string="Re-process Failed"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('failed', 'incompleted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,incompleted,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="total_count" widget="statinfo" string="Total"/>
+                        </button>
+                        <button name="action_view_pending_lines" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_view_done_lines" type="object"
+                                class="oe_stat_button" icon="fa-check">
+                            <field name="done_count" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_view_failed_lines" type="object"
+                                class="oe_stat_button" icon="fa-times-circle">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="shopify_instance_id" options="{'no_create': True}"/>
+                            <field name="processed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines" name="lines">
+                            <field name="queue_line_ids">
+                                <tree decoration-success="state=='done'"
+                                      decoration-danger="state=='failed'"
+                                      decoration-muted="state=='in_progress'">
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="shopify_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state=='done'"
+                                           decoration-danger="state=='failed'"
+                                           decoration-warning="state=='in_progress'"/>
+                                    <field name="processed_date"/>
+                                    <field name="log_message" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_export_inventory_queue" model="ir.actions.act_window">
+        <field name="name">Export Inventory Queue</field>
+        <field name="res_model">shopify.export.inventory.queue</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No export inventory queues yet</p>
+            <p>Run an Export Inventory operation from the wizard to populate the queue.</p>
+        </field>
+    </record>
+
+
+</odoo>

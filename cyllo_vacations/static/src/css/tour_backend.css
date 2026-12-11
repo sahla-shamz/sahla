@@ -1,0 +1,133 @@
+/* Tours and Travel Management System - Backend CSS */
+
+/* Tour Package Form */
+.o_tour_package_form .oe_avatar {
+    max-width: 256px;
+    max-height: 256px;
+}
+
+/* Kanban View */
+.o_kanban_view .oe_kanban_global_click {
+    cursor: pointer;
+}
+
+/* Tour Package Kanban */
+.cy_tour_kanban_card {
+    position: relative;
+}
+
+.cy_tour_kanban_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+.cy_tour_kanban_badges {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.cy_tour_kanban_badges_left,
+.cy_tour_kanban_badges_right {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cy_tour_kanban_badges_right {
+    align-items: flex-end;
+}
+
+.cy_tour_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.cy_tour_badge_featured {
+    background: linear-gradient(135deg, #d8e05a 0%, #c3cc22 100%);
+    color: #26261a;
+}
+
+.cy_tour_badge_popular {
+    background: #26261a;
+    color: #fff;
+}
+
+.cy_tour_badge_popular .fa {
+    color: #ff7a59;
+}
+
+.cy_tour_badge_active {
+    background: rgba(240, 253, 244, 0.96);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+}
+
+.cy_tour_badge_active::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+}
+
+.cy_tour_badge_draft {
+    background: rgba(248, 250, 252, 0.96);
+    color: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.22);
+}
+
+.cy_tour_badge_archived {
+    background: rgba(254, 242, 242, 0.96);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.22);
+}
+
+/* Statistics */
+.oe_stat_button {
+    font-size: 12px;
+}
+
+.o_stat_value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Form Highlights */
+.oe_title h1 {
+    font-size: 2rem;
+}
+
+/* Calendar View */
+.o_calendar_view .fc-event {
+    border-radius: 3px;
+}
+
+/* Tree View */
+.o_list_view .o_data_cell {
+    vertical-align: middle;
+}
+
+[data-darkreader-inline-fill] {
+    fill: #969686 !important;
+}
+

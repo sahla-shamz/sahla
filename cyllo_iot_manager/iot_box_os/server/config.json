@@ -1,0 +1,8 @@
+{
+  "cyllo_url": "",
+  "cyllo_db": "",
+  "token": "",
+  "name": "cybrosys",
+  "identifier": "cybrosys",
+  "kitchen_url": "http://localhost:8027/pos/kitchen?pos_config_id=1"
+}

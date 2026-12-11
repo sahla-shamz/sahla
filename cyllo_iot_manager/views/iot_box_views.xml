@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ======== IoT Box Form ======== -->
+    <record id="iot_box_view_form" model="ir.ui.view">
+        <field name="name">iot.box.form</field>
+        <field name="model">iot.box</field>
+        <field name="arch" type="xml">
+            <form string="IoT Box">
+                <header>
+                    <!--
+                        SAVED + not connected: show Connect.
+                        Hidden on new unsaved record (no id) until saved.
+                    -->
+                    <button name="action_connect" string="Connect"
+                            type="object" class="btn-primary"
+                            invisible="not id or state == 'connected'"/>
+                    <button name="%(cyllo_iot_manager.action_iot_box_provision_wizard)d" string="Provision Pi"
+                            type="action" class="btn-secondary"
+                            context="{'default_box_id': id}"
+                            invisible="not id or state == 'connected' or provision_state == 'installing'"/>
+
+                    <!-- SAVED + CONNECTED -->
+                    <button name="action_disconnect" string="Disconnect"
+                            type="object"
+                            invisible="not id or state != 'connected'"/>
+                    <button name="action_refresh_devices" string="Refresh Devices"
+                            type="object"
+                            invisible="not id or state != 'connected'"/>
+                    <button name="action_open_box_ui" string="Open Box UI"
+                            type="object" class="btn-secondary"
+                            invisible="not id or state != 'connected'"/>
+                    <button name="action_open_add_driver" string="Add Driver"
+                            type="object" class="btn-secondary"
+                            invisible="not id or state != 'connected'"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="disconnected,connecting,connected"
+                           invisible="not id"/>
+                </header>
+                <sheet>
+                    <!-- Hint for new records -->
+                    <div class="alert alert-info mb-3" role="alert" invisible="id">
+                        Enter the IP address of your IoT Box and click Save,
+                        then Connect — or close this and use the
+                        <strong>Scan</strong> button on the list to find boxes automatically.
+                    </div>
+
+                    <div class="oe_button_box" name="button_box" invisible="not id">
+                        <button name="action_view_devices" type="object"
+                                class="oe_stat_button" icon="fa-plug">
+                            <field name="device_count" widget="statinfo" string="Devices"/>
+                        </button>
+                        <button name="action_open_display_url" type="object"
+                                class="oe_stat_button" icon="fa-television"
+                                invisible="state != 'connected'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Customer</span>
+                                <span class="o_stat_text">Display</span>
+                            </div>
+                        </button>
+                        <button name="action_open_kiosk_url" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart"
+                                invisible="state != 'connected'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Self-Order</span>
+                                <span class="o_stat_text">Kiosk</span>
+                            </div>
+                        </button>
+                        <button name="action_open_shopfloor_url" type="object"
+                                class="oe_stat_button" icon="fa-industry"
+                                invisible="state != 'connected'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Shop</span>
+                                <span class="o_stat_text">Floor</span>
+                            </div>
+                        </button>
+                        <button name="action_open_kitchen_display_url" type="object"
+                                class="oe_stat_button" icon="fa-cutlery"
+                                invisible="state != 'connected'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Kitchen</span>
+                                <span class="o_stat_text">Display</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="IoT Box Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="ip_address" placeholder="e.g. 192.168.1.100"/>
+                            <field name="port"/>
+                            <field name="last_seen" invisible="not id"/>
+                        </group>
+                        <group string="Security" invisible="not id">
+                            <field name="token" password="True"
+                                   help="Auto-generated on first Connect."/>
+                        </group>
+                    </group>
+
+                    <notebook invisible="not id">
+                        <page string="Devices" name="devices">
+                            <field name="device_ids" widget="one2many_list" nolabel="1">
+                                <tree string="Devices">
+                                    <field name="name"/>
+                                    <field name="device_type" widget="badge"/>
+                                    <field name="driver"/>
+                                    <field name="connection_type"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'connected'"
+                                           decoration-danger="state == 'error'"
+                                           decoration-muted="state == 'disconnected'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Custom Drivers" name="custom_drivers"
+                              invisible="state != 'connected'">
+                            <field name="driver_ids" nolabel="1">
+                                <tree string="Custom Drivers">
+                                    <field name="name"/>
+                                    <field name="filename"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'pushed'"
+                                           decoration-warning="state == 'draft'"
+                                           decoration-danger="state == 'error'"/>
+                                    <field name="last_push"/>
+                                    <button name="action_push" type="object"
+                                            string="Push" class="btn-primary btn-sm"
+                                            invisible="state == 'pushed'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" nolabel="1"/>
+                        </page>
+                        <page string="Provisioning Log" name="provisioning_log"
+                              invisible="provision_state == 'draft'">
+                            <group>
+                                <field name="provision_state"/>
+                                <field name="provision_log" readonly="1" widget="text" class="text-monospace"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ======== IoT Box List — details only ======== -->
+    <!--
+        The "Scan for IoT Boxes" action appears next to New automatically
+        because action_iot_box_scan is bound to this model's list view.
+    -->
+    <record id="iot_box_view_list" model="ir.ui.view">
+        <field name="name">iot.box.tree</field>
+        <field name="model">iot.box</field>
+        <field name="arch" type="xml">
+            <tree string="IoT Boxes" js_class="iot_box_list"
+                  decoration-success="state == 'connected'"
+                  decoration-muted="state == 'disconnected'">
+                <field name="name"/>
+                <field name="ip_address"/>
+                <field name="port"/>
+                <field name="device_count" string="Devices"/>
+                <field name="last_seen"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"
+                       decoration-muted="state == 'disconnected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ======== Window action ======== -->
+    <record id="action_iot_box" model="ir.actions.act_window">
+        <field name="name">IoT Boxes</field>
+        <field name="res_model">iot.box</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No IoT Boxes yet</p>
+            <p>Click <strong>Scan for IoT Boxes</strong> to find boxes on your
+               network automatically, or click <strong>New</strong> to add one
+               manually by IP address.</p>
+        </field>
+    </record>
+
+</odoo>

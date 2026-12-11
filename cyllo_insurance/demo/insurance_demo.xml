@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Policy Types -->
+        <record id="demo_policy_type_health" model="insurance.policy.type">
+            <field name="name">Health Insurance</field>
+            <field name="code">HI</field>
+            <field name="description">Medical and health-related insurance policies.</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="demo_policy_type_auto" model="insurance.policy.type">
+            <field name="name">Auto Insurance</field>
+            <field name="code">AI</field>
+            <field name="description">Vehicle and auto-related insurance policies.</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Coverages -->
+        <record id="demo_coverage_medical" model="insurance.coverage">
+            <field name="name">General Medical</field>
+            <field name="code">MED</field>
+            <field name="description">Covers general medical expenses.</field>
+        </record>
+
+        <record id="demo_coverage_collision" model="insurance.coverage">
+            <field name="name">Vehicle Collision</field>
+            <field name="code">COL</field>
+            <field name="description">Covers damage from vehicle collisions.</field>
+        </record>
+
+        <!-- Incident Types -->
+        <record id="demo_incident_type_accident" model="insurance.incident.type">
+            <field name="name">Traffic Accident</field>
+            <field name="code">ACC</field>
+        </record>
+
+        <record id="demo_incident_type_illness" model="insurance.incident.type">
+            <field name="name">Severe Illness</field>
+            <field name="code">ILL</field>
+        </record>
+        
+        <record id="demo_incident_type_high_risk" model="insurance.incident.type">
+            <field name="name">DUI Accident</field>
+            <field name="code">DUI</field>
+        </record>
+
+        <!-- Underwriting Rules -->
+        <record id="demo_rule_max_age" model="cyllo.insurance.underwriting.rule">
+            <field name="name">Max Age 70</field>
+            <field name="rule_type">max_age</field>
+            <field name="max_age">70</field>
+            <field name="description">Require manual review for applicants over 70.</field>
+        </record>
+
+        <record id="demo_rule_high_risk" model="cyllo.insurance.underwriting.rule">
+            <field name="name">High Risk Incident Review</field>
+            <field name="rule_type">high_risk_incident</field>
+            <field name="high_risk_incident_ids" eval="[(6, 0, [ref('demo_incident_type_high_risk')])]"/>
+            <field name="description">Manual review if applicant has past DUI or similar high-risk claims.</field>
+        </record>
+
+        <!-- Plans -->
+        <record id="demo_plan_health_basic" model="insurance.plan">
+            <field name="name">Basic Health Plan</field>
+            <field name="code">BHP</field>
+            <field name="policy_type_id" ref="demo_policy_type_health"/>
+            <field name="default_premium">1200</field>
+            <field name="default_coverage_limit">50000</field>
+            <field name="default_deductible">500</field>
+            <field name="duration">1</field>
+            <field name="duration_type">years</field>
+            <field name="is_recurring" eval="True"/>
+            <field name="state">active</field>
+            <field name="coverage_line_ids" eval="[
+                (0, 0, {
+                    'coverage_id': ref('demo_coverage_medical'),
+                    'coverage_amount': 50000,
+                    'coverage_type': 'covered',
+                })
+            ]"/>
+        </record>
+
+        <record id="demo_plan_auto_comprehensive" model="insurance.plan">
+            <field name="name">Comprehensive Auto Plan</field>
+            <field name="code">CAP</field>
+            <field name="policy_type_id" ref="demo_policy_type_auto"/>
+            <field name="default_premium">2500</field>
+            <field name="default_coverage_limit">100000</field>
+            <field name="default_deductible">1000</field>
+            <field name="duration">1</field>
+            <field name="duration_type">years</field>
+            <field name="is_recurring" eval="True"/>
+            <field name="has_no_claim_bonus" eval="True"/>
+            <field name="state">active</field>
+            <field name="coverage_line_ids" eval="[
+                (0, 0, {
+                    'coverage_id': ref('demo_coverage_collision'),
+                    'coverage_amount': 100000,
+                    'coverage_type': 'covered',
+                })
+            ]"/>
+        </record>
+
+        <!-- Policies -->
+        <record id="demo_policy_1" model="insurance.policy">
+            <field name="plan_id" ref="demo_plan_health_basic"/>
+            <field name="partner_id" ref="base.partner_admin"/>
+            <field name="age">35</field>
+            <field name="issue_date" eval="(datetime.now() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+            <field name="start_date" eval="(datetime.now() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+            <field name="end_date" eval="(datetime.now() + relativedelta(months=10)).strftime('%Y-%m-%d')"/>
+            <field name="coverage_limit">50000</field>
+            <field name="deductible">500</field>
+            <field name="state">approved</field>
+            <field name="coverage_line_ids" eval="[
+                (0, 0, {
+                    'coverage_id': ref('demo_coverage_medical'),
+                    'coverage_amount': 50000,
+                    'coverage_type': 'covered',
+                })
+            ]"/>
+        </record>
+
+        <!-- Claims -->
+        <record id="demo_claim_1" model="insurance.claim">
+            <field name="policy_id" ref="demo_policy_1"/>
+            <field name="incident_date" eval="(datetime.now() - relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+            <field name="filing_date" eval="(datetime.now() - relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="claimed_amount">2000</field>
+            <field name="incident_type_id" ref="demo_incident_type_illness"/>
+            <field name="state">approved</field>
+            <field name="approved_amount">2000</field>
+            <field name="approved_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+        </record>
+    </data>
+</odoo>
