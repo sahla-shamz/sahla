@@ -13,17 +13,17 @@ class ResUsers(models.Model):
     def _auth_oauth_signin(self, provider, validation, params):
         """Link an existing user and store the Cyllo download token after login."""
         cyllo = self.env.ref('auth_oauth.provider_openerp', raise_if_not_found=False,)
-	if cyllo and provider == cyllo.id:
-	    self._cyllo_link_existing_user(provider, validation)
-	login = super()._auth_oauth_signin(provider, validation, params)
-	raw = validation.get('download_token') if isinstance(validation, dict) else None
-	if raw and login and cyllo and provider == cyllo.id:
-	    user = self.sudo().search([('login', '=', login)], limit=1)
-	    if user:
-		self.env['cyllo.store.token']._store(
-			user, raw, validation.get('download_expires_in')
-		    )
-	return login
+		if cyllo and provider == cyllo.id:
+		    self._cyllo_link_existing_user(provider, validation)
+		login = super()._auth_oauth_signin(provider, validation, params)
+		raw = validation.get('download_token') if isinstance(validation, dict) else None
+		if raw and login and cyllo and provider == cyllo.id:
+		    user = self.sudo().search([('login', '=', login)], limit=1)
+		    if user:
+			self.env['cyllo.store.token']._store(
+				user, raw, validation.get('download_expires_in')
+			    )
+		return login
         
         
         
